@@ -15,7 +15,7 @@ Mbed OS provides four different clocking options for producing the main (core) c
 
 | Option Name | Description |
 |---|---|
-|`USE_PLL_HSE_EXTC`|This option uses an 8MHz* external oscillator connected to the OSC_IN pin.  The main PLL will be used to generate system clock and PLLSAI1 will not be configured.|
+|`USE_PLL_HSE_EXTC`|This option uses an 8MHz* external oscillator connected to the OSC_IN pin.  The external clock signal can be either a square wave or a clipped sine wave, but must have a logic level signal with the same voltage as the chip's VDD (see datasheet section 6.3.7 for details).|
 |`USE_PLL_HSE_XTAL`|This is similar to the above but expects an 8MHz* crystal on OSC_IN and OSC_OUT.  See Page 132 of the datasheet for details.|
 |`USE_PLL_HSI`|This option uses the internal 16MHz (+-2%) HSI oscillator to generate clock.  This is accurate enough for a lot of applications and does not require any external components at all.|
 |`USE_PLL_MSI`|This option uses the internal 48MHz (+-8%) MSI oscillator to generate clock.  While this oscillator is less accurate by itself, it has the ability to automatically synchronize itself to the low speed (RTC) clock, allowing it to be much more accurate.  If you already have a low-speed oscillator connected, using the MSI is the simplest way to have an accurate core clock.|

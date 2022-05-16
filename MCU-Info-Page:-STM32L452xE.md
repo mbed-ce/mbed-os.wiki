@@ -44,3 +44,9 @@ By default, Mbed OS assumes that a 32.768kHz crystal is connected to the OSC32_I
 Mbed uses the 32-bit timer (TIM2) to drive the us ticker, meaning that it and its PWMs are unavailable for applications to use.
 ### -P Variant
 The 64 pin package of this processor comes in two variants, the -P version (with SMPS [Switched Mode Power Supply] support) and the regular one without this feature.  These versions are nearly identical from a software perspective, except that two IO pins, PC_5 and PD_2, are unavailable on the -P package.  Since the Nucleo dev board uses the -P package, these pins are not available in the Mbed OS headers for the MCU.  If you are using the non-P version and have a dire need for them, you could generate your own pin name headers ([instructions here](https://github.com/mbed-ce/mbed-os/tree/master/targets/TARGET_STM)) and create a custom target with them.
+
+## Datasheets
+- Electrical Datasheet: [DS11912](https://www.st.com/resource/en/datasheet/stm32l452re.pdf)
+- Programmer's Reference Manual: [RM0934](https://www.st.com/resource/en/reference_manual/rm0394-stm32l41xxx42xxx43xxx44xxx45xxx46xxx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+- Nucleo Board User Manual: [UM2206](https://www.st.com/resource/en/user_manual/dm00387966-stm32-nucleo-64-p-boards-stmicroelectronics.pdf)
+- Nucleo Board Schematic: [MB1319](https://www.st.com/resource/en/schematic_pack/mb1319-l412rbp-c01-schematic.pdf)

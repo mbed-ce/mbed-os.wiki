@@ -1,5 +1,7 @@
 # STM32L452xE MCU Overview
 
+![20220516_000317](https://user-images.githubusercontent.com/2099358/168537402-8c9fb07c-e009-47f0-8b3b-9c0e876e68a8.jpg)
+
 The STM32L452xE (and the NUCLEO_L452RE_P, its Mbed dev board) is a capable midrange chip in the STM32L4 family.  It is quite similar to its more popular cousin, the STM32L433, but features more than double the RAM and flash memory, so it's good for projects designed for that chip that outgrow the available space.
 
 ## Feature Overview

@@ -35,4 +35,12 @@ To configure which clock option you want to use, you will need to configure the 
 
 ## Low Speed (RTC) Clock
 
-By default, Mbed OS assumes that a 32.768kHz crystal is connected to the OSC32_IN and OSC32_OUT pins, and uses this crystal to drive the RTC as well as some peripherals that are active in sleep mode like the low-power timer.  In your design, it might make sense to get rid of this crystal if you're not making active use of the RTC.  If you do, make sure to set the option `"target.lse_available": 0` in json, which ill use the internal 
+By default, Mbed OS assumes that a 32.768kHz crystal is connected to the OSC32_IN and OSC32_OUT pins, and uses this crystal to drive the RTC as well as some peripherals that are active in sleep mode such as the low-power timer.  In your design, it might make sense to get rid of this crystal if you're not making active use of the RTC.  If you do, make sure to set the option `"target.lse_available": 0` in json, which will use the internal 32.7kHz +-10% oscillator instead.
+
+**WARNING: If you don't connect the low-speed crystal and don't set this option, your device will fail to boot with a "SetSysClock failed" error!** 
+
+## Other Notes
+### TIM2 Usage
+Mbed uses the 32-bit timer (TIM2) to drive the us ticker, meaning that it and its PWMs are unavailable for applications to use.
+### -P Variant
+The 64 pin package of this processor comes in two variants, the -P version (with SMPS [Switched Mode Power Supply] support) and the regular one without this feature.  These versions are nearly identical from a software perspective, except that two IO pins, PC_5 and PD_2, are unavailable on the -P package.  Since the Nucleo dev board uses the -P package, these pins are not available in the Mbed OS headers for the MCU.  If you are using the non-P version and have a dire need for them, you could generate your own pin name headers ([instructions here](https://github.com/mbed-ce/mbed-os/tree/master/targets/TARGET_STM)) and create a custom target with them.

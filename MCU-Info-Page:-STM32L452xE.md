@@ -7,7 +7,9 @@ The STM32L452xE (and the NUCLEO_L452RE_P, its Mbed dev board) is a capable midra
 ## Feature Overview
 | CPU | Flash/Code Memory | RAM | Communication Peripherals | Other Features |
 |---|---|---|---|---|
-| Cortex-M4F, clocked at up to 80 MHz | **Total:** 512 kiB<br>**Available to user:** 476.4 kiB | **Total:** 128 kiB (SRAM1) + 32 kiB (SRAM2)<br>**Available to user:** 117.4kiB<br>_Note: SRAM2 is currently not usable by Mbed OS_ | <ul><li>4x I2C</li><li>1x UART</li><li>1x LPUART</li><li>3x USART</li><li>3x SPI</li><li>1x CAN</li><li>1x USB (currently not supported)</li><li>1x EMMC (currently not supported)</li></ol> | <ul><li>DAC (AnalogOut)</li><li>ADC (AnalogIn)</li><li>PWM</li><li>RTC</li><li>Hardware RNG</li><li>Hardware CRC Engine</li><li>DMA (currently not supported)</li></ol>|
+| Cortex-M4F, clocked at up to 80 MHz | **Total:** 512 kiB<br>**Available to user:*** 476.4 kiB | **Total:** 128 kiB (SRAM1) + 32 kiB (SRAM2)<br>**Available to user:*** 117.4kiB<br>_Note: SRAM2 is currently not usable by Mbed OS_ | <ul><li>4x I2C</li><li>1x UART</li><li>1x LPUART</li><li>3x USART</li><li>3x SPI</li><li>1x CAN</li><li>1x USB (currently not supported)</li><li>1x EMMC (currently not supported)</li></ol> | <ul><li>DAC (AnalogOut)</li><li>ADC (AnalogIn)</li><li>PWM</li><li>RTC</li><li>Hardware RNG</li><li>Hardware CRC Engine</li><li>DMA (currently not supported)</li></ol>|
+
+*Available to user subtracts both regions of memory unusable by Mbed OS projects and the baseline memory used by a minimal build of Mbed OS.
 
 ## Configuring Clocking
 ### Core Clock

@@ -54,6 +54,7 @@ target_link_libraries(MyProgram mbed-os) # Can also link to mbed-baremetal here
 mbed_set_post_build(MyProgram)
 ```
 Note: Unlike Mbed OS 6, Mbed CE lets you create multiple executables, as well as STATIC and OBJECT libraries, in one CMake project.
+
 12. Build your program by running `ninja MyProgram` in the build directory
 13. Flash your program to the device by running `ninja flash-MyProgram` in the build directory.
 

@@ -33,3 +33,13 @@ udevadm info -a -n /dev/ttyACMxxx | grep '{serial}' | head -n1
 SUBSYSTEM=="tty", ATTRS{serial}=="<serial number>", SYMLINK+="tty<mbed board>", OWNER="jenkins"
 ```
 where `<mbed board>` and `<serial number>` are replaced by the mbed name and serial number.
+- Reload udev:
+```
+sudo udevadm control --reload-rules
+sudo udevadm trigger
+```
+- Create a folder matching the Mbed target name and link the serial port in the location that the build job expects:
+```
+sudo mkdir -p /mbed/<target name>
+sudo ln -s /dev/tty<target name> /mbed/<target name>/tty
+```

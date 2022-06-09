@@ -3,6 +3,7 @@
 sudo apt-get install aptitude
 sudo aptitude install gcc-arm-none-eabi cmake ninja-build
 ```
+Note: Mbed needs at least CMake 3.19, if you don't have that version or a newer one in your package manager you will need to compile it from source instead.
 
 ### Set up Jenkins Agent
 From here: https://www.gdcorner.com/2019/12/27/JenkinsHomeLab-P2-LinuxAgents.html

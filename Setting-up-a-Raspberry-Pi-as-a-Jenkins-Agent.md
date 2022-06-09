@@ -15,10 +15,10 @@ nano ~/.ssh/authorized_keys # paste the jenkins agent SSH public key into this f
 ```
 You can now add the RPi in Jenkins via Manage Nodes and Clouds > New Node
 - Remote Root Directory: /home/jenkins
-- Labels: <all Mbed targets connected to this node, separated by spaces>
+- Labels: `<all Mbed targets connected to this node, separated by spaces>`
 - Launch Method: Launch via SSH
-- Host: <IP address of node>
-- Credentials: <use the Jenkins node key>
+- Host: `<IP address of node>`
+- Credentials: `<use the Jenkins node key>`
 - Host Key Verification Strategy: Manually Trusted
 
 After clicking OK on this screen, the node should be available for use!
@@ -32,4 +32,4 @@ udevadm info -a -n /dev/ttyACMxxx | grep '{serial}' | head -n1
 ```
 SUBSYSTEM=="tty", ATTRS{serial}=="<serial number>", SYMLINK+="tty<mbed board>", OWNER="jenkins"
 ```
-where <mbed board> and <serial number> are replaced by the mbed name and serial number.
+where `<mbed board>` and `<serial number>` are replaced by the mbed name and serial number.

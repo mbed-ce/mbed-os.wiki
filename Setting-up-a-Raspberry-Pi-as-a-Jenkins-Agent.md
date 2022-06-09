@@ -1,7 +1,7 @@
 ### Install build tools
 ```
 sudo apt-get install aptitude
-sudo aptitude install gcc-arm-none-eabi cmake
+sudo aptitude install gcc-arm-none-eabi cmake ninja-build
 ```
 
 ### Set up Jenkins Agent

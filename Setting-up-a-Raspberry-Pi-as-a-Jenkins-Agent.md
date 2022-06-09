@@ -1,7 +1,9 @@
+This guide will walk you through setting up a Raspberry Pi (or another Linux machine) as a Jenkins agent for Mbed CE
+
 ### Install build tools
 ```
 sudo apt-get install aptitude
-sudo aptitude install gcc-arm-none-eabi cmake ninja-build
+sudo aptitude install gcc-arm-none-eabi cmake ninja-build openocd
 ```
 Note: Mbed needs at least CMake 3.19, if you don't have that version or a newer one in your package manager you will need to compile it from source instead.
 

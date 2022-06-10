@@ -46,3 +46,4 @@ sudo udevadm trigger
 sudo mkdir -p /mbed/<target name>
 sudo ln -s /dev/tty<target name> /mbed/<target name>/tty
 ```
+- If using ST-LINK devices, you'll also need the udev rules from here: https://github.com/stlink-org/stlink/tree/develop/config/udev/rules.d

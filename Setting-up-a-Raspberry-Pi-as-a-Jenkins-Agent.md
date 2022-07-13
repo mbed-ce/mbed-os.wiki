@@ -3,7 +3,8 @@ This guide will walk you through setting up a Raspberry Pi (or another Linux mac
 ### Install build tools
 ```
 sudo apt-get install aptitude
-sudo aptitude install gcc-arm-none-eabi cmake ninja-build openocd
+sudo aptitude install gcc-arm-none-eabi gdb-multiarch cmake ninja-build openocd
+sudo ln -s /usr/bin/gdb-multiarch /usr/bin/arm-none-eabi-gdb # Raspbian does not have arm-none-eabi-gdb directly, you have to use it through multiarch
 ```
 Note: Mbed needs at least CMake 3.19, if you don't have that version or a newer one in your package manager you will need to compile it from source instead.
 

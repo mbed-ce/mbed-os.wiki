@@ -15,8 +15,6 @@ This page will walk you through the process of setting up a totally blank projec
 }
 ```
 5. Make sure you have the needed Python requirements: `python -m pip install -r mbed-os/tools/requirements.txt`
-6. Configure Mbed OS for your board target (replace `<TARGET>` with your target): `mbedtools configure -t GCC_ARM -m <TARGET> --mbed-os-path mbed-os --output-dir .`
-Note: You will need to rerun this command if you change targets or change anything in mbed_app.json.
 7. Create a basic CMakeLists.txt:
 ```cmake
 cmake_minimum_required(VERSION 3.19)
@@ -24,7 +22,7 @@ cmake_policy(VERSION 3.19)
 
 # Initialize Mbed OS build system. 
 # Note: This block must be before the project() call.
-set(MBED_CONFIG_PATH ${CMAKE_CURRENT_SOURCE_DIR}) # Directory where mbed_config.cmake is located
+set(MBED_APP_JSON_PATH mbed_app.json)
 include(mbed-os/tools/cmake/app.cmake)
 add_subdirectory(mbed-os)
 

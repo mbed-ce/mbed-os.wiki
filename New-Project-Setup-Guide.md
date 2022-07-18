@@ -29,7 +29,7 @@ add_subdirectory(mbed-os)
 project(MyMbedApp)
 ```
 8. Create a build directory: `mkdir cmake-build-develop && cd cmake-build-develop`
-9. Run CMake: `cmake -GNinja -DCMAKE_BUILD_TYPE=Develop ..`
+9. Run CMake: `cmake -GNinja -DCMAKE_BUILD_TYPE=Develop .. -DMBED_TARGET=<your mbed target>`
 10. Create an empty program, MyProgram.cpp:
 ```cpp
 #include "mbed.h"

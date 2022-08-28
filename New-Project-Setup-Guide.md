@@ -28,6 +28,10 @@ include(mbed-os/tools/cmake/app.cmake)
 add_subdirectory(mbed-os)
 
 project(MyMbedApp)
+
+# add subdirectories and build targets here
+
+mbed_finalize_build()
 ```
 8. Create a build directory: `mkdir cmake-build-develop && cd cmake-build-develop`
 9. Run CMake: `cmake -GNinja -DCMAKE_BUILD_TYPE=Develop .. -DMBED_TARGET=<your mbed target>`
@@ -44,7 +48,7 @@ int main()
 	return 0;
 }
 ```
-11. Build your program by adding this to your CMakeLists:
+11. Build your program by adding this to your CMakeLists just before the end:
 ```cmake
 add_executable(MyProgram MyProgram.cpp)
 target_link_libraries(MyProgram mbed-os) # Can also link to mbed-baremetal here

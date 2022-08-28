@@ -21,9 +21,9 @@ The toolchain should now be set up!
 ## On Linux:
 _note: We do not recommend using the official Debian/Ubuntu `gcc-arm-none-eabi` package due to an as-yet-unfixed [bug](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=953844) that prevents proper compilation of Mbed OS.  As far as we can tell, the packages from ARM do not have this bug._
 
-1. Install CMake >= 3.16. 
-    - For most recent distros, e.g. Ubuntu 20.04 and newer, you can just use the package manager CMake package.
-    - For Ubuntu 16.04 and 18.04, use [this APT repo](https://apt.kitware.com/).
+1. Install CMake >= 3.19. 
+    - For recent distros, e.g. Ubuntu 22.04 and newer, you can just use the package manager CMake package.
+    - For Ubuntu 16.04, 18.04, and 20.04, use [this APT repo](https://apt.kitware.com/).
     - Many distros can also utilize the [CMake snap package](https://snapcraft.io/cmake). 
     - Otherwise, if your distro doesn't have a version recent enough, you may have to build it from source.
 2. Install [Ninja Build](https://ninja-build.org/).  On Ubuntu you can install it with `sudo apt-get install ninja-build`, though other distros may vary.

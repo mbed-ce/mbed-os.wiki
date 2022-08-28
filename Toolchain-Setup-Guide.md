@@ -1,4 +1,4 @@
-This page explains how to set up ARM GCC on your computer so that you can compile Mbed CE projects.  
+This page explains how to set up ARM GCC and other tools on your computer so that you can compile Mbed CE projects.  
 
 ## On Windows:
 1. Get CMake by downloading the installer from [here](https://cmake.org/download/). If you already have CMake installed, make sure it's at least version 3.16.  Make sure to select "Add CMake to the system PATH for all users" in the installer!

@@ -21,8 +21,9 @@ cmake_minimum_required(VERSION 3.19)
 cmake_policy(VERSION 3.19)
 
 # Initialize Mbed OS build system. 
-# Note: This block must be before the project() call.
+# Note: This block must be before the include of app.cmake
 set(MBED_APP_JSON_PATH mbed_app.json)
+
 include(mbed-os/tools/cmake/app.cmake)
 add_subdirectory(mbed-os)
 
@@ -36,12 +37,10 @@ project(MyMbedApp)
 
 int main()
 {
-
-
 	while(true) {}
 
 	// main() is expected to loop forever.
-	// If main() actually returns the processor will crash
+	// If main() actually returns the processor will halt
 	return 0;
 }
 ```

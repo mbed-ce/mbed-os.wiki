@@ -1,4 +1,4 @@
-This page will walk you through the process of setting up a totally blank project that uses Mbed OS.  Note that this already assumes you have the development environment set up, including ARM GCC, CMake, and Ninja (instructions todo).
+This page will walk you through the process of setting up a totally blank project that uses Mbed CE.  Note that this already assumes you have the development environment set up, including ARM GCC, CMake, and Ninja (instructions todo).
 
 1. Create empty Git repo: `git init`
 2. Add Mbed OS as a submodule: `git submodule add --depth 1 https://github.com/mbed-ce/mbed-os.git mbed-os`

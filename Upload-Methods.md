@@ -134,7 +134,9 @@ Probe UID to pass to pyOCD commands.  This selects which upload tool is used whe
 
 This upload method utilizes the [OpenOCD](http://openocd.org/) application to flash and debug your processor.  OpenOCD is highly configurable and supports a huge array of targets, from processors to flash memories to FPGAs.  However, this flexibility comes at a cost: it can be a bit of a pain to configure.  Using OpenOCD with your target requires you to select the appropriate configuration scripts from its vast array of included scripts, or to write your own if there is no appropriate option.  Once this is set up, OpenOCD can then be used as a GDB server and flash programmer.
 
-OpenOCD can be installed through most distro package managers, and Windows binaries can be downloaded from [here](http://www.freddiechopin.info/en/download/category/4-openocd).  Once OpenOCD is installed to a standard location (extract the Windows version to Program Files), it should be automatically be detected by CMake.
+OpenOCD can be installed through most distro package managers, and Windows binaries can be downloaded from [here](https://github.com/openocd-org/openocd/releases/latest).  On Windows, once the OpenOCD folder has been extracted into Program Files, it should be automatically be detected by CMake.
+
+Note: We recommend using at least openocd 0.11, as this brings in a great deal of improvements and fixes.
 
 ### Parameters
 
@@ -156,7 +158,11 @@ This uploader uses STMicroelectronics' official upload and debugging tools for i
 
 In my testing, STM32Cube is at least 5 times faster than PyOCD at uploading code to the chip, so if you have a large program it might be worth taking the time to set up.  Also, its debugger seems to be considerably faster at things like setting breakpoints and single-stepping through code.
 
-To use *STM32CubeProg only*, find the `STM32_Programmer_CLI` executable on your system and pass the `-DSTM32CubeProg_PATH=<path to STM32_Programmer_CLI>` argument to CMake to point to it.  To use the programmer and the debugger, you must first install STM32Cube IDE.  If you installed to the default install location, CMake should find it automatically.  If not, set the `STM32CUBE_IDE_PATH` variable to point to the IDE install dir, which CMake will use to find the other tools.  Note that on Macs this needs to point to the IDE dir inside the app package, e.g. `-DSTM32CUBE_IDE_PATH=/Applications/STM32CubeIDE.app/Contents/Eclipse`
+If you need the *programmer only*, you can install the relatively lightweight [STM32CubeProg](https://www.st.com/en/development-tools/stm32cubeprog.html) application.  Once installed, find the `STM32_Programmer_CLI` executable in its install dir and pass the `-DSTM32CubeProg_PATH=<path to STM32_Programmer_CLI>` argument to CMake to point to it.  
+
+If you need the programmer and the debugger, you must install the whole STM32Cube IDE.  If you installed to the default install location, CMake should find it automatically.  If not, set the `STM32CUBE_IDE_PATH` variable to point to the IDE install dir, which CMake will use to find the other tools.  Note that on Macs this needs to point to the IDE dir inside the app package, e.g. `-DSTM32CUBE_IDE_PATH=/Applications/STM32CubeIDE.app/Contents/Eclipse`.
+
+_Yes, it's annoying that the entire multi-gigabyte IDE must be installed just for the GDB server executable it contains.  Unfortunately, ST's license terms prohibit distributing this program separately._
 
 ### Parameters: 
 
@@ -188,7 +194,7 @@ Serial number of the ST-Link probe to connect to.  If blank, will connect to any
 
 ## stlink
 
-This upload method is an open-source version of ST's STM32CUBE application, supporting a wider range of devices and host machines.  It can be downloaded from [the project releases page](https://github.com/stlink-org/stlink/releases), and also installed through your package manager on many linux distributions.  
+This upload method is an open-source version of ST's STM32CUBE application, supporting a wider range of devices and host machines.  It can be downloaded from [the project releases page](https://github.com/stlink-org/stlink/releases/latest), and also installed through your package manager on many linux distributions.  On Windows, once the stlink folder has been extracted into Program Files, it should be automatically be detected by CMake.
 
 ### Parameters
 

@@ -14,7 +14,7 @@ This page will walk you through the process of setting up a totally blank projec
     }
 }
 ```
-5. Make sure you have the needed Python requirements: `python -m pip install -r mbed-os/tools/requirements.txt`
+5. Make sure you have the needed Python requirements: `python3 -m pip install -r mbed-os/tools/requirements.txt` (use python instead of python3 on Windows)
 7. Create a basic CMakeLists.txt:
 ```cmake
 cmake_minimum_required(VERSION 3.19)

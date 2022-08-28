@@ -40,6 +40,3 @@ _note: We do not recommend using the official Debian/Ubuntu `gcc-arm-none-eabi` 
 8. Lastly, make sure Pip is installed to your system python.  This depends on your specific distro, but on Ubuntu you should be able to run `sudo apt-get install python3-pip python3-setuptools python3-wheel`.
 
 The toolchain should now be set up!
-
-# Other Useful Tools
-Besides the ARM toolchain, there are some other tools that you might want/need as you work on Mbed OS development.  Mainly these will provide debugging and flashing support for different boards and chips.

@@ -42,7 +42,7 @@ This sets the default upload method that CMake will use if one is not explicitly
 
 This controls the port that GDB servers will be run on when debugging.  A value higher than 1024 is recommended to allow debugging without root on Linux/Mac.
 
-## MBed USB Upload Method
+## Mbed USB
 
 This upload method interfaces with standard MBed boards which present themselves as USB drives.  The Mbed python tools are used to automatically locate and flash boards connected to the system.
 
@@ -70,7 +70,7 @@ On some boards, Mbed Tools has to connect to the board's serial port in order to
 
 UID of the Mbed board to be programmed.  This is only needed if multiple of the same target are connected to your machine -- if it is not set, any one target will be flashed.  You can get a the list of UIDs from `python -m pyocd list`.
 
-## J-Link Upload Method
+## J-Link
 
 This upload method connects to your processor via a J-Link JTAG box and the J-Link command line tools.  It supports both flashing and debugging.  CMake will automatically locate the J-Link tools in their standard install locations on Windows, Mac, and Linux.
 

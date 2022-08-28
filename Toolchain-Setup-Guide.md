@@ -1,0 +1,41 @@
+This page explains how to set up ARM GCC on your computer so that you can compile Mbed CE projects.  
+
+## On Windows:
+1. Get CMake by downloading the installer from [here](https://cmake.org/download/). If you already have CMake installed, make sure it's at least version 3.16.  Make sure to select "Add CMake to the system PATH for all users" in the installer!
+2. Download the latest Ninja Build binary from [here](https://github.com/ninja-build/ninja/releases) (grab ninja-win.zip).  Then, you need to extract the exe file to somewhere on your PATH.  Note: It might be convenient to put it into the CMake bin folder (C:\Program Files\CMake\bin) since the CMake installer has already added that to your PATH.
+3. Go to ARM's [toolchain download page](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) and download the exe installer under "Windows (mingw-w64-i686) hosted cross toolchains" &gt; "AArch32 bare-metal target (arm-none-eabi)".  Then, execute it and go through the installer, making sure to check the "Add path to environment variable" box!
+4. If you don't already have it, install [Python 3](https://www.python.org/downloads/) so that you can run python from the command line.  Don't forget to click the "add to path" checkbox when installing Python!
+5. Reboot your machine so that the changes to your PATH are applied.
+
+The toolchain should now be set up!
+
+## On Mac:
+1. If you don't already have Homebrew, install it according to its instructions [here](https://brew.sh/).
+2. Install cmake and ninja with `brew install cmake ninja` in the terminal.
+3. Add a Brew remote for the ARM toolchain: `brew tap osx-cross/arm`
+4. Install the toolchain: `brew install arm-gcc-bin`
+5. Lastly, make sure Pip is installed to your system python.  In a terminal, run `sudo -H python3 -m easy_install pip` 
+
+The toolchain should now be set up!
+
+## On Linux:
+_note: We do not recommend using the official Debian/Ubuntu `gcc-arm-none-eabi` package due to an as-yet-unfixed [bug](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=953844) that prevents proper compilation of Mbed OS.  As far as we can tell, the packages from ARM do not have this bug._
+
+1. Install CMake >= 3.16. 
+    - For most recent distros, e.g. Ubuntu 20.04 and newer, you can just use the package manager CMake package.
+    - For Ubuntu 16.04 and 18.04, use [this APT repo](https://apt.kitware.com/).
+    - Many distros can also utilize the [CMake snap package](https://snapcraft.io/cmake). 
+    - Otherwise, if your distro doesn't have a version recent enough, you may have to build it from source.
+2. Install [Ninja Build](https://ninja-build.org/).  On Ubuntu you can install it with `sudo apt-get install ninja-build`, though other distros may vary.
+2. Go to ARM's [toolchain download page](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) and download the tar.xz toolchain under "x86_64 Linux hosted cross toolchains" &gt; "AArch32 bare-metal target (arm-none-eabi)".
+    - Note: If using an ARM64 machine like a Raspberry Pi, get the "AArch64 Linux hosted" build instead.
+3. Open a terminal in the folder where you downloaded the tar.xz file, and extract it with `tar xf arm-gnuXXXX.tar.xz` (replace "arm-gnuXXXX" with the full name of the toolchain file)
+3. Using the terminal, copy the entire folder to /usr/local on your machine by running: `sudo mv arm-gnuXXXX /usr/local/gcc-arm`.
+4. Navigate to your home directory by typing cd ~. Then, create a bash profile if you don't already have one by typing `nano .bash_profile`
+    - If you use zsh, use .zshrc instead of .bash_profile in these steps
+5. Add the following line to the end of your .bash_profile file: `export PATH=/usr/local/gcc-arm/bin:$PATH`
+6. Save the file and exit by hitting Ctrl-O, then Enter, then Ctrl-X
+7. Restart all terminal windows or run `source ~/.bash_profile` in all open terminal windows.
+8. Lastly, make sure Pip is installed to your system python.  This depends on your specific distro, but on Ubuntu you should be able to run `sudo apt-get install python3-pip python3-setuptools python3-wheel`.
+
+The toolchain should now be set up!

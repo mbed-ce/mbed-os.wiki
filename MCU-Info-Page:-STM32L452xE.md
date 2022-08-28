@@ -37,7 +37,7 @@ To configure which clock option you want to use, you will need to configure the 
 
 *The L452RE can accept any input clock from 4-48MHz, but Mbed OS currently hardcodes the configuration for 8MHz.  Want to change this?  You will first need to create a custom target that replaces the builtin `NUCLEO_L452RE_P` target and includes its own version of the [system_clock.c](https://github.com/mbed-ce/mbed-os/blob/master/targets/TARGET_STM/TARGET_STM32L4/TARGET_STM32L452xE/system_clock.c) file.    Then, you will need to change the PLL configuration [here](https://github.com/mbed-ce/mbed-os/blob/e3e6ca8737d0baad216725373462802b5c456adc/targets/TARGET_STM/TARGET_STM32L4/TARGET_STM32L452xE/system_clock.c#L121) so that the PLL outputs 80MHz with your input clock.  Finally, you must define the macro HSE_VALUE to your new external clock frequency (e.g. by putting `"macros_add": ["HSE_VALUE=16000000"]` in your custom target).
 
-## Low Speed (RTC) Clock
+### Low Speed (RTC) Clock
 
 By default, Mbed OS assumes that a 32.768kHz crystal is connected to the OSC32_IN and OSC32_OUT pins, and uses this crystal to drive the RTC as well as some peripherals that are active in sleep mode such as the low-power timer.  In your design, it might make sense to get rid of this crystal if you're not making active use of the RTC.  If you do, make sure to set the option `"target.lse_available": 0` in json, which will use the internal 32.7kHz +-10% oscillator instead.
 

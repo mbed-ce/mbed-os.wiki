@@ -1,4 +1,4 @@
-This page will show you how to take an existing Mbed CE project and develop it using the CLion IDE.
+This page will show you how to take an existing Mbed CE project and use it with the CLion IDE.
 
 ## Installing CLion
 

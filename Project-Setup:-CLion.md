@@ -56,7 +56,7 @@ Note: Mbed OS tends to clutter this menu up with its own targets.  To find your 
 
 4. With the configuration selected, click the green bug button at the top.  You should be dropped into a debugging session, and be able to set breakpoints or halt the processor as needed.
 
-Note: With CLion, the GDB command line console is available by going to the GDB tab in the Debug menu.
+Note: With CLion, the GDB command line console is available by going to the GDB tab in the Debug panel.
 
 ![image](https://user-images.githubusercontent.com/2099358/187105850-0632954a-6ecb-44ae-960d-d848ef732cc8.png)
 

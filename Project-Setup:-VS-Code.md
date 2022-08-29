@@ -5,9 +5,11 @@ This page will show you how to take an existing Mbed CE project and develop it u
 1. If you don't have VS Code, you'll need to install it per the instructions [here](https://code.visualstudio.com/download).  Open it, and go through the getting started wizard according to your preferences.
 2. Go to the Extensions menu on the left, then search for and install the following extensions:
     - C/C++
+    - Better C++ Syntax (recommended addon for C/C++)
     - CMake Tools (allows building CMake projects)
     - CMake (syntax higlighting for CMake)
-    - Cortex-Debug (allows VS Code to connect to an embedded GDB server).  NOTE: If you have GDB 8 (common in older GNU ARM toolchains) you will need to install version 1.4.4 of this extension, future versions dropped support for it.  
+    - Cortex-Debug (allows VS Code to connect to an embedded GDB server).  
+       - NOTE: If you have GDB 8 (common in older GNU ARM toolchains) you will need to install version 1.4.4 of this extension, future versions dropped support for it.  
 
 ## Loading your Project
 1. Go to File > Open Folder, and browse to the root directory of the Mbed project
@@ -50,7 +52,7 @@ board:
 
 Just replace `YOUR_MBED_TARGET` with your Mbed target name (e.g. `LPC1768` or `NUCLEO_L452RE_P`), and replace `YOUR_UPLOAD_METHOD` with your [upload method name](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods) (e.g. `MBED` or `OPENOCD`).
 
-Later on, if you want your project to support multiple different Mbed targets, you can add them to this file.
+Later on, if you want your project to support multiple different Mbed targets, you can add them as entries in the `board:` section in this file.
 
 6. Now, select your variant. Use Ctrl-Shift-P and find CMake: Select Variant. Then choose the variant you want.  I'd recommend starting with the Develop one for general use.
 
@@ -60,3 +62,26 @@ Later on, if you want your project to support multiple different Mbed targets, y
 7.  If all goes well, you should see the CMake project successfully configure and load.  If not, you may need to double-check the [toolchain setup guide](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide) to make sure everything is set up OK.
 
 NOTE: When working with Mbed projects, "CMake: Delete Cache and Reconfigure" is your friend if things break.  If your project did not find the compilers successfully, or things moved on the disk, or you're getting other errors, make it your first recourse to try this option.
+
+## Building and Flashing Code
+
+1. To choose your build target, use Ctrl-Shift-P and find "CMake: Set Build Target". Then, choose the target you want from the list. Just like on the command line, targets starting with flash- will upload a program to your Mbed board, while others just build the code.
+
+![image](https://user-images.githubusercontent.com/2099358/187106428-b84aaeb7-c011-4763-9539-b2baad905858.png)
+
+2. Start a build, either by pressing the Build button on the bottom toolbar or by pressing F7. The code should compile!
+
+## Debugging
+1. First, if you haven't already, you will need to make sure the project is configured to use an upload method that supports debugging. Read about upload methods on the [Upload Methods page](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods), and select a method to use using the `UPLOAD_METHOD:` option in cmake-variants.yaml.
+2. Now, we need to start the GDB server that CLion connects to.  Once your board is plugged in, open a terminal in the `build` directory and run `ninja gdbserver`.
+3. In VS Code, open the Run and Debug sidebar and click the pulldown menu at the top.  Then, find the configuration matching your executable.  This will  start with "Connect to GDB", then your target name.  Make sure to select the one that matches your build variant too -- if you most recently flashed code using the Develop variant, don't pick the "Debug" one from the menu or things will be broken!
+
+![image](https://user-images.githubusercontent.com/2099358/187106928-d0f37ad2-d2aa-4f91-bdb1-8fcbdd8c2b00.png)
+
+4. Click the play button at the top left.  You should be dropped into a debugging session, and be able to set breakpoints or halt the processor as needed.
+
+Note: In VS Code, the GDB command line console is available by going to the DEBUG CONSOLE tab at the bottom.  You can use this console in parallel with the GUI to evaluate expressions and set breakpoints.
+
+![image](https://user-images.githubusercontent.com/2099358/187107446-d88e6647-5027-443d-b230-0bacbe5d3679.png)
+
+Note: To reset the MCU, type `monitor reset` into the debug console.

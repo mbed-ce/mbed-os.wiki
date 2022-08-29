@@ -84,4 +84,4 @@ Note: In VS Code, the GDB command line console is available by going to the DEBU
 
 ![image](https://user-images.githubusercontent.com/2099358/187107446-d88e6647-5027-443d-b230-0bacbe5d3679.png)
 
-Note: To reset the MCU, type `monitor reset` into the debug console.
+Note: To reset the MCU, press the green power button at the top center.

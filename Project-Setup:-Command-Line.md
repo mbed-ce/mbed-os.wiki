@@ -1,5 +1,6 @@
 This page will show you how to take an existing Mbed CE project, build it, and debug it using command line tools.
 
+## Building
 1. Open a terminal in the project directory.
 2. Make sure you have the needed Python requirements: `python3 -m pip install -r mbed-os/tools/requirements.txt` (use python instead of python3 on Windows)
 3. Create and enter a build directory: `mkdir build && cd build`
@@ -13,6 +14,6 @@ This page will show you how to take an existing Mbed CE project, build it, and d
 
 Suppose you want to debug an executable by the name of MyProgram.  
 
-1. First, if you haven't already, you will need to make sure the project is configured to use an upload method that supports debugging.  Read about upload methods on the [Upload Methods page](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-VS-Code-IDE), and select a method to use using the `-DUPLOAD_METHOD=<method>` flag to CMake. 
+1. First, if you haven't already, you will need to make sure the project is configured to use an upload method that supports debugging.  Read about upload methods on the [Upload Methods page](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods), and select a method to use using the `-DUPLOAD_METHOD=<method>` flag to CMake. 
 2. Now, plug in your target and start a GDB server for it by running `ninja gdbserver` in the build directory.
 3. Finally, open another terminal in the build directory and run `ninja debug-MyProgram`.  You should be dropped into a GDB session connected to your target!

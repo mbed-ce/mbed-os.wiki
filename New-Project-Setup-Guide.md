@@ -33,9 +33,7 @@ project(MyMbedApp)
 
 mbed_finalize_build()
 ```
-8. Create a build directory: `mkdir cmake-build-develop && cd cmake-build-develop`
-9. Run CMake: `cmake -GNinja -DCMAKE_BUILD_TYPE=Develop .. -DMBED_TARGET=<your mbed target>`
-10. Create an empty program, MyProgram.cpp:
+8. Create an empty program, MyProgram.cpp:
 ```cpp
 #include "mbed.h"
 
@@ -48,7 +46,7 @@ int main()
 	return 0;
 }
 ```
-11. Build your program by adding this to your CMakeLists just before the end:
+9. Create build rules for your program by adding this to your CMakeLists just before the end:
 ```cmake
 add_executable(MyProgram MyProgram.cpp)
 target_link_libraries(MyProgram mbed-os) # Can also link to mbed-baremetal here
@@ -56,6 +54,7 @@ mbed_set_post_build(MyProgram)
 ```
 Note: Unlike Mbed OS 6, Mbed CE lets you create multiple executables, as well as STATIC and OBJECT libraries, in one CMake project.
 
-12. Build your program by running `ninja MyProgram` in the build directory
-13. Flash your program to the device by running `ninja flash-MyProgram` in the build directory.
-
+10. Now, you are ready to set up the CMake project for editing.  We have three ways to do this:
+    - On the [command line](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-Command-Line)
+    - Using the [CLion IDE](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-CLion)
+    - Using the [VS Code IDE](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-VS-Code)

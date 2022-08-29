@@ -24,7 +24,7 @@ The below table lists each upload method, the device types it works on, its _par
 |pyOCD|`-DUPLOAD_METHOD=PYOCD`|✔️|✔️|Medium|Almost all Mbed boards.  Custom boards with an ST-Link or DAPLink probe.
 |OpenOCD|`-DUPLOAD_METHOD=OPENOCD`|✔️|✔️|Fast, if configured properly|Many different debug probes, including DAPLink and ST-Link.  However, requires configuration.
 |STM32Cube|`-DUPLOAD_METHOD=STM32CUBE`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
-|stlink|`-DUPLOAD_METHOD=stlink`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
+|stlink|`-DUPLOAD_METHOD=STLINK`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
 
 ### Common Parameter (for all methods)
 

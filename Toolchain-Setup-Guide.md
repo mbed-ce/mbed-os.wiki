@@ -4,7 +4,22 @@ This page explains how to set up ARM GCC and other tools on your computer so tha
 1. Get CMake by downloading the installer from [here](https://cmake.org/download/). If you already have CMake installed, make sure it's at least version 3.16.  Make sure to select "Add CMake to the system PATH for all users" in the installer!
 2. Download the latest Ninja Build binary from [here](https://github.com/ninja-build/ninja/releases) (grab ninja-win.zip).  Then, you need to extract the exe file to somewhere on your PATH.  Note: It might be convenient to put it into the CMake bin folder (C:\Program Files\CMake\bin) since the CMake installer has already added that to your PATH.
 3. Go to ARM's [toolchain download page](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) and download the exe installer under "Windows (mingw-w64-i686) hosted cross toolchains" &gt; "AArch32 bare-metal target (arm-none-eabi)".  Then, execute it and go through the installer, making sure to check the "Add path to environment variable" box!
-4. If you don't already have it, install [Python 3](https://www.python.org/downloads/) so that you can run python from the command line.  Don't forget to click the "add to path" checkbox when installing Python!
+4. If you don't already have it, install [Python 3](https://www.python.org/downloads/) so that you can run python from the command line.  Note: Windows Store version not recommended.  To make sure Python gets installed correctly, follow the install process below:
+
+On the first screen, select the "Add Python 3.x to PATH" checkbox, then click "Customize installation"
+![Python installer screen 1](https://user-images.githubusercontent.com/2099358/188504261-450ebf3a-7cdf-46ae-a2f9-4e071e0b9b2f.png)
+
+Click Next on the second screen.
+
+![Python installer screen 2](https://user-images.githubusercontent.com/2099358/188504354-7451910d-adb8-4466-a2f5-fd52c7c68ea2.png)
+
+On the third screen, check "Install for all users".  Also, make sure "Add Python to environment variables" is checked.
+  
+![Python installer screen 3](https://user-images.githubusercontent.com/2099358/188504519-e1d2e035-7727-4a85-9f9b-91c01d119a77.png)
+
+
+
+    
 5. Reboot your machine so that the changes to your PATH are applied.
 
 The toolchain should now be set up!

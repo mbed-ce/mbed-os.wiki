@@ -30,6 +30,7 @@ Note: CLion is a paid product for commercial use, costing about $100 (there's a 
 
 ![Build Profiles Screen](https://user-images.githubusercontent.com/2099358/188508936-ed9958f1-ae2c-472d-b507-ef7bec556419.png)
 
+Finally, hit Finish.
 
 6.  If all goes well, you should see the CMake project successfully configure and load.  If not, you may need to double-check the [toolchain setup guide](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide) to make sure everything is set up OK.
 

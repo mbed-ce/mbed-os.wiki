@@ -25,10 +25,10 @@ Note: CLion is a paid product for commercial use, costing about $100 (there's a 
 
 ![image](https://user-images.githubusercontent.com/2099358/187101341-b8bb3788-61be-4182-b44e-979d81f223a4.png)
 
-5. Now, you will get a wizard to create a build profile.  For now, change the "Name" and "Build type" settings to "Develop".  Also, in the "CMake Options" field, set MBED_TARGET to match your board and, optionally, specify the upload method to use.
+5. Now, you will get a wizard to create a build profile.  For now, change the "Name" and "Build type" settings to "Develop".  Also, in the "CMake Options" field, set MBED_TARGET to match your board name (e.g. `-DMBED_TARGET=NUCLEO_L452RE_P` for the Nucleo L452RE board). Also, optionally you can specify the [upload method](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods) to use.
     - If you need Debug or Release configurations, you can come back here later and create them following the same process.
 
-![image](https://user-images.githubusercontent.com/2099358/187101717-e80f9f83-b4f7-4d35-b1d4-bf85f2250780.png)
+![Build Profiles Screen](https://user-images.githubusercontent.com/2099358/188508936-ed9958f1-ae2c-472d-b507-ef7bec556419.png)
 
 
 6.  If all goes well, you should see the CMake project successfully configure and load.  If not, you may need to double-check the [toolchain setup guide](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide) to make sure everything is set up OK.

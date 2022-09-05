@@ -34,7 +34,7 @@ Finally, hit Finish.
 
 6.  If all goes well, you should see the CMake project successfully configure and load.  If not, you may need to double-check the [toolchain setup guide](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide) to make sure everything is set up OK.
 
-NOTE: When working with Mbed projects, the Tools > CMake > Reset Cache and Reload Project option is your friend if things break.  If your project did not find the compilers successfully, or things moved on the disk, or you're getting other errors, make it your first recourse to try this option.
+NOTE: When working with Mbed projects, the Tools > CMake > Reset Cache and Reload Project option is your friend if things break.  If your project did not find the compilers successfully, things moved on the disk, or you're getting other errors, make it your first recourse to try this option.
 
 ![image](https://user-images.githubusercontent.com/2099358/187102104-81c52e9c-dbd8-435c-82fa-20eb68a25dc7.png)
 

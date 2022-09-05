@@ -17,8 +17,7 @@ On the third screen, check "Install for all users".  Also, make sure "Add Python
   
 ![Python installer screen 3](https://user-images.githubusercontent.com/2099358/188504519-e1d2e035-7727-4a85-9f9b-91c01d119a77.png)
 
-
-
+The installer should now run and complete.
     
 5. Reboot your machine so that the changes to your PATH are applied.
 

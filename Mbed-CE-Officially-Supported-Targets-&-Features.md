@@ -1,7 +1,9 @@
 # Targets
 |Company|MCU Name|Dev Board Name|Maintainer|
 |---|---|---|---|
+|ST Micro|STM32L446xE|`NUCLEO_L446RE`||
 |ST Micro|STM32L452xE|`NUCLEO_L452RE_P`|@multiplemonomials (Jamie Smith)|
+|ST Micro|STM32F767xI|`NUCLEO_F767ZI`||
 |NXP|LPC1768|`LPC1768`|@multiplemonomials (Jamie Smith)|
 
 # Features

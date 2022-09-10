@@ -134,7 +134,7 @@ Probe UID to pass to pyOCD commands.  This selects which upload tool is used whe
 
 This upload method utilizes the [OpenOCD](http://openocd.org/) application to flash and debug your processor.  OpenOCD is highly configurable and supports a huge array of targets, from processors to flash memories to FPGAs.  However, this flexibility comes at a cost: it can be a bit of a pain to configure.  Using OpenOCD with your target requires you to select the appropriate configuration scripts from its vast array of included scripts, or to write your own if there is no appropriate option.  Once this is set up, OpenOCD can then be used as a GDB server and flash programmer.
 
-OpenOCD can be installed through most distro package managers, and Windows binaries can be downloaded from [here](https://github.com/openocd-org/openocd/releases/latest).  On Windows, once the OpenOCD folder has been extracted into Program Files, it should be automatically be detected by CMake.
+OpenOCD can be installed through most distro package managers, and Windows binaries can be downloaded from [here](https://github.com/openocd-org/openocd/releases/latest).  On Windows, if you extract the downloaded files into a folder called e.g. `openocd-0.11` in Program Files, it should be automatically be detected by CMake.
 
 Note: We recommend using at least openocd 0.11, as this brings in a great deal of improvements and fixes.
 

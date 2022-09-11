@@ -28,9 +28,10 @@ You can now add the RPi in Jenkins via Manage Nodes and Clouds > New Node
 After clicking OK on this screen, the node should be available for use!
 
 ### Set up udev rules
-- Get serial number of Mbed device from its tty:
+- First, you need to figure out what tty device corresponds to the Mbed board.  It will generally be one of the /dev/ttyACMx devices, which you can list by running `ls -l /dev/ttyACM*`.  Maybe the easiest way to identify the right one is to unplug and replug the board and see which ttyACM device vanishes and reappears.
+- Then, get the serial number of the Mbed device from its tty:
 ```
-udevadm info -a -n /dev/ttyACMxxx | grep '{serial}' | head -n1
+udevadm info -a -n /dev/ttyACMx | grep '{serial}' | head -n1
 ```
 - Create a file `/etc/udev/rules.d/99-usb-serial.rules` with contents like:
 ```

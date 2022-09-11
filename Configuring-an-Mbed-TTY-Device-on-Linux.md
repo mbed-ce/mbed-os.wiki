@@ -8,9 +8,9 @@ udevadm info -a -n /dev/ttyACMx | grep '{serial}' | head -n1
 ```
 3. Create a file `/etc/udev/rules.d/99-usb-serial.rules` with contents like:
 ```
-SUBSYSTEM=="tty", ATTRS{serial}=="<serial number>", MODE:="0666", SYMLINK+="tty<mbed target>", OWNER="<your user>"
+SUBSYSTEM=="tty", ATTRS{serial}=="<serial number>", MODE:="0666", SYMLINK+="tty<mbed target>", OWNER="<your username>"
 ```
-where `<mbed board>` and `<serial number>` are replaced by the mbed target name and serial number, and `<your user>` is replaced by your username.
+where `<mbed board>` and `<serial number>` are replaced by the mbed target name and serial number, and `<your username>` is replaced by your username.
 
 For example, for my NUCLEO_F429ZI board, it looks like this:
 ```
@@ -25,4 +25,9 @@ sudo udevadm trigger
 6. To connect to it, install minicom, then run `minicom -D /dev/tty<mbed target> -b 115200` (or substitute a different baud rate if your code is not configured for 115200 baud)
 
 ## Setting Up Udev Rules
-To enable non-root users to access the device for programming, you may also need to add udev rules that set the correct permissions.  Download this config file [here](https://github.com/arduino/OpenOCD/blob/master/contrib/60-openocd.rules) and copy it to /etc/udev/rules.d.  Then, reload udev as above.  You may also need to add your user account to the "plugdev" group if it's not already.
+To enable non-root users to access the device for programming, you may also need to add udev rules that set the correct permissions.  Download this config file [here](https://github.com/arduino/OpenOCD/blob/master/contrib/60-openocd.rules) and copy it to /etc/udev/rules.d.  Then, reload udev as above.  You may also need to add your user account to the "plugdev" group if it's not already:
+
+```
+sudo usermod -G plugdev <your username>
+```
+Then, log out and log in to make the change effective.

@@ -24,4 +24,4 @@ sudo udevadm trigger
 6. To connect to it, install minicom, then run `minicom -D /dev/tty<mbed target> -b 115200` (or substitute a different baud rate if your code is not configured for 115200 baud)
 
 ## Setting Up Udev Rules
-To enable ordinary users to 
+To enable non-root users to access the device for programming, you may also need to add udev rules that set the correct permissions.  Download this config file [here](https://github.com/arduino/OpenOCD/blob/master/contrib/60-openocd.rules) and copy it to /etc/udev/rules.d.  Then, reload udev as above.  You may also need to add your user account to the "plugdev" group if it's not already.

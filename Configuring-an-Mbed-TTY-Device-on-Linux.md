@@ -1,6 +1,6 @@
 By default, when you plug in an Mbed device to a Linux machine, it will get an arbitrary path (e.g. /dev/ttyACM0), and this path can even change depending on the order you plug things in.  This page will show you how to configure an Mbed device to have a consistent path on Linux, and also how to set the permissions so that it can be programmed without root.
 
-# Setting up the TTY
+## Setting up the TTY
 1. First, you need to figure out what tty device corresponds to the Mbed board.  It will generally be one of the /dev/ttyACMx devices, which you can list by running `ls -l /dev/ttyACM*`.  Maybe the easiest way to identify the right one is to unplug and replug the board and see which ttyACM device vanishes and reappears.
 2. Then, once you have found it, get the serial number of the Mbed device from its tty:
 ```

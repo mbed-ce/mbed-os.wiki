@@ -1,4 +1,6 @@
-By default, when you plug in an Mbed device to a Linux machine, it will get an arbitrary path (e.g. /dev/ttyACM0), and this path can even change depending on the order you plug things in.  This page will show you how to configure an Mbed device to have a consistent path on Linux, and also how to set the permissions so that it can be programmed without root.
+By default, when you plug in an Mbed device to a Linux machine, it will get an arbitrary path (e.g. /dev/ttyACM0), and this path can even change depending on the order you plug things in.  This can be really annoying, especially if you are working with multiple Mbed devices at the same time.
+
+This page will show you how to configure an Mbed device to have a consistent path on Linux, and also how to set the permissions so that it can be programmed without root.
 
 ## Setting up the TTY
 1. First, you need to figure out what tty device corresponds to the Mbed board.  It will generally be one of the /dev/ttyACMx devices, which you can list by running `ls -l /dev/ttyACM*`.  Maybe the easiest way to identify the right one is to unplug and replug the board and see which ttyACM device vanishes and reappears.
@@ -16,6 +18,8 @@ For example, for my NUCLEO_F429ZI board, it looks like this:
 ```
 SUBSYSTEM=="tty", ATTRS{serial}=="066CFF343537424257254941", MODE:="0666", SYMLINK+="ttyNUCLEO_F429ZI", OWNER="jsmith"
 ```
+:warning: **If you have multiple of the same Mbed board, give them different symlink names, e.g. `ttyNUCLEO_F429ZI_1` and `ttyNUCLEO_F429ZI_2`.**
+
 4. Reload udev:
 ```
 sudo udevadm control --reload-rules

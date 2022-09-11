@@ -46,6 +46,8 @@ This controls the port that GDB servers will be run on when debugging.  A value 
 
 This upload method interfaces with standard MBed boards which present themselves as USB drives.  The Mbed python tools are used to automatically locate and flash boards connected to the system.
 
+> :warning: **Personally, I have found the MBED upload method to be extremely unreliable on Linux.** It seems to be some sort of issue with the CMSIS-DAP firmware.  If code uploads are not working reliably, switch to one of the other upload methods.
+
 ### Parameters
 
 > MBED_UPLOAD_ENABLED

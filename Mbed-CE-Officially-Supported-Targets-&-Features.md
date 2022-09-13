@@ -7,6 +7,6 @@
 |ST Micro|STM32L452xE|`NUCLEO_L452RE_P`|@multiplemonomials (Jamie Smith)|
 |ST Micro|STM32F767xI|`NUCLEO_F767ZI`||
 |ST Micro|STM32H743xI|`NUCLEO_H743ZI2`||
-|NXP|LPC1768|`LPC1768`|@multiplemonomials (Jamie Smith)|
+|NXP|[LPC1768](https://github.com/mbed-ce/mbed-os/wiki/MCU-Info-Page:-LPC1768)|`LPC1768`|@multiplemonomials (Jamie Smith)|
 
 # Features

@@ -50,4 +50,4 @@ One of the 32-bit timers, TIM3, is used to implement the Mbed us_ticker.  The ot
 ### Semihosting
 
 ## Datasheets
-- [Mbed dev board schematic](http://mbed.org/media/uploads/chris/mbed-005.1.pdf)
+- [Mbed dev board schematic](http://mbed.org/media/uploads/chris/mbed-005.1.pdf) (note, this is an HTTP download, so you may have to copy the URL to a new tab to get it to download)

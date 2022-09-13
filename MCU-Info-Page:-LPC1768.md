@@ -28,11 +28,6 @@ This will move the object into the ABHSRAM0 bank.  This can be used on both glob
 
 Additionally, when Ethernet connectivity is used, Mbed automatically places the networking buffers into AHBSRAM1.
 
-## Configuring Clocking
-Mbed OS currently uses a fixed clocking configuration for the LPC1768.  A 12Mhz input clock is required, either by connecting a crystal between XTAL1 and XTAL2, or by connecting an external 1.8V oscillator to XTAL1. See the electrical datasheet section 15.2 for details.
-
-Additionally, a 32.768kHz crystal can be connected to the RTCX1 and RTCX2 pins to provide a clock source to the RTC.  However, this is optional, and the crystal is not even powered up until the RTC is used in code.
-
 ## Dev Board Firmware Update (PLEASE READ)
 As of 2022, new LPC1768 dev boards are still being shipped with very old firmware on their interface chips.  Not only does this firmware not support debugging, it also **makes thread sleeps run for an incorrect amount of time!**  You will find that your MCU sleeps for 10ms when you tell it to sleep for 1ms!  No, I don't know _why_ this happens, but I do know how to fix it.
 
@@ -40,14 +35,24 @@ To update the firmware, simply download [this file](https://os.mbed.com/media/up
 
 More details on the interface firmware [here](https://os.mbed.com/handbook/Firmware-LPC1768-LPC11U24).
 
+## Configuring Clocking
+Mbed OS currently uses a fixed clocking configuration for the LPC1768.  A 12Mhz input clock is required, either by connecting a crystal between XTAL1 and XTAL2, or by connecting an external 1.8V oscillator to XTAL1. See the electrical datasheet section 15.2 for details.
+
+Additionally, a 32.768kHz crystal can be connected to the RTCX1 and RTCX2 pins to provide a clock source to the RTC.  However, this is optional, and the crystal is not even powered up until the RTC is used in code.
+
 ## Semihosting and the LocalFileSystem
-As a legacy of the original Mbed design, this board has a unique feature that is no longer found on any other Mbed targets: 
+Thanks to being the original Mbed design, this board has a unique feature that is no longer found on any other Mbed targets: the LocalFileSystem.
 
 ## Other Notes
 ### TIM3 Usage
 One of the 32-bit timers, TIM3, is used to implement the Mbed us_ticker.  The other three timers are available for application usage.
 
-### Semihosting
+### Interrupts
+The LPC1768 can make use of interrupts (InterruptIn) on any of the port 0 or port 2 I/O pins (on the dev board, that's every pin except p19 and p20).  However, each port shares a single interrupt for all its pins, so performance might not be great if you have a lot of different interrupts firing on different pins (the interrupt handler has to read the interrupt registers to figure out which pin(s) triggered the interrupt).
+
+There are also four external interrupt (EINT0-3) pins which have dedicated interrupts, but these are not supported natively by Mbed.  Note also that the EINT3 interrupt number is shared with regular GPIO interrupts, so only EINT0-2 are usable as dedicated interrupts.
 
 ## Datasheets
-- [Mbed dev board schematic](http://mbed.org/media/uploads/chris/mbed-005.1.pdf) (note, this is an HTTP download, so you may have to copy the URL to a new tab to get it to download)
+- [Mbed LPC1768 dev board schematic](http://mbed.org/media/uploads/chris/mbed-005.1.pdf) (note, this is an HTTP download, so you may have to copy the URL to a new tab to get it to download)
+- [Electrical Datasheet](https://www.nxp.com/docs/en/data-sheet/LPC1769_68_67_66_65_64_63.pdf)
+- [Programmer's Reference Manual](https://www.nxp.com/webapp/Download?colCode=UM10360) (behind registration wall, but free)

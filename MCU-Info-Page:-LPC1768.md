@@ -41,18 +41,60 @@ Mbed OS currently uses a fixed clocking configuration for the LPC1768.  A 12Mhz 
 Additionally, a 32.768kHz crystal can be connected to the RTCX1 and RTCX2 pins to provide a clock source to the RTC.  However, this is optional, and the crystal is not even powered up until the RTC is used in code.
 
 ## Semihosting and the LocalFileSystem
-Thanks to being the original Mbed design, this board has a unique feature that is no longer found on any other Mbed targets: the LocalFileSystem.
+Thanks to being the original Mbed design, this board has a unique feature that is no longer found on any other Mbed targets: the LocalFileSystem.  Most Mbed boards emulate a USB drive, allowing you to drag and drop bin files onto the board to program it.  The LPC1768 dev board takes this a step further, and allows your code to actually read and write files on the very same virtual USB drive.
+
+How does this work?  Well, it's a bit complicated.  Essentially, the interface chip (the second MCU on the bottom of the LPC1768 dev board) is always debugging the LPC1768, even when you do not have a debugger connected.  This interface chip is also connected to a 2MB flash that stores the virtual USB drive's data.  When you interact with the LocalFileSystem, code inside Mbed stores magic values in certain registers, then issues a "bkpt" instruction to manually trigger a debugger break.  The interface chip detects this breakpoint, carries out the requested operation (e.g. reading from a file), stores the data into the LPC1768's memory, and then unpauses the MCU.  This Rube Goldbergian mechanism (using debugger breakpoints to transfer data) is called semihosting, and can also be used to transfer text between a host PC and a microcontroller (replacing a UART terminal).  It was used on a lot of earlier ARM dev tools, but seems less common these days, perhaps because it has serious performance penalties.
+
+However, there is a pretty major problem with LocalFileSystem as currently implemented: sleep mode.  When the LPC1768 goes to sleep, the mbed interface debugger gets [disconnected](https://github.com/mbed-ce/mbed-os/blob/f3866c0ff184a0452fb9af86b4707763cafa5f42/targets/TARGET_NXP/TARGET_LPC176X/sleep.c#L22), and the semihosting connection is broken.  This means that LocalFileSystem, and other semihosting features, will no longer be operational.
+
+This is a serious issue because there are a lot of potential places the MCU can go to sleep.  If you are using mbed-baremetal, sleeps will only really happen when you call `ThisThread::sleep_for()` or one of the other sleep functions, so you just need to avoid those (wait_us() is safe).  But if you are using mbed-os, sleeps occur whenever the idle thread runs -- basically, whenever a blocking operation like a sleep or a wait for a mutex happens and there is no thread that's able to execute.  So, if you really want semihosting to work, you need to ensure that there is always at least one thread able to run at any given time in your application.  One workaround is to create your own idle thread with a higher priority than the Mbed idle thread, which does not sleep:
+
+```cpp
+[[noreturn]] void sleeplessIdleFunc()
+{
+	while(true) {}
+}
+Thread sleeplessIdleThread(osPriorityLow, OS_STACK_SIZE, nullptr, "Sleepless Idle Thread");
+
+void main()
+{
+    ...
+    sleeplessIdleThread.start(&sleeplessIdleFunc);
+    ...
+```
+
+Despite these issues, LocalFileSystem might still be useful if you just want to make a simple application which saves data onto the dev board memory, with minimal code and no external storage.  An example of how to use the API is available in the LocalFileSystem.h header [here](https://github.com/mbed-ce/mbed-os/blob/master/platform/include/platform/LocalFileSystem.h#L69).  Just remember to keep the MCU from going to sleep!
 
 ## Other Notes
 ### TIM3 Usage
-One of the 32-bit timers, TIM3, is used to implement the Mbed us_ticker.  The other three timers are available for application usage.
+One of the 32-bit timers, TIM3, is used to implement the Mbed us_ticker.  The other three timers, TIM0 through TIM2, are available for application usage.
 
 ### Interrupts
 The LPC1768 can make use of interrupts (InterruptIn) on any of the port 0 or port 2 I/O pins (on the dev board, that's every pin except p19 and p20).  However, each port shares a single interrupt for all its pins, so performance might not be great if you have a lot of different interrupts firing on different pins (the interrupt handler has to read the interrupt registers to figure out which pin(s) triggered the interrupt).
 
 There are also four external interrupt (EINT0-3) pins which have dedicated interrupts, but these are not supported natively by Mbed.  Note also that the EINT3 interrupt number is shared with regular GPIO interrupts, so only EINT0-2 are usable as dedicated interrupts.
 
+### Deep Sleep
+The current Mbed OS implementation for this MCU does not support deep sleep, due to an LPC1768 issue which prevents the MCU from waking up if a debugger is connected when it enters deep sleep.
+
+See [AN10915](http://web.archive.org/web/20130515133045/http://www.po-star.com/public/uploads/20120319123122_141.pdf) section 4.4.6 for details.
+
+### Disabling Semihosting on Custom Boards
+If you make a custom board with the LPC1768 MCU, and you compile your code for the `LPC1768` Mbed target, you will probably get random-seeming crashes.  The reason for this is, operations like sleeping attempt to interact with the Semihosting API, which tries to communicate with the Mbed interface chip using BKPT instructions (see above).  If this chip is not present, bad things happen.
+
+To fix this problem, create a custom target (e.g. `STANDALONE_LPC1768`) with a custom_targets.json file like this:
+```json
+{
+  "STANDALONE_LPC1768": {
+    "inherits": ["LPC1768"],
+    "device_has_remove": ["LOCALFILESYSTEM", "SEMIHOST"]
+  }
+}
+```
+
+This turns off the semihosting features, allowing code to run without an interface chip present.  Needless to say, the semihosting and LocalFileSystem APIs will be unavailable.
 ## Datasheets
 - [Mbed LPC1768 dev board schematic](http://mbed.org/media/uploads/chris/mbed-005.1.pdf) (note, this is an HTTP download, so you may have to copy the URL to a new tab to get it to download)
 - [Electrical Datasheet](https://www.nxp.com/docs/en/data-sheet/LPC1769_68_67_66_65_64_63.pdf)
 - [Programmer's Reference Manual](https://www.nxp.com/webapp/Download?colCode=UM10360) (behind registration wall, but free)
+- [Errata](https://www.nxp.com/docs/en/errata/ES_LPC176X.pdf)

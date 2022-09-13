@@ -58,9 +58,9 @@ Thread sleeplessIdleThread(osPriorityLow, OS_STACK_SIZE, nullptr, "Sleepless Idl
 
 void main()
 {
-    ...
     sleeplessIdleThread.start(&sleeplessIdleFunc);
     ...
+}
 ```
 
 Despite these issues, LocalFileSystem might still be useful if you just want to make a simple application which saves data onto the dev board memory, with minimal code and no external storage.  An example of how to use the API is available in the LocalFileSystem.h header [here](https://github.com/mbed-ce/mbed-os/blob/master/platform/include/platform/LocalFileSystem.h#L69).  Just remember to keep the MCU from going to sleep!

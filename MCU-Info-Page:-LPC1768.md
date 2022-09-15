@@ -69,6 +69,9 @@ Despite these issues, LocalFileSystem might still be useful if you just want to 
 ### TIM3 Usage
 One of the 32-bit timers, TIM3, is used to implement the Mbed us_ticker.  The other three timers, TIM0 through TIM2, are available for application usage.
 
+### Debugging the LPC1768 Dev Board
+This dev board is a bit harder to debug than most Mbed targets.  First of all, the debugging interface didn't exist until the latest interface chip firmware revision.  So, make sure to do the "Dev Board Firmware Update" section first.  Additionally, while pyOCD used to work with this device, a change in version 0.11 [broke something](https://github.com/pyocd/pyOCD/issues/745), so only 0.10 and older work (and those versions only run on Python 2.7, blech!).  So, as of 2022, the only supported debugger option is OpenOCD (with some workarounds implemented by Mbed CE).  If you install OpenOCD and use `-DUPLOAD_METHOD=OPENOCD`, you should be able to flash and debug the LPC1768 just fine.
+
 ### Interrupts
 The LPC1768 can make use of interrupts (InterruptIn) on any of the port 0 or port 2 I/O pins (on the dev board, that's every pin except p19 and p20).  However, each port shares a single interrupt for all its pins, so performance might not be great if you have a lot of different interrupts firing on different pins (the interrupt handler has to read the interrupt registers to figure out which pin(s) triggered the interrupt).
 

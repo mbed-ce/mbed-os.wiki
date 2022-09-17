@@ -13,6 +13,7 @@ From here: https://www.gdcorner.com/2019/12/27/JenkinsHomeLab-P2-LinuxAgents.htm
 ```
 sudo aptitude install default-jre
 sudo adduser jenkins # and then follow the prompts, can set the password to "jenkins"
+sudo usermod -G plugdev jenkins # Enable jenkins to access USB devices
 sudo su jenkins
 mkdir ~/.ssh
 nano ~/.ssh/authorized_keys # paste the jenkins agent SSH public key into this file

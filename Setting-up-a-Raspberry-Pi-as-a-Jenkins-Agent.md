@@ -4,7 +4,7 @@ This guide will walk you through setting up a Raspberry Pi (or another Linux mac
 ```
 sudo apt-get install aptitude
 sudo aptitude install gcc-arm-none-eabi gdb-multiarch cmake ninja-build openocd
-sudo ln -s /usr/bin/gdb-multiarch /usr/bin/arm-none-eabi-gdb # Raspbian does not have arm-none-eabi-gdb directly, you have to use it through multiarch
+sudo aptitude install libusb-1.0-0-dev libudev-dev # dependencies for USB tests
 ```
 Note: Mbed needs at least CMake 3.19, if you don't have that version or a newer one in your package manager you will need to compile it from source instead.
 
@@ -29,6 +29,14 @@ After clicking OK on this screen, the node should be available for use!
 
 ### Set up the USB device
 - Set up udev rules and permissions per [here](https://github.com/mbed-ce/mbed-os/wiki/Configuring-an-Mbed-TTY-Device-on-Linux)
+- Additionally, to enable USB tests to run, you will need to add extra udev rules:
+```
+# Mbed OS USB Device test suite
+ATTRS{idVendor}=="0d28", ATTRS{idProduct}=="0205", MODE="660", GROUP="plugdev", TAG+="uaccess"
+ATTRS{idVendor}=="0d28", ATTRS{idProduct}=="0206", MODE="660", GROUP="plugdev", TAG+="uaccess"
+ATTRS{idVendor}=="1f00" ATTRS{idProduct}=="2013", ENV{ID_MM_DEVICE_IGNORE}="1"
+ATTRS{idVendor}=="1f00" ATTRS{idProduct}=="2012", ENV{ID_MM_DEVICE_IGNORE}="1"
+```
 - Create a folder matching the Mbed target name and link the serial port in the location that the build job expects:
 ```
 sudo mkdir -p /mbed/<target name>

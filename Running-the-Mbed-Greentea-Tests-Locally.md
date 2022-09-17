@@ -4,6 +4,8 @@ _Note: These instructions use the command line, but this can also be done using 
 
 0. Make sure the toolchain is set up, per [this page](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide).
 1. Connect the Mbed device to your machine, and find what serial port it uses (e.g. COM3 or /dev/ttyACM0).  On Linux, [this page](https://github.com/mbed-ce/mbed-os/wiki/Configuring-an-Mbed-TTY-Device-on-Linux) can help you configure the tty device and permissions correctly.
+    - If the Mbed board has Ethernet support, connect its Ethernet jack to a network that can communicate with the Internet and with your PC.  The network must have DHCP enabled.  If you do not make this connection, some networking tests may fail.
+    - If the Mbed board has USB support, connect its USB port to a free USB port on your machine.
 2. Clone this repository and open a terminal there.
     - You can also use the mbed-os submodule of another project, if you have one handy
 3. Install both the normal Python requirements and the ones for the greentea tests:

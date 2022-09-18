@@ -3,7 +3,7 @@ Got a Greentea test that's failing?  This page will show you how to debug it and
 ## Understanding the Greentea Test Runner
 First thing's first: We need to go over some basics of how the Greentea test runner works.  Essentially, Greentea is a system that can flash a test suite onto a device, run it, and facilitate communication with a host script.  At minimum, the host script receives test results from the device over a serial port and reports success or failure.  However, it can also do other things, like running USB transfers or resetting the device. 
 
-Greentea works by using a serial port to transfer information, in the form of key-value pairs, between the host and the MCU under test.  When it boots, the MCU code waits until it sees a special "sync string" (which looks like `{{__sync;0dad4a9d-59a3-4aec-810d-d5fb09d852c1}}`) from the host.  Then, it begins executing tests and reporting information to the host.
+Greentea works by using a serial port to transfer information, in the form of key-value pairs, between the host and the MCU under test.  When it boots, the MCU code waits until it sees a special "sync string" (which looks like `{{__sync;0dad4a9d-59a3-4aec-810d-d5fb09d852c1}}`) from the host.  Then, it begins executing tests and reporting information to the host.  This means that if you run a test in the debugger, it won't do anything without the correct communication from the host test runner.
 
 As an example in this guide, let's look at the mbed-hal-reset-reason test.  This test is relatively simple, but has a host script that interacts with the embedded code.  Let's say you run this test from the build directory: `ctest -R mbed-hal-reset-reason` (the -R argument tells CTest to only run tests which match a regex):
 ```

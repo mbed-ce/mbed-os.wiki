@@ -19,12 +19,12 @@ The below table lists each upload method, the device types it works on, its _par
 |Name|CMake Argument|Supports Uploading|Supports Debugging|Upload Speed|Supported On
 |---|---|---|---|---|---|
 |No upload method|`-DUPLOAD_METHOD=NONE`|❌|❌|N/A|N/A
-|MBed USB|`-DUPLOAD_METHOD=MBED`|✔️|❌|Fast|All Mbed Boards
-|J-Link|`-DUPLOAD_METHOD=JLINK`|✔️|✔️|Fast|Mbed boards with J-Link On-Board.  Custom boards with a J-Link probe.
-|pyOCD|`-DUPLOAD_METHOD=PYOCD`|✔️|✔️|Medium|Almost all Mbed boards.  Custom boards with an ST-Link or DAPLink probe.
-|OpenOCD|`-DUPLOAD_METHOD=OPENOCD`|✔️|✔️|Fast, if configured properly|Many different debug probes, including DAPLink and ST-Link.  However, requires configuration.
-|STM32Cube|`-DUPLOAD_METHOD=STM32CUBE`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
-|stlink|`-DUPLOAD_METHOD=STLINK`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
+|[Mbed USB](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#mbed-usb)|`-DUPLOAD_METHOD=MBED`|✔️|❌|Fast|All Mbed Boards
+|[J-Link](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#j-link)|`-DUPLOAD_METHOD=JLINK`|✔️|✔️|Fast|Mbed boards with J-Link On-Board.  Custom boards with a J-Link probe.
+|[pyOCD](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#pyocd)|`-DUPLOAD_METHOD=PYOCD`|✔️|✔️|Medium|Almost all Mbed boards.  Custom boards with an ST-Link or DAPLink probe.
+|[OpenOCD](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#openocd)|`-DUPLOAD_METHOD=OPENOCD`|✔️|✔️|Fast, if configured properly|Many different debug probes, including DAPLink and ST-Link.  However, requires configuration.
+|[STM32Cube](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#stm32cube)|`-DUPLOAD_METHOD=STM32CUBE`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
+|[stlink](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#stlink)|`-DUPLOAD_METHOD=STLINK`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
 
 ### Common Parameter (for all methods)
 

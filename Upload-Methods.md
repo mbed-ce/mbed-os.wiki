@@ -25,6 +25,7 @@ The below table lists each upload method, the device types it works on, its _par
 |[OpenOCD](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#openocd)|`-DUPLOAD_METHOD=OPENOCD`|✔️|✔️|Fast, if configured properly|Many different debug probes, including DAPLink and ST-Link.  However, requires configuration.
 |[STM32Cube](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#stm32cube)|`-DUPLOAD_METHOD=STM32CUBE`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
 |[stlink](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#stlink)|`-DUPLOAD_METHOD=STLINK`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
+|[ArduinoBossac](https://github.com/arduino/BOSSA/tree/nrf)|`-DUPLOAD_METHOD=ARDUINO_BOSSAC`|✔️|❌|Fast|Arduino Boards (w/ Arduino bootloader)
 
 ### Common Parameter (for all methods)
 
@@ -227,6 +228,34 @@ Arguments to pass to stlink programs.  The list of valid options is [here](https
 **Type:** String
 
 Serial number of the ST-Link probe to connect to.  If blank, will connect to any probe.  You can get the list of serial numbers plugged into your machine with `st-info --serial`.
+
+## ArduinoBossac
+
+This upload method is Arduino's variant of the bossac upload tool, with additional patches to enable it to work with certain Arduino devices.  To install it, you must either:
+ - Install Arduino IDE, then install the board package for one of the bossac boards (e.g. Nano 33 BLE).
+ - Or, download and install one of [TinyGo's binary packages for bossac](https://tinygo.org/docs/reference/microcontrollers/nano-33-ble/#installing-bossa).
+
+By default, CMake will search the Arduino IDE's package install dir (`$HOME/.arduino*/packages/arduino/tools/bossac/1.9.1-arduino2` on Linux/Mac, `%LocalAppData%/Arduino*/packages/arduino/tools/bossac/1.9.1-arduino2` on Windows) for the bossac executable.  If the executable is not located there, you will need to specify it manually via CMake argument, e.g. `-DArduinoBossac=/path/to/bossac`.
+
+**Warning: If you have non-Arduino bossac in your PATH, CMake may find that instead unless you manually specify.**  Unfortunately Arduino did not create any way to tell if a bossac executable is built from their fork or not.
+
+To use a board with ArduinoBossac, first boot it into bootloader mode by double-tapping the reset button.  Then, figure out what serial port it shows up as and pass that to the `ARDUINO_BOSSAC_SERIAL_PORT` CMake parameter.  Then, you should be able to flash it.
+
+### Parameters: 
+
+> ARDUINO_BOSSAC_UPLOAD_ENABLED
+
+**Type:** Bool
+
+Whether the ArduinoBossac upload method can be activated.
+
+### Options:
+
+> ARDUINO_BOSSAC_SERIAL_PORT
+
+**Type:** String
+
+Serial port name to talk to the bootloader on, e.g. COM7 or /dev/ttyACM0.
 
 # Creating your Own Upload Method
 

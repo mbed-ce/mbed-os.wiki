@@ -233,7 +233,7 @@ Serial number of the ST-Link probe to connect to.  If blank, will connect to any
 
 This upload method is Arduino's variant of the bossac upload tool, with additional patches to enable it to work with certain Arduino devices.  To install it, you must either:
  - Install Arduino IDE, then install the board package for one of the bossac boards (e.g. Nano 33 BLE).
- - Or, download and install one of [TinyGo's binary packages for bossac](https://tinygo.org/docs/reference/microcontrollers/nano-33-ble/#installing-bossa).
+ - Or, download and install one of the binary packages using [TinyGo's instructions page](https://tinygo.org/docs/reference/microcontrollers/nano-33-ble/#installing-bossa).
 
 By default, CMake will search the Arduino IDE's package install dir (`$HOME/.arduino*/packages/arduino/tools/bossac/1.9.1-arduino2` on Linux/Mac, `%LocalAppData%/Arduino*/packages/arduino/tools/bossac/1.9.1-arduino2` on Windows) for the bossac executable.  If the executable is not located there, you will need to specify it manually via CMake argument, e.g. `-DArduinoBossac=/path/to/bossac`.
 

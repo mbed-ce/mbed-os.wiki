@@ -45,14 +45,15 @@ sudo mkdir -p /mbed/<target name>
 sudo ln -s /dev/tty<target name> /mbed/<target name>/tty
 ```
 
-# Set up the USB MSD configuration
-The Mbed USB MSD test works by connecting a software-defined USB mass storage device and reading/writing files on it.  In order for this test to work, we need to configure Linux to auto-mount the USB device _in a location accessible to the jenkins user_
+### Set up the USB MSD configuration
+The Mbed USB Mass Storage Device (MSD) test works by connecting a software-defined USB mass storage device and reading/writing files on it.  In order for this test to work, we need to configure Linux to auto-mount the USB device _in a location accessible to the jenkins user_
 
-Unfortunately, Raspberry Pi's file manager seems to always automount devices as the GUI user (your login), and there's no way to change this so `jenkins` can access the devices too.  So, we need to completely disable this automount functionality.  You will need to start a GUI session (via X11 forwarding / VNC / physically being present), run the `pcmanfm` executable, and uncheck the "Mount removable media automatically" checkbox.  See [this SO answer](https://raspberrypi.stackexchange.com/questions/65739/stock-pi3-what-process-is-auto-mounting-removable-media#:~:text=To%20disable%20this%20behavior%2C%20open,removable%22%20class%20media%20on%20insertion.) for screenshots.
+Unfortunately, Raspberry Pi's file manager seems to always automount devices as the GUI user (your login), and there's no way to change this so `jenkins` can access the devices too.  So, we need to completely disable this automount functionality.  You will need to start a GUI session (via X11 forwarding / VNC / physically being present), run the `pcmanfm` executable, and uncheck both the "Mount xx automatically" checkboxes.  See [this SO answer](https://raspberrypi.stackexchange.com/questions/65739/stock-pi3-what-process-is-auto-mounting-removable-media#:~:text=To%20disable%20this%20behavior%2C%20open,removable%22%20class%20media%20on%20insertion.) for screenshots.
 
-Now, we need to install a more configurable USB auto-mount tool:
+Now, we need to grant the jenkins user access to mount devices using udisksctl.  Create the file /etc/polkit-1/localauthority/50-local.d/enable-mounting.pkla with the following content:
 ```
-sudo aptitude install usbmount
-sudo udevadm control --reload-rules
-sudo udevadm trigger
+[Allow Plugdev users to Mount Disks]
+Identity=unix-group:plugdev
+Action=org.freedesktop.udisks2.*
+ResultAny=yes
 ```

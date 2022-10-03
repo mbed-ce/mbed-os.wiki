@@ -57,3 +57,4 @@ Identity=unix-group:plugdev
 Action=org.freedesktop.udisks2.*
 ResultAny=yes
 ```
+With this set up, the tests should be able to pass!

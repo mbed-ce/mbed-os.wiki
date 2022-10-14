@@ -11,6 +11,13 @@ The Arduino Nano 33 BLE is a small board from Arduino containing an ARM microcon
 
 *"Available to user" subtracts both regions of memory unusable by Mbed OS projects and the baseline memory used by a minimal build of Mbed OS.
 
+## Bluetooth Stacks
+There are two Bluetooth stacks in existence for this microcontroller: Nordic SoftDevice and Arm Cordio.  SoftDevice is closed-source and provided as a precompiled binary from Nordic, complicating the build process significantly.  Arm Cordio is an open-source Bluetooth stack produced by Packetcraft and ARM, and is included as part of the Mbed OS source code (in the `connectivity/FEATURE_BLE/libraries/cordio_stack` folder).
+
+Mbed OS used to support both stacks, but SoftDevice support was removed in Mbed OS 5.11 (perhaps so that ARM could promote its internally developed stack instead?).  Currently only Cordio is supported and is used automatically.  However, users should be aware that Cordio has [issues that prevent nRF MCUs from entering a low-power state (under ~1.5mA) when using Bluetooth](https://github.com/ARMmbed/mbed-os/issues/10669).  Sadly, development on open-source Cordio appears to be dead as it became a private company, so this is unlikely to be fixed anytime soon.  
+
+Instead, the option that seems more promising is resurrecting the old SoftDevice interface, enabling Mbed to use Nordic's maintained stack.  Mbed Community Edition is interested in doing this work but there is no concrete plan for this as of yet.
+
 ## Misc MCU Info
 ### Pin Mapping
 Most Mbed boards are limited to using specific peripherals (e.g. I2C, SPI) on specific pins.  However, the Nano 33 BLE and its nRF52840 allow using all peripherals, other than the ADC, on absolutely any pin on the device.  This means you aren't restricted to the pins labeled as SPI and I2C in the pinout!  However, you still must respect the total number of peripherals available, e.g. you can only create a total of 2 UARTs.
@@ -19,3 +26,4 @@ There's an additional consideration for SPI and I2C busses: Each I2C instance sh
 
 ## Datasheets
 - Arduino Nano 33 BLE pinout: [ABX00030-datasheet.pdf](https://docs.arduino.cc/static/d6179b15aacea06833974a56be3d12cc/ABX00030-datasheet.pdf)
+- nRF52840 Reference Manual and Electrical Datasheet: [nRF52840_PS_v1.7.pdf](https://infocenter.nordicsemi.com/pdf/nRF52840_PS_v1.7.pdf)

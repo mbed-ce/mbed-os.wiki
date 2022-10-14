@@ -1,6 +1,6 @@
 ## Arduino Nano 33 BLE Overview
 
-The Arduino Nano 33 BLE is a small board from Arduino containing an ARM microcontroller with bluetooth capabilities.  The Arduino Nano 33 BLE uses a U-Blox NINA-B306 module, which itself contains an nRF52840 MCU.  To flash code, Arduino provides a USB bootloader, and Mbed can flash code using this bootloader or an external SWD debugger.  This board is a convenient option for projects which need to use bluetooth in an affordable and small form factor!
+The Arduino Nano 33 BLE is a small Mbed-compatible board from Arduino containing a general-purpose microcontroller with Bluetooth capabilities.  The Arduino Nano 33 BLE uses a U-Blox NINA-B306 module, which itself contains an nRF52840 MCU.  To flash code, Arduino provides a USB bootloader, and Mbed can flash code using this bootloader or an external SWD debugger.  This board is a convenient option for projects which need to use bluetooth in an affordable and small form factor!
 
 ![Nano 33 BLE](https://cdn.shopify.com/s/files/1/0506/1689/3647/products/ABX00030_03.front_1200x900.jpg?v=1626445244)
 

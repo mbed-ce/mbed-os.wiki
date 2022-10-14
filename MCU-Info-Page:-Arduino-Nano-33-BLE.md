@@ -45,7 +45,7 @@ And here's the debugger end:
 
 ![20221001_141648_small](https://user-images.githubusercontent.com/2099358/195786999-c335e040-1d32-4a23-8cab-add28cffb1ca.jpg)
 
-Be careful of the serial pin connections, the pin labeled "TXD" on the Pitaya-Link is actually an input!  So connect Tx to Tx and Rx to Rx, not Tx to Rx.
+Note: Be careful of the serial pin connections -- the pin labeled "TXD" on the Pitaya-Link is actually an input!  So connect Tx to Tx and Rx to Rx, not Tx to Rx.  Also note that the "3V3" line from the debugger can be left unconnected.
 
 Now that you have your debugger attached, build your project with `MBED_TARGET` set to "ARDUINO_NANO33BLE_SWD" and `UPLOAD_METHOD` to set "OPENOCD" or "PYOCD" (see the [upload methods page](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods) for install instructions for these tools).
 

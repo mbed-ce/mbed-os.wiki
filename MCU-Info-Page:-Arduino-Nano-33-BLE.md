@@ -51,7 +51,7 @@ Now that you have your debugger attached, build your project with `MBED_TARGET` 
 
 Then, you should be able to upload code by running `ninja flash-<your program>`, and you should see output on the debugger's serial port.
 
-**Warning:** Downloading code with an SWD debugger will overwrite the bootloader installed on your board, preventing you from uploading code over USB.  To restore it, flash the bootloader binary located [here](https://github.com/arduino/ArduinoCore-mbed/tree/master/bootloaders/nano33ble).
+**Warning:** Uploading code with an SWD debugger will overwrite the bootloader installed on your board, preventing you from uploading code over USB.  To restore it, flash the bootloader binary located [here](https://github.com/arduino/ArduinoCore-mbed/tree/master/bootloaders/nano33ble).
 
 ## Bluetooth Stacks
 There are two Bluetooth stacks in existence for this microcontroller: Nordic SoftDevice and Arm Cordio.  SoftDevice is closed-source and provided as a precompiled binary from Nordic, complicating the build process significantly.  Arm Cordio is an open-source Bluetooth stack produced by Packetcraft and ARM, and is included as part of the Mbed OS source code (in the `connectivity/FEATURE_BLE/libraries/cordio_stack` folder).
@@ -84,4 +84,4 @@ The nRF52840 features five 32-bit timer/counter modules.  Mbed OS uses TIMER1 to
 ## Datasheets
 - Arduino Nano 33 BLE top and bottom pinout: [Pinout-NANOble_latest.pdf](https://content.arduino.cc/assets/Pinout-NANOble_latest.pdf)
 - Arduino Nano 33 BLE internal schematic: [NANO33BLE_V4.0_sch.pdf](https://content.arduino.cc/assets/NANO33BLE_V4.0_sch.pdf)
-- nRF52840 Reference Manual and Electrical Datasheet: [nRF52840_PS_v1.7.pdf](https://infocenter.nordicsemi.com/pdf/nRF52840_PS_v1.7.pdf)
+- nRF52840 reference manual and electrical datasheet: [nRF52840_PS_v1.7.pdf](https://infocenter.nordicsemi.com/pdf/nRF52840_PS_v1.7.pdf)

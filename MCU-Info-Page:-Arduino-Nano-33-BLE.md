@@ -81,6 +81,11 @@ Note: If you use the ARDUINO_NANO33BLE_SWD configuration, the above configuratio
 ### Timer Usage
 The nRF52840 features five 32-bit timer/counter modules.  Mbed OS uses TIMER1 to provide its internal time reference, leaving the other four timers (TIMER0, TIMER2-TIMER4) available for you to use.
 
+### I2C Frequencies
+The Mbed HAL implementation for nRF52 currently only supports three I2C frequencies: 100kHz, 250kHz, and 400kHz.  The frequency you pass to I2C::frequency() is rounded down to the nearest frequency, and frequencies below 100kHz are rounded up.
+
+Mbed CE is interested in removing this limitation but no concrete plans have been made.
+
 ## Datasheets
 - Arduino Nano 33 BLE top and bottom pinout: [Pinout-NANOble_latest.pdf](https://content.arduino.cc/assets/Pinout-NANOble_latest.pdf)
 - Arduino Nano 33 BLE internal schematic: [NANO33BLE_V4.0_sch.pdf](https://content.arduino.cc/assets/NANO33BLE_V4.0_sch.pdf)

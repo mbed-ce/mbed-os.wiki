@@ -161,7 +161,7 @@ This config option specifies all OpenOCD commands needed to configure the progra
 
 **Type:** String
 
-Debug adapter serial number to pass to OpenOCD commands (using the 'adapter serial' command).  This selects which adapter is used when multiple of the same type are connected to your computer.  You can get the serial number using pyocd, from `python -m pyocd list`.
+Debug adapter serial number to pass to OpenOCD commands (using the 'adapter serial' command or an equivalent).  This selects which adapter is used when multiple of the same type are connected to your computer.  You can get the serial number using pyocd, from `python -m pyocd list`.
 
 ## STM32Cube
 

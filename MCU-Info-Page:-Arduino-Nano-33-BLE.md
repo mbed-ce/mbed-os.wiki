@@ -7,11 +7,11 @@ The Arduino Nano 33 BLE is a small Mbed-compatible board from Arduino containing
 ## Feature Overview
 | CPU | Flash/Code Memory | RAM | Communication Peripherals | Other Features |
 |---|---|---|---|---|
-| Cortex-M4F, clocked at up to 64 MHz | **Without Arduino bootloader** <br> Total: 1MiB <br> Available to user:* 987 kiB <br> **With Arduino bootloader:** <br> Total: 960kiB <br> Available to user:* 923kiB | **Total:** 256kiB <br>**Available to user:*** 244kiB | <ul><li>2x I2C/SPI combo</li><li>1x additional SPI</li><li>1x QSPI (currently not supported)</li><li>2x UART</li><li>1x USB</li><li>Bluetooth 5 radio</li></ol> | <ul><li>12-input ADC (AnalogIn)</li><li>4x PWM (must share a common frequency)</li><li>RTC (currently not supported)</li><li>Hardware RNG</li><li>DMA (currently not supported)</li><li>Watchdog (currently not supported)</li></ol>|
+| Cortex-M4F, clocked at up to 64 MHz | **Without Arduino bootloader** <br> Total: 1MiB <br> Available to user:* 987 kiB <br> **With Arduino bootloader:** <br> Total: 960kiB <br> Available to user:* 923kiB | **Total:** 256kiB <br>**Available to user:*** 244kiB | <ul><li>2x I2C/SPI combo</li><li>1x additional SPI</li><li>1x QSPI (currently not supported)</li><li>2x UART</li><li>1x USB</li><li>Bluetooth 5 radio</li></ol> | <ul><li>12-input ADC (AnalogIn)</li><li>4x PWM (must share a common frequency)</li><li>Hardware RNG</li><li>DMA (only supported for UART)</li><li>Watchdog (currently not supported)</li></ol>|
 
 *"Available to user" subtracts both regions of memory unusable by Mbed OS projects and the baseline memory used by a minimal build of Mbed OS.
 
-## Bootloader vs SWD
+## Selecting Bootloader or SWD
 There are two ways to use the Arduino Nano 33 BLE with Mbed OS: via the bootloader, and via an SWD debugger.  Using the bootloader allows you to use the board as delivered, but the bootloader does not allow debugging and eats up 1/16 of the total flash space.  It also requires you to press a button on the board when you want to flash code, which can be annoying for rapid development.
 
 Using an SWD debugger, on the other hand, removes these limitations, but requires buying a bit of hardware and soldering some wires to pads on the board.

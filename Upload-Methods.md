@@ -135,7 +135,7 @@ Probe UID to pass to pyOCD commands.  This selects which upload tool is used whe
 
 ## OpenOCD
 
-This upload method utilizes the [OpenOCD](http://openocd.org/) application to flash and debug your processor.  OpenOCD is highly configurable and supports a huge array of targets, from processors to flash memories to FPGAs.  However, this flexibility comes at a cost: it can be a bit of a pain to configure.  Using OpenOCD with your target requires you to select the appropriate configuration scripts from its vast array of included scripts, or to write your own if there is no appropriate option.  Once this is set up, OpenOCD can then be used as a GDB server and flash programmer.
+This upload method utilizes the [OpenOCD](http://openocd.org/) application to flash and debug your processor.  OpenOCD is highly configurable and supports a huge array of targets, from processors to flash memories to FPGAs.  However, this flexibility comes at a cost: it can be a bit of a pain to configure.  Normally, using OpenOCD with your target requires you to find or write special config scripts to configure it for each target.  However, Mbed CE is attempting to provide working OpenOCD configs for as many boards as we can test, so hopefully you won't have to deal with this.  Onceconfigured correctly, OpenOCD can be used as a versatile GDB server and flash programmer.
 
 OpenOCD can be installed through most distro package managers, and Windows binaries can be downloaded from [here](https://github.com/openocd-org/openocd/releases/latest).  On Windows, if you extract the downloaded files into a folder called e.g. `openocd-0.11` in Program Files, it should be automatically be detected by CMake.
 
@@ -154,6 +154,14 @@ Whether the OpenOCD upload method can be activated.
 **Type:** List of Strings
 
 This config option specifies all OpenOCD commands needed to configure the program for your target processor.  At minimum, this should include loading an interface config file and a target config file.  Since these options may need to access scripts in the OpenOCD install dir, CMake provides the variable `OpenOCD_SCRIPT_DIR` which will resolve to the scripts directory of OpenOCD on the current machine.
+
+### Options:
+
+> OPENOCD_ADAPTER_SERIAL
+
+**Type:** String
+
+Debug adapter serial number to pass to OpenOCD commands (using the 'adapter serial' command).  This selects which adapter is used when multiple of the same type are connected to your computer.  You can get the serial number using pyocd, from `python -m pyocd list`.
 
 ## STM32Cube
 

@@ -5,7 +5,7 @@ This page will show you how to take an existing Mbed CE project and use it with 
 Note: CLion is a paid product for commercial use, costing about $100 (there's a subscription, but if you cancel it you can keep using your current version forever).  However, it is free for high school and college students if you fill out the application [here](https://www.jetbrains.com/community/education/#students).  There is also a free 30-day trial available for everyone.  I can say that it's the best C++ IDE I've personally used, and I highly recommend giving it a shot.
 
 1. Download the CLion installer from the [download page](https://www.jetbrains.com/clion/download/).
-2. On Windows/Mac, run the installer and go through the install.  You can then run CLion from your OS menu.  On Linux, you'll get a tar file instead.  Extract the tar file to Downloads, and move the folder to /opt/.  Then, you will be able to run CLion bu executing `/opt/clion-20xx.x.x/bin/clion.sh` in a terminal.
+2. On Windows/Mac, run the installer and go through the install.  You can then run CLion from your OS menu.  On Linux, you'll get a tar file instead.  Extract the tar file to Downloads, and move the folder to /opt/.  Then, you will be able to run CLion by executing `/opt/clion-20xx.x.x/bin/clion.sh` in a terminal.
 3. The first time you open CLion you will get a license screen.  You can use the "start trial" button to just use the 30 day trial, or if you have a license you should log in with your JetBrains account.
 4.  You should now be at the IDE start screen!
 

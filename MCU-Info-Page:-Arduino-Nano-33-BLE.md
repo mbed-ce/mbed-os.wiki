@@ -64,7 +64,7 @@ Instead, the option that seems more promising is resurrecting the old SoftDevice
 ### Pin Mapping
 Most Mbed boards are limited to using specific peripherals (e.g. I2C, SPI, PWM) on specific pins.  However, the Nano 33 BLE and its nRF52840 allow using most peripherals (aside from USB and the ADC) on absolutely any pin on the device.  This means you aren't restricted to the pins labeled as SPI and I2C in the pinout!  However, you still must respect the total number of peripherals available, e.g. you can only create a total of two UARTs and four PWMs at any one time.
 
-There's an additional consideration for SPI and I2C busses: Each I2C instance shares resources with one of the SPIs.  So, if you create two I2Cs, you only can create one SPI, and if you create three SPIs you can't use I2C at all.
+There's an additional consideration for SPI and I2C busses: Each of the two I2C instances shares resources with one of the three SPIs.  So, if you create two I2Cs, you only can create one SPI, and if you create three SPIs you can't use I2C at all.
 
 ### USB Serial
 Since the Arduino Nano 33 BLE lacks a separate USB-serial converter chip, when the bootloader is used, Mbed OS uses the USB port as a USB-serial adapter so that you can view what your code is printing.  Unfortunately, this prevents the USB port from being used for anything else.  To change this behavior, drop the following lines in your mbed_app.json's target_overrides section:

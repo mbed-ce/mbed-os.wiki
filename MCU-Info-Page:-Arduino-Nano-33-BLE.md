@@ -62,7 +62,7 @@ Instead, the option that seems more promising is resurrecting the old SoftDevice
 
 ## Misc MCU Info
 ### Pin Mapping
-Most Mbed boards are limited to using specific peripherals (e.g. I2C, SPI) on specific pins.  However, the Nano 33 BLE and its nRF52840 allow using all peripherals, other than the ADC, on absolutely any pin on the device.  This means you aren't restricted to the pins labeled as SPI and I2C in the pinout!  However, you still must respect the total number of peripherals available, e.g. you can only create a total of 2 UARTs.
+Most Mbed boards are limited to using specific peripherals (e.g. I2C, SPI, PWM) on specific pins.  However, the Nano 33 BLE and its nRF52840 allow using most peripherals (aside from USB and the ADC) on absolutely any pin on the device.  This means you aren't restricted to the pins labeled as SPI and I2C in the pinout!  However, you still must respect the total number of peripherals available, e.g. you can only create a total of 2 UARTs.
 
 There's an additional consideration for SPI and I2C busses: Each I2C instance shares resources with one of the SPIs.  So, if you create two I2Cs, you only can create one SPI, and if you create three SPIs you can't use I2C at all.
 

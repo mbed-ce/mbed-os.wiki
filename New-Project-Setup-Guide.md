@@ -58,3 +58,16 @@ Note: Unlike Mbed OS 6, Mbed CE lets you create multiple executables, as well as
     - On the [command line](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-Command-Line)
     - Using the [CLion IDE](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-CLion)
     - Using the [VS Code IDE](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-VS-Code)
+
+### Note: Converting the Mbed OS Submodule
+These instructions cause the Mbed OS submodule to be cloned in shallow mode, which reduces the amount of space consumed by its history.  However, this prevents you from making normal commits and contributions to Mbed OS.  If you want to make contributions to Mbed, you will need to convert this repo to a full Git repo.  
+
+To do that, go into the mbed-os folder and run the following commands (from [here](https://stackoverflow.com/a/17937889/7083698)):
+```
+git fetch --unshallow
+git config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
+git fetch origin
+git checkout master
+git pull origin master
+```
+That will get you on a master branch that matches master branch on this repo, and you can make commits, PRs, and forks like normal.

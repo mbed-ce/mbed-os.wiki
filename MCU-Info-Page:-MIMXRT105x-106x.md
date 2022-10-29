@@ -26,4 +26,5 @@ Note: There are also three different grades of these MCUs: 10xxD for consumer pr
 - MIMXRT1064 Datasheet: [IMXRT1064CEC.pdf](https://www.nxp.com/docs/en/data-sheet/IMXRT1064CEC.pdf)
 - MIMXRT105x Programmmer's Reference Manual: [MIMXRT1050RM.pdf](https://www.nxp.com/webapp/Download?colCode=IMXRT1050RM) (registration required)
 - MIMXRT1050-EVKB User Guide: [MIMXRT1050EVKBHUG.pdf](https://www.nxp.com/webapp/Download?colCode=MIMXRT1050EVKBHUG) (registration required)
-- MIMXRT1050-EVKB Schematic Files [](https://www.nxp.com/webapp/Download?colCode=RT1050EVKB-DESIGNFILES-B1&appType=license)
+- MIMXRT1050-EVKB Design Files Rev B1 [RT1050EVKB-DESIGNFILES-B1.zip](https://www.nxp.com/webapp/Download?colCode=RT1050EVKB-DESIGNFILES-B1&appType=license)
+- MIMXRT1050-EVKB Schematic Rev A1 [SPF-30168_A1.pdf](https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/mcuxpresso-ide/8031/1/SPF-30168_A1.pdf)

@@ -25,7 +25,7 @@ The below table lists each upload method, the device types it works on, its _par
 |[OpenOCD](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#openocd)|`-DUPLOAD_METHOD=OPENOCD`|✔️|✔️|Fast, if configured properly|Many different debug probes, including DAPLink and ST-Link.  However, requires configuration.
 |[STM32Cube](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#stm32cube)|`-DUPLOAD_METHOD=STM32CUBE`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
 |[stlink](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#stlink)|`-DUPLOAD_METHOD=STLINK`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
-|[ArduinoBossac](https://github.com/arduino/BOSSA/tree/nrf)|`-DUPLOAD_METHOD=ARDUINO_BOSSAC`|✔️|❌|Fast|Arduino Boards (w/ Arduino bootloader)
+|[ArduinoBossac](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#arduinobossac)|`-DUPLOAD_METHOD=ARDUINO_BOSSAC`|✔️|❌|Fast|Arduino Boards (w/ Arduino bootloader)
 
 ### Common Parameter (for all methods)
 
@@ -239,7 +239,7 @@ Serial number of the ST-Link probe to connect to.  If blank, will connect to any
 
 ## ArduinoBossac
 
-This upload method is Arduino's variant of the bossac upload tool, with additional patches to enable it to work with certain Arduino devices.  To install it, you must either:
+This upload method is [Arduino's variant of the bossac upload tool](https://github.com/arduino/BOSSA/tree/nrf), with additional patches to enable it to work with certain Arduino devices.  To install it, you must either:
  - Install Arduino IDE, then install the board package for one of the bossac boards (e.g. Nano 33 BLE).
  - Or, download and install one of the binary packages using [TinyGo's instructions page](https://tinygo.org/docs/reference/microcontrollers/nano-33-ble/#installing-bossa).
 

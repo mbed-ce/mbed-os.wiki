@@ -6,7 +6,7 @@ This info page will cover NXP's MIMXRT105x and MIMXRT106x family of MCUs.  These
 ## Feature Overview
 | CPU | Flash/Code Memory | RAM | Communication Peripherals | Other Features |
 |---|---|---|---|---|
-| Cortex-M7, clocked at up to 600 MHz | **Total:** 4MiB (off of MCU) <br> **Available to user:*** 3.94MiB | **Total:** 30MiB (off of MCU) <br>**Available to user:*** 29.98MiB | <ul><li>4x I2C</li><li>4x SPI</li><li>1x Ethernet (2x in 106x)</li><li>8x UART</li><li>2x USB</li><li>2x CAN (3x in 106x)</li><li>1x EMMC (currently not supported)</li></ol> | <ul><li>2x 16-input ADC (AnalogIn)</li><li>4x 4-output PWMs (all outputs of each PWM must share a frequency)</li><li>Hardware RNG</li><li>DMA (currently not supported)</li><li>Watchdog</li></ol>|
+| Cortex-M7, clocked at up to 600 MHz | **Total:** 4MiB (off of MCU) <br> **Available to user:*** 3.94MiB | **Total:** 30MiB (off of MCU) <br>**Available to user:*** 29.98MiB | <ul><li>4x I2C</li><li>4x SPI</li><li>1x Ethernet (2x in 106x)</li><li>8x UART</li><li>2x USB</li><li>2x CAN (3x in 106x)</li><li>2x EMMC (currently not supported)</li></ol> | <ul><li>2x 16-input ADC (AnalogIn)</li><li>4x 4-output PWMs (all outputs of each PWM must share a frequency)</li><li>Hardware RNG</li><li>DMA (currently not supported)</li><li>Watchdog</li></ol>|
 
 *"Available to user" subtracts both regions of memory unusable by Mbed OS projects and the baseline memory used by a minimal build of Mbed OS.
 
@@ -45,12 +45,31 @@ The MIMXRT features lots of connectivity to external memories, and the dev kit d
 
 As for RAM, the dev kit provides a 32MiB [IS42S16160J-6BLI](https://www.digikey.com/en/products/detail/issi-integrated-silicon-solution-inc/IS42S16160J-6BLI/5319786) RAM chip connected to the SEMC (Smart External Memory Controller) peripheral.  Mbed maps this as the main RAM for storing data, providing you a massive amount of space to work with in code.
 
-For flash, the MIMXRT broadly supports two options: standard QSPI NOR flashes, and less standardized OSPI flashes (also referred to as HyperFlashes).  The dev kit provides both: a 64MiB OSPI flash, the [S26KS512SDPBHI02](https://www.digikey.com/en/products/detail/cypress-semiconductor-corp/S26KS512SDPBHI020/6057101), and an [IS25WP064AJBLE](https://www.digikey.com/en/products/detail/issi-integrated-silicon-solution-inc/IS25WP064A-JBLE/7221227) 8MiB QSPI flash.  The OSPI flash is connected by default to the MCU's FlexSPI peripheral, and if you want to switch you'll have to move some resistors around on the PCB. 
+For flash, the MIMXRT broadly supports two options: standard QSPI NOR flashes, and less standardized OSPI flashes (also referred to as HyperFlashes).  The dev kit provides both: a 64MiB OSPI flash, the [S26KS512SDPBHI02](https://www.digikey.com/en/products/detail/cypress-semiconductor-corp/S26KS512SDPBHI020/6057101), and an [IS25WP064AJBLE](https://www.digikey.com/en/products/detail/issi-integrated-silicon-solution-inc/IS25WP064A-JBLE/7221227) 8MiB QSPI flash.  The OSPI flash is connected by default to the MCU's FlexSPI peripheral, and if you want to switch you'll have to move some resistors around on the PCB.  See the MIMXRT1050-EVKB User Guide for details.
 
 *A note about names:* Don't get confused!  FlexSPI is the MIMXRT's interface for talking to SPI flashes.  LPSPI is the peripheral for talking to regular SPI devices.  And, last but not least, FlexIO is a configurable peripheral that can emulate, among other things, an SPI bus.
 
 ### Memory Configuration
+But what is it that makes these memory peripherals "flexible" and "smart", you ask?  Why, that's because they can actually be reconfigured at runtime, before the code even boots!
 
+The FlexSPI configuration data is stored in the first 512 bytes of the flash device (see MIMXRT reference manual section 9.6.1.2 for details).  It contains the basic flash size and width information, as well as the command sequences that the hardware will use to start up the flash and read data from it.  This structure is stored [here](https://github.com/mbed-ce/mbed-os/blob/master/targets/TARGET_NXP/TARGET_MCUXpresso_MCUS/TARGET_MIMXRT1050/TARGET_EVK/xip/evkbimxrt1050_flexspi_nor_config.c) in the Mbed code, and it is placed by the linker into the very start of flash.
+
+If you want to switch your MCU to use the QSPI flash, you'll need to remove the `HYPERFLASH_BOOT` define in targets.json, which will cause the QSPI version of the flash config data to be used instead.
+
+The SEMC configuration, meanwhile, is stored in a different section of the program: the DCD, or Device Configuration Data.  This structure basically specifies an arbitrary series of memory writes that the MCU will execute before starting the program, and is usually used to configure the RAM and/or do other low-level setup.  The DCD is stored as C code [here](https://github.com/mbed-ce/mbed-os/blob/master/targets/TARGET_NXP/TARGET_MCUXpresso_MCUS/TARGET_MIMXRT1050/TARGET_EVK/xip/evkbimxrt1050_sdram_ini_dcd.c), and can be generated/modified using NXP's MCUXpresso Config Tools application.  As before, the linker script is configured to place this data into the first part of flash so that the MCU can find and execute it.
+
+## Other Notes
+### Timer Usage
+Mbed OS uses all four channels of the Periodic Interrupt Timer (PIT) peripheral to implement the microsecond ticker.  This peripheral is therefore unavailable for user code to use.
+
+### GPIO Naming
+The MIMXRT uses a very unusual naming scheme for its GPIO pins, where pins are named according to their primary function:
+- GPIO_AD_xx pins contain ADC inputs and the analog comparators
+- GPIO_EMC_xx pins contain SEMC inputs and outputs
+- GPIO_SD_xx pins contain SD card (EMMC) inputs and outputs
+- GPIO_Bxx is the catch-all IO port and doesn't have a specific theme
+
+I appreciate what they were going for here, but I feel like it can make things more confusing by forcing you to remember a more complicated name...
 
 ## Datasheets
 - MIMXRT1051/52 Datasheet: [IMXRT1050CEC.pdf](https://www.nxp.com/docs/en/data-sheet/IMXRT1050CEC.pdf)

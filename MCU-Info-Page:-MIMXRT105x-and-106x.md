@@ -6,12 +6,11 @@ This info page will cover NXP's MIMXRT105x and MIMXRT106x family of MCUs.  These
 ## Feature Overview
 | CPU | Flash/Code Memory | RAM | Communication Peripherals | Other Features |
 |---|---|---|---|---|
-| Cortex-M7, clocked at up to 600 MHz | **Total:** 4MiB <br> **Available to user:*** 3.94MiB | **Total:** 30MiB <br>**Available to user:*** 29.98MiB | <ul><li>4x I2C</li><li>4x SPI</li><li>1x Ethernet (2x in 106x)</li><li>8x UART</li><li>2x USB</li><li>2x CAN (3x in 106x)</li><li>1x EMMC (currently not supported)</li></ol> | <ul><li>2x 16-input ADC (AnalogIn)</li><li>4x 4-output PWMs (all outputs of each PWM must share a frequency)</li><li>Hardware RNG</li><li>DMA (currently not supported)</li><li>Watchdog</li></ol>|
+| Cortex-M7, clocked at up to 600 MHz | **Total:** 4MiB (off of MCU) <br> **Available to user:*** 3.94MiB | **Total:** 30MiB (off of MCU) <br>**Available to user:*** 29.98MiB | <ul><li>4x I2C</li><li>4x SPI</li><li>1x Ethernet (2x in 106x)</li><li>8x UART</li><li>2x USB</li><li>2x CAN (3x in 106x)</li><li>1x EMMC (currently not supported)</li></ol> | <ul><li>2x 16-input ADC (AnalogIn)</li><li>4x 4-output PWMs (all outputs of each PWM must share a frequency)</li><li>Hardware RNG</li><li>DMA (currently not supported)</li><li>Watchdog</li></ol>|
 
 *"Available to user" subtracts both regions of memory unusable by Mbed OS projects and the baseline memory used by a minimal build of Mbed OS.
 
-
-## Differences between the models
+### Differences between the models
 NXP has created a fairly large family of MCUs with these chips, with only some small differences between them.  Unfortunately, their docs aren't super good at explaining this.  Here's a comparison table I've put together:
 
 | Model | On-Chip Memory | Ethernet Count | XIP Flash Interface <br>(FlexSPI) Count | CAN | LCD Controller, GPU, <br>and Camera Interface | Timer Peripherals |
@@ -27,6 +26,30 @@ Basically, the MIMXRT1051 is the base model, and code compatible with it will ru
 Note: There are also three different grades of these MCUs: 10xxD for consumer products, 10xxC for industrial products, and 10xxX for extended industrial applications.  The D grade allows the full 600MHz frequency but has a limited temperature range.  The C grade down-clocks to 528MHz but has a wider temperature range.  Similarly, the X grade down-clocks to 500MHz but has an even wider temperature range.
 
 ## Memory Layout
+The MIMXRT uses a fairly complex memory layout, and the way that the dev kit is set up only adds to this.  However, you do gain the flexibility to use huge amounts of space in your Mbed program if you so desire!
+
+### Internal Memory
+Internally, the chip contains three RAM banks by default:
+- 128kiB Instruction Tightly Coupled Memory (ITCM).  This can be used to cache functions and execute them quicker than by running them out of flash. Functions can be placed here by preceding them with the `__attribute__((section("CodeQuickAccess")))` attribute.  This will caus ethe function to be loaded from flash into ITCM at boot, and then executed out of ITCM.
+- 128kiB Data Tightly Coupled Memory (DTCM).  This can be used to store global data for the fastest possible access by the MCU core.  Give declarations the `__attribute__((section("DataQuickAccess")))` to place them here.
+- 256kiB OCRAM.  This is a general-purpose memory bank that can be used to store anything.  Currently the Mbed linker script does not place anything here.
+
+Notice that I said "by default".  That's because this memory is actually [remappable](https://www.nxp.com/docs/en/application-note/AN12077.pdf)!  By changing fuses, you can adjust how the underlying storage is allocated between these three banks.  Just remember that if you change the fuses, you'll have to modify the [linker script](https://github.com/mbed-ce/mbed-os/blob/master/targets/TARGET_NXP/TARGET_MCUXpresso_MCUS/TARGET_MIMXRT1050/device/TOOLCHAIN_GCC_ARM/MIMXRT1052xxxxx.ld) to compensate...
+
+On top of these banks, the MIMXRT106x devices add an additional, fixed 512MiB OCRAM2 bank to give you even more working area.  
+
+The MIMXRT1064, not content with that, includes a flash chip die within the processor package, giving you 4MiB of "internal" flash to work with.
+
+### External Memory
+The MIMXRT features lots of connectivity to external memories, and the dev kit does not disappoint in this respect.
+
+As for RAM, the dev kit provides a 32MiB [IS42S16160J-6BLI](https://www.digikey.com/en/products/detail/issi-integrated-silicon-solution-inc/IS42S16160J-6BLI/5319786) RAM chip connected to the SEMC (Smart External Memory Controller) peripheral.  Mbed maps this as the main RAM for storing data, providing you a massive amount of space to work with in code.
+
+For flash, the MIMXRT broadly supports two options: standard QSPI NOR flashes, and less standardized OSPI flashes (also referred to as HyperFlashes).  The dev kit provides both: a 64MiB OSPI flash, the [S26KS512SDPBHI02](https://www.digikey.com/en/products/detail/cypress-semiconductor-corp/S26KS512SDPBHI020/6057101), and an [IS25WP064AJBLE](https://www.digikey.com/en/products/detail/issi-integrated-silicon-solution-inc/IS25WP064A-JBLE/7221227) 8MiB QSPI flash.  The OSPI flash is connected by default to the MCU's FlexSPI peripheral, and if you want to switch you'll have to move some resistors around on the PCB. 
+
+*A note about names:* Don't get confused!  FlexSPI is the MIMXRT's interface for talking to SPI flashes.  LPSPI is the peripheral for talking to regular SPI devices.  And, last but not least, FlexIO is a configurable peripheral that can emulate, among other things, an SPI bus.
+
+### Memory Configuration
 
 
 ## Datasheets

@@ -1,6 +1,15 @@
 # MIMXRT105x/106x Overview
 This info page will cover NXP's MIMXRT105x and MIMXRT106x family of MCUs.  These MCUs boast some of the highest clock rates of any Mbed-compatible processor on the market, as well as a huge array of capable peripherals.  So, as long as you can handle their PCB requirements (power supply sequencing, external flash, large BGA package, etc) they're a very compelling option for your large and high-speed projects!
 
+![MIMXRT1050 EVK Picture](https://www.nxp.com/assets/images/en/dev-board-image/IMX_RT1050-EVKB_TOP-LR.jpg)
+
+## Feature Overview
+| CPU | Flash/Code Memory | RAM | Communication Peripherals | Other Features |
+|---|---|---|---|---|
+| Cortex-M7, clocked at up to 600 MHz | **Total:** 4MiB <br> **Available to user:*** 3.94MiB | **Total:** 30MiB <br>**Available to user:*** 29.98MiB | <ul><li>4x I2C</li><li>4x SPI</li><li>1x Ethernet (2x in 106x)</li><li>8x UART</li><li>2x USB</li><li>2x CAN (3x in 106x)</li><li>1x EMMC (currently not supported)</li></ol> | <ul><li>2x 16-input ADC (AnalogIn)</li><li>4x 4-output PWMs (all outputs of each PWM must share a frequency)</li><li>Hardware RNG</li><li>DMA (currently not supported)</li><li>Watchdog</li></ol>|
+
+*"Available to user" subtracts both regions of memory unusable by Mbed OS projects and the baseline memory used by a minimal build of Mbed OS.
+
 
 ## Differences between the models
 NXP has created a fairly large family of MCUs with these chips, with only some small differences between them.  Unfortunately, their docs aren't super good at explaining this.  Here's a comparison table I've put together:

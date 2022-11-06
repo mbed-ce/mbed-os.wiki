@@ -19,7 +19,7 @@ NXP has created a fairly large family of MCUs with these chips, with only some s
 | MIMXRT1052 | 512MiB RAM | 1 | 1 | 2x Regular | Yes | 2x GPT, 1x PIT |
 | MIMXRT1061 | 1MiB RAM | 2 | 2 | 2x Regular + 1x CAN FD | No | 2x GPT, 1x PIT, 4x Qtimer |
 | MIMXRT1062 | 1MiB RAM | 2 | 2 | 2x Regular + 1x CAN FD | Yes | 2x GPT, 1x PIT, 4x Qtimer |
-| MIMXRT1064 | 1MiB RAM + 4MiB Flash | 2 | 2 | 2x Regular + 1x CAN FD | Yes | 2x GPT, 1x PIT, 4x Qtimer |
+| MIMXRT1064 | 1MiB RAM + 4MiB Flash | 2 | 1 | 2x Regular + 1x CAN FD | Yes | 2x GPT, 1x PIT, 4x Qtimer |
 
 Basically, the MIMXRT1051 is the base model, and code compatible with it will run on any of the other chips.  The other part numbers simply add features on top of that.
 

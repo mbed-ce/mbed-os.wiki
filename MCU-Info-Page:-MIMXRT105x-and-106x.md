@@ -58,6 +58,8 @@ If you want to switch your MCU to use the QSPI flash, you'll need to remove the 
 
 The SEMC configuration, meanwhile, is stored in a different section of the program: the DCD, or Device Configuration Data.  This structure basically specifies an arbitrary series of memory writes that the MCU will execute before starting the program, and is usually used to configure the RAM and/or do other low-level setup.  The DCD is stored as C code [here](https://github.com/mbed-ce/mbed-os/blob/master/targets/TARGET_NXP/TARGET_MCUXpresso_MCUS/TARGET_MIMXRT1050/TARGET_EVK/xip/evkbimxrt1050_sdram_ini_dcd.c), and can be generated/modified using NXP's MCUXpresso Config Tools application.  As before, the linker script is configured to place this data into the first part of flash so that the MCU can find and execute it.
 
+Note: It seems like it'd be worthwhile to create an Mbed target that allows one to disable the external SEMC memory and just use the MCU's internal memory, for ease of creating custom boards without a RAM chip.  Currently this does not exist but a PR for it would be welcome!
+
 ## Other Notes
 ### Timer Usage
 Mbed OS uses all four channels of the Periodic Interrupt Timer (PIT) peripheral to implement the microsecond ticker.  This peripheral is therefore unavailable for user code to use.

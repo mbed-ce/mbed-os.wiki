@@ -1,5 +1,5 @@
 ## What is an upload method?
-Upload methods are the different tools that Mbed CE's build system can use to get code onto your device.  Some methods also support debugging, and for these CMake will help you by automatically running the needed commands to start a debugging session.
+Upload methods are the different tools that Mbed CE's build system can use to get code onto your device.  Some methods also support debugging and stepping through code.
 
 In order to enable uploading, your board will need to have one or more upload methods configured for it.  Some boards already have configuration provided by us (see [here](https://github.com/mbed-ce/mbed-os/tree/master/targets/upload_method_cfg) in the source).  For boards that don't, or custom boards, you will need to provide the configuration yourself, by defining certain parameters in your top-level buildscript (or an include file).  The different parameters and their values are explained in this document.
 
@@ -19,13 +19,14 @@ The below table lists each upload method, the device types it works on, its _par
 |Name|CMake Argument|Supports Uploading|Supports Debugging|Upload Speed|Supported On
 |---|---|---|---|---|---|
 |No upload method|`-DUPLOAD_METHOD=NONE`|❌|❌|N/A|N/A
-|[Mbed USB](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#mbed-usb)|`-DUPLOAD_METHOD=MBED`|✔️|❌|Fast|All Mbed Boards
+|[Mbed USB](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#mbed-usb)|`-DUPLOAD_METHOD=MBED`|✔️|❌|Fast|All Mbed certified boards
 |[J-Link](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#j-link)|`-DUPLOAD_METHOD=JLINK`|✔️|✔️|Fast|Mbed boards with J-Link On-Board.  Custom boards with a J-Link probe.
 |[pyOCD](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#pyocd)|`-DUPLOAD_METHOD=PYOCD`|✔️|✔️|Medium|Almost all Mbed boards.  Custom boards with an ST-Link or DAPLink probe.
 |[OpenOCD](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#openocd)|`-DUPLOAD_METHOD=OPENOCD`|✔️|✔️|Fast, if configured properly|Many different debug probes, including DAPLink and ST-Link.  However, requires configuration.
 |[STM32Cube](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#stm32cube)|`-DUPLOAD_METHOD=STM32CUBE`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
 |[stlink](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#stlink)|`-DUPLOAD_METHOD=STLINK`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
 |[ArduinoBossac](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#arduinobossac)|`-DUPLOAD_METHOD=ARDUINO_BOSSAC`|✔️|❌|Fast|Arduino Boards (w/ Arduino bootloader)
+|[Redlink](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#redlink)|`-DUPLOAD_METHOD=REDLINK`|✔️|✔️|Fast|NXP and Freescale boards, custom boards with DAPLink probes
 
 ### Common Parameter (for all methods)
 
@@ -99,7 +100,7 @@ Clock speed of the JTAG or SWD connection.  Accepts either a speed in kHz or "ad
 
 ## pyOCD
 
-This upload method utilizes Mbed's own [pyOCD](https://github.com/mbedmicro/pyOCD) application to flash and debug your processor.  pyOCD mainly supports the CMSIS-DAP, DAPLink, and STLink debug probes integrated into Mbed dev boards, but can also use standalone DAP-based programmers and has experimental support for the J-Link probe.  Unlike all other debugging programs, pyOCD has the ability to recognize and display the threads that are currently running in MBed RTOS.  This makes it the most convenient debugging solution for many Mbed applications.
+This upload method utilizes Mbed's own [pyOCD](https://github.com/mbedmicro/pyOCD) application to flash and debug your processor.  pyOCD mainly supports the DAPLink and STLink debug probes integrated into Mbed dev boards, but can also use standalone DAP-based programmers and has experimental support for the J-Link probe.  Unlike all other debuggers, pyOCD has the ability to recognize and display the threads that are currently running in Mbed RTOS.  This makes it the most convenient debugging solution for many Mbed applications.  Just be prepared to wait a while when stepping through code...
 
 Installation of pyOCD is usually as simple as `python3 -m pip install pyocd`, though on some platforms there are additional binary components that need to be installed for certain debug probes.
 
@@ -123,7 +124,7 @@ Name of your processor as passed to the `-t` option of pyOCD.  This is usually t
 
 **Type:** Integer or String
 
-Clock speed of the JTAG or SWD connection.  Default is in Hz, but can use k and M suffixes for MHz and GHz
+Clock speed of the JTAG or SWD connection.  Default is in Hz, but can use k and M suffixes for kHz and MHz
 
 ### Options:
 
@@ -264,6 +265,54 @@ Whether the ArduinoBossac upload method can be activated.
 **Type:** String
 
 Serial port name to talk to the bootloader on, e.g. COM7 or /dev/ttyACM0.
+
+## Redlink
+
+Redlink is the debug server included with NXP's IDE, MCUXpresso.  It supports debugging a number of different NXP and Freescale targets via CMSIS-DAP hardware.  To function, it relies on certain NXP XML and script files, which must be extracted from the MCUXpresso project for a given MCU.
+
+To install Redlink, you must, unfortunately, download and install the entire [MCUXpresso IDE](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-integrated-development-environment-ide:MCUXpresso-IDE).  CMake should automatically locate it if installed to its default location (`C:/nxp/MCUXpressoIDE_xxx/ide` on Windows, `/usr/local/mcuxpressoide/ide` on Linux).  Otherwise, you will need to set the `MCUXPRESSO_IDE_PATH` variable to point to the folder which contains mcuxpressoide.ini.
+
+Unfortunately, Redlink is mostly an internal NXP tool, and is not very well documented -- support for it had to be reverse engineered based on the command line that the IDE calls it with.  It works fine for flashing code, but debugging is a bit rough.  In particular, I have not been able to find a way to make Redlink reset the MCU other than killing and restarting the Redlink process.  If anyone figures out how to do that, please let the project know!
+
+### Parameters: 
+
+> REDLINK_UPLOAD_ENABLED
+
+**Type:** Bool
+
+Whether the REDLINK upload method can be activated.
+
+> REDLINK_PART_NUMBER
+
+**Type:** String
+
+Part number (-p) argument to pass to Redlink
+
+> REDLINK_PART_XML_DIR
+
+**Type:** Folder Path
+
+Directory where the XML files for this MCU can be found.
+
+> REDLINK_CLOCK_SPEED
+
+**Type:** Integer
+
+JTAG/SWD clock speed to talk to the target at, in kHz.
+
+> REDLINK_CONNECT_ARGS
+
+**Type:** List of strings
+
+Extra connect arguments to pass to Redlink tool.  These can be gotten by watching the command that MCUXpresso IDE executes when you start a debug session.
+
+### Options:
+
+> REDLINK_PROBE_SN
+
+**Type:** String
+
+Serial number of the debug probe to connect to.  If blank, will connect to any probe.  You can get the serial number of a DAPLink probe from `pyocd list`.
 
 # Creating your Own Upload Method
 

@@ -33,7 +33,7 @@ Set this to TRUE to generate an HTML memory map (containing an interactive chart
 
 Controls whether greentea tests are run using Mbed OS (FALSE) or Mbed Baremetal (TRUE).
 
-> BUILD_GREENTEA_TESTS
+> MBED_BUILD_GREENTEA_TESTS
 
 (for Mbed OS CI build) Controls whether Greentea tests are run (TRUE), or unit tests (FALSE).
 

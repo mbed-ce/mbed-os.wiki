@@ -54,12 +54,18 @@ Just replace `YOUR_MBED_TARGET` with your Mbed target name (e.g. `LPC1768` or `N
 
 Later on, if you want your project to support multiple different Mbed targets, you can add them as entries in the `board:` section in this file.
 
-6. Now, select your variant. Use Ctrl-Shift-P and find CMake: Select Variant. Then choose the variant you want.  I'd recommend starting with the Develop one for general use.
+6. Add this line to .vscode/settings.json:
+```
+    "cmake.buildDirectory": "${workspaceFolder}/build/${variant:board}-${variant:buildType}",
+```
+Without this setting, switching between targets requires to clean the build dir and starts always a build all. By using this setting, each variant has its own build dir.
+
+7. Now, select your variant. Use Ctrl-Shift-P and find CMake: Select Variant. Then choose the variant you want.  I'd recommend starting with the Develop one for general use.
 
 ![image](https://user-images.githubusercontent.com/2099358/187105071-fa37083f-8380-458c-94e3-1126491a2b18.png)
 ![image](https://user-images.githubusercontent.com/2099358/187105153-e4ac9be5-bdc5-42df-86dd-837224039bcd.png)
 
-7.  If all goes well, you should see the CMake project successfully configure and load.  If not, you may need to double-check the [toolchain setup guide](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide) to make sure everything is set up OK.
+8.  If all goes well, you should see the CMake project successfully configure and load.  If not, you may need to double-check the [toolchain setup guide](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide) to make sure everything is set up OK.
 
 NOTE: When working with Mbed projects, "CMake: Delete Cache and Reconfigure" is your friend if things break.  If your project did not find the compilers successfully, or things moved on the disk, or you're getting other errors, make it your first recourse to try this option.
 

@@ -35,7 +35,7 @@ Controls whether greentea tests are run using Mbed OS (FALSE) or Mbed Baremetal 
 
 > MBED_BUILD_GREENTEA_TESTS
 
-(for Mbed OS CI build) Controls whether Greentea tests are run (TRUE), or unit tests (FALSE).
+(for Mbed OS standalone build) Controls whether Greentea tests are run (TRUE), or unit tests (FALSE).
 
 > MBED_GREENTEA_SERIAL_PORT
 

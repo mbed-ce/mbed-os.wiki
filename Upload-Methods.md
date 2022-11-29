@@ -92,6 +92,12 @@ Whether the J-Link upload method can be activated.
 
 The name that your processor is known by to J-link.  These are listed [here](https://www.segger.com/downloads/supported-devices.php).
 
+> JLINK_UPLOAD_INTERFACE
+
+**Type:** String
+
+Method that the J-Link uses to talk to your processor.  Can be 'JTAG' or 'SWD'.  If unset, defaults to 'JTAG'.
+
 > JLINK_CLOCK_SPEED
 
 **Type:** Integer or String

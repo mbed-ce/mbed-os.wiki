@@ -95,6 +95,7 @@ Note: To reset the MCU, press the green power button at the top center.
 ## Using WSL (Windows Subsystem for Linux)
 
 Developing in WSL works great, especially with the current feature update 22H2 in Windows 10 or 11. Earlier Versions had problems with USB, now it is even possible to have Linux GUI on the Windows desktop.
+One big advantage is the much faster compiling speed.
 
 General WSL documentation starts here: https://docs.microsoft.com/en-us/windows/wsl/about
 

@@ -100,7 +100,7 @@ One big advantage is the much faster compiling speed.
 General WSL documentation starts here: https://docs.microsoft.com/en-us/windows/wsl/about
 
 To setup the development environment, there are a few steps neccessary:
-* connect VSCode to your WSL instance, this will intall a VSCode server automatically
+* connect VSCode to your WSL instance, this will install a VSCode server automatically
 
 ![grafik](https://user-images.githubusercontent.com/6775562/205489149-1399878d-e921-43d5-bcd1-f26f104fde6e.png)
 

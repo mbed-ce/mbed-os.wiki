@@ -91,3 +91,26 @@ Note: In VS Code, the GDB command line console is available by going to the DEBU
 ![image](https://user-images.githubusercontent.com/2099358/187107446-d88e6647-5027-443d-b230-0bacbe5d3679.png)
 
 Note: To reset the MCU, press the green power button at the top center.
+
+## Using WSL (Windows Subsystem for Linux)
+
+Developing in WSL works great, especially with the current feature update 22H2 in Windows 10 or 11. Earlier Versions had problems with USB, now it is even possible to have Linux GUI on the Windows desktop.
+
+General WSL documentation starts here: https://docs.microsoft.com/en-us/windows/wsl/about
+
+To setup the development environment, there are a few steps neccessary:
+* connect VSCode to your WSL instance, this will intall a VSCode server automatically
+![grafik](https://user-images.githubusercontent.com/6775562/205489149-1399878d-e921-43d5-bcd1-f26f104fde6e.png)
+
+* install the gcc toolchain from arm Developer site: https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads
+* install python modules as described in the command line tools setup
+* install cmake, use a current Linux x86_64 version from cmake.org: https://cmake.org/download/
+* install ccache with 'apt-get install ccache'
+* install git with 'apt-get install git'
+* for using STLink, a full installaton of STM32CubeIDE is neccessary. Even if only the gdbserver is needed, it is part of this package.
+
+When VSCode is connected to WSL, install cmake-tools and other desired extensions like gitlens also in VSC under WSL.
+Then it is important to use the filesystem in WSL, so copy/clone projects into your home directory in WSL. There you will have the benefit of the faster filesystem, which makes compiling about 5 times faster.
+
+To use USB debuging hardware, the USB device must be attached to the Linux VM. There is a bridge 'usbipd', and a few steps to follow:
+https://learn.microsoft.com/en-us/windows/wsl/connect-usb

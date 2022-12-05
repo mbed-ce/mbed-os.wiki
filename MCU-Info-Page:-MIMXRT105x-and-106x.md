@@ -67,7 +67,7 @@ Mbed OS uses all four channels of the Periodic Interrupt Timer (PIT) peripheral 
 ### GPIO Naming
 The MIMXRT uses a very unusual naming scheme for its GPIO pins, where pins are named according to their primary function:
 - GPIO_AD_xx pins contain ADC inputs and the analog comparators
-- GPIO_EMC_xx pins contain SEMC inputs and outputs
+- GPIO_EMC_xx pins contain SEMC (the external RAM controller) inputs and outputs
 - GPIO_SD_xx pins contain SD card (EMMC) inputs and outputs
 - GPIO_Bxx is the catch-all IO port and doesn't have a specific theme
 

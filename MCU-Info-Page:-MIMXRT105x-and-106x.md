@@ -1,5 +1,5 @@
 # MIMXRT105x/106x Overview
-This info page will cover NXP's MIMXRT105x and MIMXRT106x family of MCUs.  These MCUs boast some of the highest clock rates of any Mbed-compatible processor on the market, as well as a huge array of capable peripherals.  So, as long as you can handle their PCB requirements (power supply sequencing, external flash, large BGA package, etc) they're a very compelling option for your large and high-speed projects!
+This info page will cover NXP's MIMXRT105x and MIMXRT106x family of MCUs.  These MCUs boast some of the highest clock rates of any Mbed-compatible processor on the market, as well as a huge array of capable peripherals.  So, as long as you can handle their PCB requirements (complex power arrangement, external flash, large BGA package, etc) they're a very compelling option for your large and high-speed projects!
 
 ![MIMXRT1050 EVK Picture](https://www.nxp.com/assets/images/en/dev-board-image/IMX_RT1050-EVKB_TOP-LR.jpg)
 

@@ -74,7 +74,15 @@ The MIMXRT uses a very unusual naming scheme for its GPIO pins, where pins are n
 I appreciate what they were going for here, but I feel like it can make things more confusing by forcing you to remember a more complicated name...
 
 ### Dev Board Differences
-There are substantial differences between Revs A and B of the MIMXRT1050_EVKB dev board.  Rev A uses an OpenSDA probe, which is CMSIS-DAP only and cannot be converted to a J-Link, while Rev B uses an LPC-Link which can be.  Additionally, the mapping for the Arduino-pinout I2C pins (D14 and D15) changed.  On the Rev B dev kit (and the MIMXRT1060 dev kit), they are mapped to GPIO_AD_B1_01 and GPIO_AD_B1_00, and this mapping is what's encoded in the Mbed headers.  However, on the Rev A dev kit for the MIMXRT1050, they are mapped to GPIO_AD_B0_01 and GPIO_AD_B0_00, which do not support I2C.  Oops!  If you need I2C on a Rev A dev kit, you'll need to use D0=SCL and D1=SDA instead.
+There are substantial differences between Revs A and B of the MIMXRT1050_EVKB dev board.  Rev A uses an OpenSDA probe, which is CMSIS-DAP only and cannot be converted to a J-Link, while Rev B uses an LPC-Link which can be.  Additionally, the mapping for the Arduino-pinout I2C pins (D14 and D15) changed. 
+
+On the Rev A dev kit:
+- D14 and D15 are mapped to GPIO_AD_B0_01 and GPIO_AD_B0_00, which do not support I2C.  Oops!
+- If you need I2C, you'll need to use D0=SCL and D1=SDA or A5=SCL and A4=SDA instead.
+
+On the Rev B dev kit (and the MIMXRT1060 EVK):
+- D14 and D15 are mapped to GPIO_AD_B1_01 and GPIO_AD_B1_00, which do support I2C, but are also the same signals as A4 and A5.
+  - This mapping is what's in the Mbed headers
 
 Note: in fall 2022 I ordered a brand new dev board from NXP, and received a Rev A, not a Rev B.  So, the Rev As are definitely still out there...
 

@@ -92,6 +92,63 @@ class SomeClass
 }
 ```
 
+This is, similarly, not OK: 
+
+```cpp
+
+namespace mbed {
+
+/**
+ * \ingroup drivers-public-api-gpio
+ * @{
+ */
+
+void foo();
+
+namespace detail
+{
+void bar();
+}
+
+void baz();
+
+/// @}
+
+}
+```
+
+Tedious though it is, you must do: 
+
+```cpp
+
+namespace mbed {
+
+/**
+ * \ingroup drivers-public-api-gpio
+ * @{
+ */
+
+void foo();
+
+/// @}
+
+namespace detail
+{
+void bar();
+}
+
+/**
+ * \ingroup drivers-public-api-gpio
+ * @{
+ */
+
+void baz();
+
+/// @}
+
+}
+```
+
 ### Adding Code to a New Group
 If, instead, you want to create a new group for your new driver, you'd use the defgroup command:
 

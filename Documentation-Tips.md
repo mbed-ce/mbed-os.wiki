@@ -25,3 +25,91 @@ At minimum, each file should contain a block like this near the top:
 ```
 
 The [\file](https://www.doxygen.nl/manual/commands.html#cmdfile) command tells Doxygen to include stuff from this file in the output docs.  The \brief command sets the description of the file.
+
+## Groups
+In order to organize the documentation into manageable chunks, Doxygen groups have been used.  These group commands create a hierarchy in the output docs:
+![image](https://user-images.githubusercontent.com/2099358/209722181-8b24892e-93d3-4bd4-8d62-cf2b32efc676.png)
+
+The top-level group is mbed-os-public ("Public API"), which is defined in AnalogIn.h (for some reason).  All public code should be defined in this group or one of its subgroups.  For instance, if you wanted to add a new driver API alongside I2C and SPI, you'd add that into the `drivers-public-api` group, which would put it under "Public API" &gt; "Drivers" in the hierarchy.
+
+### Adding Code to an Existing Group
+To add entities (defines, functions, classes) in code to an existing group, they need to be surrounded by a structure like this:
+
+```cpp
+/**
+ * \ingroup drivers-public-api
+ * @{
+ */
+
+class MyNewDriver
+{
+...
+};
+
+/// @}
+```
+
+Note: You must be careful that "@}" and "@{" are correctly matched within a file, or a doxygen error will be produced.  Additionally, note that Doxygen groups **cannot span namespace boundaries**.
+
+For example, the following is incorrect and will create a (hard to diagnose) error:
+
+```cpp
+/**
+ * \ingroup drivers-public-api-gpio
+ * @{
+ */
+
+namespace mbed {
+
+class SomeClass
+{
+...
+};
+
+/// @}
+
+}
+```
+
+Instead, the Doxygen commands must be inside the namespace boundaries:
+
+```cpp
+
+namespace mbed {
+
+/**
+ * \ingroup drivers-public-api-gpio
+ * @{
+ */
+
+class SomeClass
+{
+...
+};
+
+/// @}
+
+}
+```
+
+### Adding Code to a New Group
+If, instead, you want to create a new group for your new driver, you'd use the defgroup command:
+
+```cpp
+/**
+ * \defgroup my-driver-group My Driver Human-Readable Name
+ * \ingroup drivers-public-api
+ * @{
+ */
+
+class MyNewDriver
+{
+...
+};
+
+/// @}
+```
+
+This will create a new group in your code.  It can be referenced by \ingroup commands as `my-driver-group`, and will show as "My Driver Human-Readable Name" in the output docs.  
+
+Note: A group name should only be defined by a \defgroup command **in one place**.  

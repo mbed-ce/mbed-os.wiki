@@ -193,3 +193,6 @@ is equivalent to:
 /// Docs for define two
 #define MY_DEFINE_1 1
 ```
+
+## Documenting Overridden Functions
+If you've used Javadoc, you might be familiar with the "@inheritDoc" directive, which is used to copy the documentation from a superclass function to a function in a subclass that overrides it.  Doxygen, in contrast, does not have this directive.  Instead, if you override a superclass function, just don't add any docs to it at all.  This will cause Doxygen to copy the docs from the superclass. 

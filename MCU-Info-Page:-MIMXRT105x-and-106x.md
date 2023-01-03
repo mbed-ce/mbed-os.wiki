@@ -6,7 +6,7 @@ This info page will cover NXP's MIMXRT105x and MIMXRT106x family of MCUs.  These
 ## Feature Overview
 | CPU | Flash/Code Memory | RAM | Communication Peripherals | Other Features |
 |---|---|---|---|---|
-| Cortex-M7, clocked at up to 600 MHz | **Total:** 4MiB (off of MCU) <br> **Available to user:*** 3.94MiB | **Total:** 30MiB (off of MCU) + 512kiB (onboard)<br>**Available to user:*** 29.98MiB | <ul><li>4x I2C</li><li>4x SPI</li><li>1x Ethernet (2x in MIMXRT106x)</li><li>8x UART</li><li>2x USB</li><li>2x CAN (3x in MIMXRT106x)</li><li>2x EMMC (currently not supported)</li></ol> | <ul><li>2x 16-input ADC (AnalogIn)</li><li>4x 4-output PWMs (all outputs of each PWM must share a frequency)</li><li>Hardware RNG</li><li>DMA (currently not supported)</li><li>Watchdog</li></ol>|
+| Cortex-M7, clocked at up to 600 MHz | **Total:** 4MiB (off of MCU) <br> **Available to user:*** 3.94MiB | **Total:** 30MiB (off of MCU) + 512kiB (onboard) + additional 512kiB (onboard, MIMXRT106x only)<br>**Available to user:*** 29.98MiB | <ul><li>4x I2C</li><li>4x SPI</li><li>1x Ethernet (2x in MIMXRT106x)</li><li>8x UART</li><li>2x USB</li><li>2x CAN (3x in MIMXRT106x)</li><li>2x EMMC (currently not supported)</li></ol> | <ul><li>2x 16-input ADC (AnalogIn)</li><li>4x 4-output PWMs (all outputs of each PWM must share a frequency)</li><li>Hardware RNG</li><li>DMA (currently not supported)</li><li>Watchdog</li></ol>|
 
 *"Available to user" subtracts both regions of memory unusable by Mbed OS projects and the baseline memory used by a minimal build of Mbed OS.
 

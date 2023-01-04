@@ -79,7 +79,7 @@ NOTE: When working with Mbed projects, "CMake: Delete Cache and Reconfigure" is 
 
 ## Debugging
 1. First, if you haven't already, you will need to make sure the project is configured to use an upload method that supports debugging. Read about upload methods on the [Upload Methods page](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods), and select a method to use using the `UPLOAD_METHOD:` option in cmake-variants.yaml.
-2. Now, we need to start the GDB server that CLion connects to.  Once your board is plugged in, open a terminal in the `build` directory and run `ninja gdbserver`.
+2. Now, we need to start the GDB server that VS Code connects to.  Once your board is plugged in, open a terminal in the `build` directory and run `ninja gdbserver`.
 3. In VS Code, open the Run and Debug sidebar and click the pulldown menu at the top.  Then, find the configuration matching your executable.  This will  start with "Connect to GDB", then your target name.  Make sure to select the one that matches your build variant too -- if you most recently flashed code using the Develop variant, don't pick the "Debug" one from the menu or things will be broken!
 
 ![image](https://user-images.githubusercontent.com/2099358/187106928-d0f37ad2-d2aa-4f91-bdb1-8fcbdd8c2b00.png)

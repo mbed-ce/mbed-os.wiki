@@ -173,8 +173,9 @@ This will create a new group in your code.  It can be referenced by \ingroup com
 Note: A group name should only be defined by a \defgroup command **in one place**. 
 
 ## Rules for Extraction
-There are several rules that control whether a given entity in code is or is not extracted into the documentation.  Missing something?  Check that all of the following conditions are satisfied:
+There are several rules that control whether a given entity (function, constant, class, etc) in code is or is not extracted into the documentation.  Missing something?  Check that all of the following conditions are satisfied:
 1. The code file containing the entity is not excluded by `EXCLUDE_PATTERNS` in doxyfile_options
+1. The code file containing the entity has a Doxygen comment somewhere with a \file command in it.
 2. The section of code containing the entity is not inside an `#ifdef` block, or, if it is, that the relevant define is included in the `PREDEFINED` block in doxyfile_options.  Currently this has to be updated manually :(
 3. The specific entity is documented.  Since doxygen is configured with `EXTRACT_ALL` as false, only entities with a `/**` or `///` comment will be included in the docs.
 

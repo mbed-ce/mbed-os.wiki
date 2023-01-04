@@ -28,6 +28,7 @@ The [\file](https://www.doxygen.nl/manual/commands.html#cmdfile) command tells D
 
 ## Groups
 In order to organize the documentation into manageable chunks, Doxygen groups have been used.  These group commands create a hierarchy in the output docs:
+
 ![image](https://user-images.githubusercontent.com/2099358/209722181-8b24892e-93d3-4bd4-8d62-cf2b32efc676.png)
 
 The top-level group is mbed-os-public ("Public API"), which is defined in AnalogIn.h (for some reason).  All public code should be defined in this group or one of its subgroups.  For instance, if you wanted to add a new driver API alongside I2C and SPI, you'd add that into the `drivers-public-api` group, which would put it under "Public API" &gt; "Drivers" in the hierarchy.

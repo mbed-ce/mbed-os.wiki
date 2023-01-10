@@ -1,6 +1,6 @@
 # Mbed Community Edition Wiki
 
-This wiki will provide information about setting up Mbed CE, contributing to it, and the targets that it supports.Let's look to short overview.
+This wiki will provide information about setting up Mbed CE, contributing to it, and the targets that it supports. Let's look to short overview.
 
  - [New project setup guide](https://github.com/mbed-ce/mbed-os/wiki/New-Project-Setup-Guide)
 

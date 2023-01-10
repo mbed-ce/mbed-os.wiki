@@ -1,3 +1,24 @@
 # Mbed Community Edition Wiki
 
-This wiki will provide information about setting up Mbed CE, contributing to it, and the targets that it supports.
+This wiki will provide information about setting up Mbed CE, contributing to it, and the targets that it supports.Let's look to short overview.
+
+ - [New project setup guide](https://github.com/mbed-ce/mbed-os/wiki/New-Project-Setup-Guide)
+
+## Environment/toolchain setup:
+ - [Toolchain](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide) and [Upload methods](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods) setup guides.
+ - [VS-Code setup](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-VS-Code)
+ - [CLion setup](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-CLion)
+ - [Command-Line setup](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-Command-Line)
+
+## Documentation and information:
+ - [MbedOS documentation (MbedCE)](https://mbed-ce.github.io/mbed-os/index.html)
+ - [About documentation](https://github.com/mbed-ce/mbed-os/wiki/Documentation-Tips)
+ - [Mbed-CE build system options](https://github.com/mbed-ce/mbed-os/wiki/Mbed-CE-Build-System-Options)
+
+## Tests and other:
+ - [Running the Mbed Greentea tests locally](https://github.com/mbed-ce/mbed-os/wiki/Running-the-Mbed-Greentea-Tests-Locally) and how to [Debugging failing Greentea tests](https://github.com/mbed-ce/mbed-os/wiki/Debugging-Failing-Greentea-Tests)
+ - [How to setting up a Raspberry-Pi as a Jenkins-Agent](https://github.com/mbed-ce/mbed-os/wiki/Setting-up-a-Raspberry-Pi-as-a-Jenkins-Agent)
+ - [How configuring an Mbed-TTY device on Linux](https://github.com/mbed-ce/mbed-os/wiki/Configuring-an-Mbed-TTY-Device-on-Linux)
+
+## Supported targets:
+  TODO

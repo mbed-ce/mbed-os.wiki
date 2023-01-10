@@ -6,9 +6,9 @@ This wiki will provide information about setting up Mbed CE, contributing to it,
 
 ## Environment/toolchain setup:
  - [Toolchain](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide) and [Upload methods](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods) setup guides.
- - [VS-Code setup](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-VS-Code)
- - [CLion setup](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-CLion)
- - [Command-Line setup](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-Command-Line)
+ - [VS-Code setup](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-VS-Code) includes Build, Deploy and Debug
+ - [CLion setup](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-CLion) includes Build, Deploy and Debug
+ - [Command-Line setup](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-Command-Line) includes Build, Deploy and Debug
 
 ## Documentation and information:
  - [MbedOS documentation (MbedCE)](https://mbed-ce.github.io/mbed-os/index.html)

@@ -1,6 +1,7 @@
 This page will walk you through the process of setting up a totally blank project that uses Mbed CE.  Note that this already assumes you have the [development environment set up](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide).
 
 1. Create empty Git repo: `git init`
+1. Optional: Add in a [basic gitignore file](https://github.com/mbed-ce/mbed-ce-hello-world/blob/master/.gitignore)
 2. Add Mbed OS as a submodule: `git submodule add --depth 1 https://github.com/mbed-ce/mbed-os.git mbed-os`
 3. Make sure that only the most recent commit of Mbed OS is cloned: `git config -f .gitmodules submodule.mbed-os.shallow true`
 4. Create a basic mbed_app.json:

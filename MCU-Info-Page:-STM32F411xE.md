@@ -14,7 +14,7 @@
 
 
 
-# Blackpill-F411CE overview
+# Blackpill-F411CE overview (V3.1)
 ![blackpill-pinout](https://user-images.githubusercontent.com/23274499/211662166-1fd483aa-9d8f-4391-a135-315967a0b055.png)
 
 >NOTE:
@@ -39,9 +39,12 @@ Only the labels printed in blue/white or green/white (i.e. PC_13, PB_9, A0, D14 
 ## Additional information
 * Default STDIO console used for MbedOS crash reports or printf debugging uses macros CONSOLE_TX aka pin mask PA_2 and CONSOLE_RX aka pin mask PA_3.
 * SWO is accessible on the pin PB_3.
-* [Blackpill-F411CE schematic](https://cdn-shop.adafruit.com/product-files/4877/4877_schematic-STM32F411CEU6_WeAct_Black_Pill_V2.0.pdf) from Adafruit.com
-* Warning! LED1 is negated, so `1 = OFF` and `0 = ON`
-* Warning! BUTTON1 (KEY) have to be set to mode PullUP. For example - `InterruptIn key(BUTTON1,PullUp);`
+* [Blackpill-F411CE schematic](https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F401CEU6_WeAct_Black_Pill_V3.0.pdf) from Adafruit.com
+* Warning! Exist few versions of this board, V3.1 was used during port
+* Warning! LED1 is connected from GPIO to VDD so it is inverted and `1 = OFF` and `0 = ON`
+* Warning! BUTTON1 (KEY) is connected from GPIO to GND, so it have to be set to mode PullUp. For example - `InterruptIn key(BUTTON1,PullUp);`
+* Warning! PC_14 and PC_15 are connected to the on-board LSE
+
 
 ### Core Clock
 

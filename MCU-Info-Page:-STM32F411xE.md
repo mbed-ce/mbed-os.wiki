@@ -39,7 +39,7 @@ Only the labels printed in blue/white or green/white (i.e. PC_13, PB_9, A0, D14 
 ## Additional information
 * Default STDIO console used for MbedOS crash reports or printf debugging uses macros CONSOLE_TX aka pin mask PA_2 and CONSOLE_RX aka pin mask PA_3.
 * SWO is accessible on the pin PB_3.
-* [Blackpill-F411CE schematic](https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F401CEU6_WeAct_Black_Pill_V3.0.pdf) from Adafruit.com
+* [Blackpill-F411CE schematic](https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F401CEU6_WeAct_Black_Pill_V3.0.pdf)
 * Warning! Exist few versions of this board, V3.1 was used during port
 * Warning! LED1 is connected from GPIO to VDD so it is inverted and `1 = OFF` and `0 = ON`
 * Warning! BUTTON1 (KEY) is connected from GPIO to GND, so it have to be set to mode PullUp. For example - `InterruptIn key(BUTTON1,PullUp);`

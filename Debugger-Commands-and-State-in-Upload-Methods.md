@@ -11,7 +11,6 @@ In order for debugging to work correctly (e.g. in VS Code, on the command line, 
   - Load code onto the target
   - Set a breakpoint on main()
   - Reset the target
-  - Resume the target
 - When the debug session starts, the user should start at the main() function.
 
 An easy way to check if the setup is correct is to build for command-line, then run, in one terminal:

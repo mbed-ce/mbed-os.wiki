@@ -54,11 +54,11 @@ Only the labels printed in blue/white or green/white (i.e. PC_13, PB_9, A0, D14 
 |`USE_PLL_HSE_XTAL`| 25MHz HSE crystal on OSC_IN and OSC_OUT.
 |`USE_PLL_HSI`|This option uses the internal 16MHz (+-2%) HSI oscillator to generate clock.  This is accurate enough for a lot of applications and does not require any external components at all.|
 
-* All of options above result in 96MHz with enabled USB (default settings) and 100MHz with disabled USB in your `mbed_app.json` file. Also when HSE will fail, then HSI will be used automatically.
-* Default configuration of Clock source is `USE_PLL_HSI | USE_PLL_HSE_XTAL`, that means when HSE failed for some reason the HSI will be used.
+* All of options above result in 96MHz with enabled USB (default settings) and 100MHz with disabled USB in your `mbed_app.json` file.
+* Default configuration of Clock source is `USE_PLL_HSI | USE_PLL_HSE_XTAL`, that means when HSE failed during startup for some reason then HSI will be used automatically..
 * Clock source can be configured to option you want to use, you will need to configure the "target.clock_source" option in your mbed_app.json file.  
 
-For example, to select the HSI oscillator and remove USB, you could use:
+For example, to select just the HSI oscillator and remove USB, you could use:
 ```json
 {
     "target_overrides": {

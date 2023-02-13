@@ -17,7 +17,7 @@ At minimum, each file should contain a block like this near the top:
 /**
  * \file
  *
- * Copyright (c) 2006-2022 ARM Limited
+ * Copyright (c) 2006-2023 ARM Limited
  * SPDX-License-Identifier: Apache-2.0
  *
  * \brief <one-sentence description of what's in this file>
@@ -183,7 +183,7 @@ Note: for documenting one-line things like macros and enum entries, the `///<` c
 
 ```cpp
 #define MY_DEFINE_1 1 ///< Docs for define one
-#define MY_DEFINE_1 1 ///< Docs for define two
+#define MY_DEFINE_2 2 ///< Docs for define two
 ```
 
 is equivalent to:
@@ -193,7 +193,7 @@ is equivalent to:
 #define MY_DEFINE_1 1 
 
 /// Docs for define two
-#define MY_DEFINE_1 1
+#define MY_DEFINE_2 2
 ```
 
 ## Documenting Overridden Functions

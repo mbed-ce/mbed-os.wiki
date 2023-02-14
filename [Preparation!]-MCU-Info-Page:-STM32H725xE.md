@@ -16,7 +16,7 @@ For more we will use just **Wio-H725AE**, and also as a TARGET name **WIO_H725AE
 **TODO board picture and pinout info**
 
 
-The Wio-H725AE [board was developed by Seed Studio](https://www.seeedstudio.com/Wio-Lite-AI-Single-Board-p-5120.html) and is focused on an AI. Since we are probably not able to use any AI with Mbed, but we can take advantage of this board for logging from sensors or together with a [display](https://www.seeedstudio.com/Wio-Lite-AI-p-5119.html?queryID=89a411a4924c6893e2be9c4cd7c7cee3&objectID=5119&indexName=bazaar_retailer_products) and also its wireless connectivity.
+The Wio-H725AE [board was developed by Seed Studio](https://www.seeedstudio.com/Wio-Lite-AI-Single-Board-p-5120.html) and is focused on an AI. Since we are probably not able to use any AI with Mbed, but we can take advantage of this board for logging from sensors or together with a [display](https://www.seeedstudio.com/Wio-Lite-AI-p-5119.html) and also its wireless connectivity.
 
 **Board features**
 * Small foot-print

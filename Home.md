@@ -14,7 +14,7 @@ This wiki will provide information about setting up Mbed CE, contributing to it,
  - [MbedOS documentation (MbedCE)](https://mbed-ce.github.io/mbed-os/index.html)
  - [About documentation](https://github.com/mbed-ce/mbed-os/wiki/Documentation-Tips)
  - [Mbed-CE build system options](https://github.com/mbed-ce/mbed-os/wiki/Mbed-CE-Build-System-Options)
- - [How to Custom target (example)](https://github.com/mbed-ce/mbed-ce-custom-targets#readme)
+ - [Example project for how to use custom targets](https://github.com/mbed-ce/mbed-ce-custom-targets#readme)
 
 ## Tests and other:
  - [Running the Mbed Greentea tests locally](https://github.com/mbed-ce/mbed-os/wiki/Running-the-Mbed-Greentea-Tests-Locally) and how to [Debugging failing Greentea tests](https://github.com/mbed-ce/mbed-os/wiki/Debugging-Failing-Greentea-Tests)

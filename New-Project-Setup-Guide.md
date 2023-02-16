@@ -69,6 +69,6 @@ git fetch --unshallow
 git config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
 git fetch origin
 git checkout master
-git pull origin master
+git reset --hard origin/master
 ```
 That will get you on a master branch that matches master branch on this repo, and you can make commits, PRs, and forks like normal.

@@ -12,7 +12,9 @@
 
 # Wio Lite AI overview
 For more we will use just **Wio-H725AE**, and also as a TARGET name **WIO_H725AE**.
+
 ![WIO_H725AE_pinout](https://user-images.githubusercontent.com/23274499/219501057-e70fcc17-9631-4ea0-b167-1f478038ee88.png)
+> NOTE: 
 
 
 
@@ -48,6 +50,7 @@ The Wio-H725AE [board was developed by Seed Studio](https://www.seeedstudio.com/
 ## Additional information
 * Default STDIO console used for MbedOS crash reports or printf debugging uses macros CONSOLE_TX aka pin mask PD_8 and CONSOLE_RX aka pin mask PD_9.
 * SWO is accessible on the pin PB_3.
+* On-board SC card slot seems to be connected via MMC instead SPI so it is not usable with Mbed SDBlockDevice API.
 * [Wio Lite AI_v1.0_SCH_Final_210715.pdf](https://github.com/mbed-ce/mbed-os/files/10761434/Wio.Lite.AI_v1.0_SCH_Final_210715.pdf)
 
 

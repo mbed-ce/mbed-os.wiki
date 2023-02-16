@@ -12,7 +12,7 @@
 
 # Wio Lite AI overview
 ![WIO_H725AE_pinout](https://user-images.githubusercontent.com/23274499/219501057-e70fcc17-9631-4ea0-b167-1f478038ee88.png)
-> NOTE: 
+> NOTE: The pins of UART3 are described in reverse on the board
 
 
 For more we will use just **Wio-H725AE**, and also as a TARGET name **WIO_H725AE**.
@@ -38,6 +38,7 @@ The Wio-H725AE [board was developed by Seed Studio](https://www.seeedstudio.com/
 * Because most pins was dedicated to connectors for Display, Camera and Audio, then there is just few pins remaining for standart usage. It is probably possible to make a mother board for flex wires of those connectors but...
 * The board do not have direct access to the MCU_BOOT0 pin and the only option is to bring 3v3 TP6 (on-board test point which is marked on picture above).
 * On-board SC card slot seems to be connected via MMC instead SPI so it is not usable with Mbed SDBlockDevice API (TODO - need to be tested).
+
 
 ## Getting started with Wio-H725AE under MbedCE
 * Choose and setup environment and new project according to [MbedCE guides](https://github.com/mbed-ce/mbed-os/wiki).

@@ -12,8 +12,8 @@
 
 # Wio Lite AI overview
 For more we will use just **Wio-H725AE**, and also as a TARGET name **WIO_H725AE**.
+![WIO_H725AE_pinout](https://user-images.githubusercontent.com/23274499/219501057-e70fcc17-9631-4ea0-b167-1f478038ee88.png)
 
-**TODO board picture and pinout info**
 
 
 The Wio-H725AE [board was developed by Seed Studio](https://www.seeedstudio.com/Wio-Lite-AI-Single-Board-p-5120.html) and is focused on an AI. Since we are probably not able to use any AI with Mbed, but we can take advantage of this board for logging from sensors or together with a [display](https://www.seeedstudio.com/Wio-Lite-AI-p-5119.html) and also its wireless connectivity.
@@ -48,7 +48,8 @@ The Wio-H725AE [board was developed by Seed Studio](https://www.seeedstudio.com/
 ## Additional information
 * Default STDIO console used for MbedOS crash reports or printf debugging uses macros CONSOLE_TX aka pin mask PD_8 and CONSOLE_RX aka pin mask PD_9.
 * SWO is accessible on the pin PB_3.
-* [Wio Lite AI_v1.0_SCH_Final_210715.pdf](https://github.com/JohnsTest/test/files/10726520/Wio.Lite.AI_v1.0_SCH_Final_210715.pdf)
+* [Wio Lite AI_v1.0_SCH_Final_210715.pdf](https://github.com/mbed-ce/mbed-os/files/10761434/Wio.Lite.AI_v1.0_SCH_Final_210715.pdf)
+
 
 
 ### Core Clock

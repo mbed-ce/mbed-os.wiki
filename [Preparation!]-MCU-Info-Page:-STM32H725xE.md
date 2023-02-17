@@ -44,7 +44,7 @@ The Wio-H725AE [board was developed by Seed Studio](https://www.seeedstudio.com/
 * Choose and setup environment and new project according to [MbedCE guides](https://github.com/mbed-ce/mbed-os/wiki).
 * Because Wio-H725AE is board without an on-board debugger then you also need to choose an external debug probe, for example ST-link - [STM32-Deploy&Debug](https://github.com/JohnsTest/test/wiki/STM32-Deploy&Debug)
 * Choose an upload method according to [MbedCE Upload methods](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods) in the context of choosed Deploy/Debug method.
-* Let's get that on
+* For more use [MbedCE Wiki](https://github.com/mbed-ce/mbed-os/wiki)
 
 
 ## Additional information
@@ -67,10 +67,10 @@ The Wio-H725AE [board was developed by Seed Studio](https://www.seeedstudio.com/
 
 
 ## Known issues
-* https://github.com/mbed-ce/mbed-os/issues/53#issuecomment-1428630109
-* https://github.com/mbed-ce/mbed-os/issues/131
+* [Issue #53 - STMicro devices do not pass USB endpoint halt test](https://github.com/mbed-ce/mbed-os/issues/53#issuecomment-1428630109)
+* [Issue #131 - Greentea - mbed-hal-sleep-manager test is failing on STM32H7](https://github.com/mbed-ce/mbed-os/issues/131)
 
-## TODO
+## TODO (plans for the future)
 * Examples with camera and display.
 * Implement the on-board memories 16MB Flash and 8MB RAM.
 * Implement Wireless connectivity (Bluetooth/Wifi) with example.

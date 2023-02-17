@@ -12,11 +12,11 @@
 
 # Wio Lite AI overview
 ![WIO_H725AE_pinout](https://user-images.githubusercontent.com/23274499/219501057-e70fcc17-9631-4ea0-b167-1f478038ee88.png)
-> NOTE: The pins of UART3 are described in reverse on the board
+> NOTE: The on-board labels of pins for UART3 are described in reverse.
 
 
 For more we will use just **Wio-H725AE**, and also as a TARGET name **WIO_H725AE**.
-The Wio-H725AE [board was developed by Seed Studio](https://www.seeedstudio.com/Wio-Lite-AI-Single-Board-p-5120.html) and is focused on an AI. Since we are probably not able to use any AI with Mbed, but we can take advantage of this board for logging from sensors or together with a [display](https://www.seeedstudio.com/Wio-Lite-AI-p-5119.html) and also its wireless connectivity.
+The Wio-H725AE [board was developed by Seed Studio](https://www.seeedstudio.com/Wio-Lite-AI-Single-Board-p-5120.html) and is focused on an AI. I know nothing about AI, but we can take advantage of this board for logging from sensors or together with a [display](https://www.seeedstudio.com/Wio-Lite-AI-p-5119.html) and also its wireless connectivity.
 
 **Board features**
 * Small foot-print
@@ -36,14 +36,14 @@ The Wio-H725AE [board was developed by Seed Studio](https://www.seeedstudio.com/
 
 **Board limitations**
 * Because most pins was dedicated to connectors for Display, Camera and Audio, then there is just few pins remaining for standart usage. It is probably possible to make a mother board for flex wires of those connectors but...
-* The board do not have direct access to the MCU_BOOT0 pin and the only option is to bring 3v3 TP6 (on-board test point which is marked on picture above).
-* On-board SC card slot seems to be connected via MMC instead SPI so it is not usable with Mbed SDBlockDevice API (TODO - need to be tested).
+* The board do not have direct access to the MCU_BOOT0 pin and the only option is bring 3v3 to TP6 (on-board test point which is marked on picture above - small red text on back side).
+* On-board SC card slot is connected via MMC instead SPI so it is not usable with Mbed SDBlockDevice API.
 
 
 ## Getting started with Wio-H725AE under MbedCE
 * Choose and setup environment and new project according to [MbedCE guides](https://github.com/mbed-ce/mbed-os/wiki).
-* Because Wio-H725AE is board without an on-board debugger then you also need to choose an external debug probe, for example ST-link - [STM32-Deploy&Debug](https://github.com/JohnsTest/test/wiki/STM32-Deploy&Debug)
-* Choose an upload method according to [MbedCE Upload methods](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods) in the context of choosed Deploy/Debug method.
+* Because Wio-H725AE is board without an on-board debugger then you also need to choose an external debug probe, for example ST-link - [STM32-Deploy&Debug](https://github.com/mbed-ce/mbed-os/wiki/STM32-Deploy&Debug)
+* Choose an upload method according to [MbedCE Upload methods](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods) in the context of choosed Deploy/Debug method. Also care must be taken about the supported methods for [Wio-H725AE](https://github.com/mbed-ce/mbed-os/blob/master/targets/upload_method_cfg/WIO_H725AE.cmake)
 * For more use [MbedCE Wiki](https://github.com/mbed-ce/mbed-os/wiki)
 
 
@@ -74,3 +74,4 @@ The Wio-H725AE [board was developed by Seed Studio](https://www.seeedstudio.com/
 * Examples with camera and display.
 * Implement the on-board memories 16MB Flash and 8MB RAM.
 * Implement Wireless connectivity (Bluetooth/Wifi) with example.
+* Implement SDMMC

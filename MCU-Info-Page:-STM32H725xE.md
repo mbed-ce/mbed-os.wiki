@@ -7,7 +7,7 @@
 - For more manuals or notes [visit ST page](https://www.st.com/en/microcontrollers-microprocessors/stm32h725ae.html#documentation)
 
 ## Boards based on this MCU:
-* [Wio Lite AI (Wio-H725AE)]()
+* [Wio Lite AI (Wio-H725AE)](https://github.com/mbed-ce/mbed-os/wiki/MCU-Info-Page:-STM32H725xE#wio-lite-ai-overview-wio-h725ae)
 
 
 # Wio Lite AI overview (Wio-H725AE)

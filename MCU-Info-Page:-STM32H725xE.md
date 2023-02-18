@@ -7,10 +7,10 @@
 - For more manuals or notes [visit ST page](https://www.st.com/en/microcontrollers-microprocessors/stm32h725ae.html#documentation)
 
 ## Boards based on this MCU:
-* [Wio Lite AI]()
+* [Wio Lite AI (Wio-H725AE)]()
 
 
-# Wio Lite AI overview
+# Wio Lite AI overview (Wio-H725AE)
 ![WIO_H725AE_pinout](https://user-images.githubusercontent.com/23274499/219501057-e70fcc17-9631-4ea0-b167-1f478038ee88.png)
 > NOTE: The on-board labels of pins for UART3 are described in reverse.
 

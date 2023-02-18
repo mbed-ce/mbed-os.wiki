@@ -38,6 +38,7 @@ The Wio-H725AE [board was developed by Seed Studio](https://www.seeedstudio.com/
 * Because most pins was dedicated to connectors for Display, Camera and Audio, then there is just few pins remaining for standart usage. It is probably possible to make a mother board for flex wires of those connectors but...
 * The board do not have direct access to the MCU_BOOT0 pin and the only option is bring 3v3 to TP6 (on-board test point which is marked on picture above - small red text on back side).
 * On-board SC card slot is connected via MMC instead SPI so it is not usable with Mbed SDBlockDevice API.
+* Just one I2C (I2C4) is accessible on the pin header, unfortunately same I2C is used in 24 pin connector for camera.
 
 
 ## Getting started with Wio-H725AE under MbedCE

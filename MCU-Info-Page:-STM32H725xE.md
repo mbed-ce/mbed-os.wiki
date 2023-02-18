@@ -12,7 +12,7 @@
 
 # Wio Lite AI overview (Wio-H725AE)
 ![WIO_H725AE_pinout](https://user-images.githubusercontent.com/23274499/219501057-e70fcc17-9631-4ea0-b167-1f478038ee88.png)
-> NOTE: The on-board labels of pins for UART3 are described in reverse.
+> NOTE: The on-board labels of pins for UART3 are described in reverse. In the schematics are all labels of used UARTS in reverse, it seems intentional.
 
 
 For more we will use just **Wio-H725AE**, and also as a TARGET name **WIO_H725AE**.

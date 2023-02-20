@@ -9,7 +9,7 @@ This page will show you how to take an existing Mbed CE project and develop it u
     - CMake Tools (allows building CMake projects)
     - CMake (syntax higlighting for CMake)
     - Cortex-Debug (allows VS Code to connect to an embedded GDB server).  
-       - NOTE: If you have GDB 8 (common in older GNU ARM toolchains) you will need to install version 1.4.4 of this extension, future versions dropped support for it.  
+       - NOTE: If you have GDB 8 instead of a newer version (common in older GNU ARM toolchains) you will need to install version 1.4.4 of this extension, future versions dropped support for it.  
 
 ## Loading your Project
 1. Go to File > Open Folder, and browse to the root directory of the Mbed project

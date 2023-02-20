@@ -50,15 +50,18 @@ Note: Mbed OS tends to clutter this menu up with its own targets.  To find your 
 
 ## Debugging
 1. First, if you haven't already, you will need to make sure the project is configured to use an upload method that supports debugging. Read about upload methods on the [Upload Methods page](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods), and select a method to use using the -DUPLOAD_METHOD=<method> flag to CMake.  Note: you can edit the CMake flags that you initially configured by going to Settings > Build, Execution, Deployment > CMake.
-2. Now, we need to start the GDB server that CLion connects to.  Once your board is plugged in, open a terminal in the `cmake-build-develop` directory and run `ninja gdbserver`.
-3. In CLion, find the GDB remote debug configuration for your executable in the targets menu.  This will be near the bottom and start with "GDB", then your target name.  Make sure to select the one that matches your build type too -- if you most recently flashed code using the Develop configuration, don't pick the "Debug" one from the menu or things will be broken!
+2. Additionally, you will need to set the `MBED_CLION_PROFILE_NAME` CMake variable to match the exact name of the profile.  This is needed in order to generate debug configuration files correctly.
+![image](https://user-images.githubusercontent.com/2099358/220048699-4a22c44a-ccac-49db-9e2e-c9a003c2405b.png)
+3. In CLion, find the GDB debug configuration for your executable in the targets menu.  This will be near the bottom and start with "GDB", then your target name.  Make sure to select the one that matches your build type too -- if you are working in the Develop configuration, don't pick the Debug one!
 
-![image](https://user-images.githubusercontent.com/2099358/187105663-5ed26eb7-8bcc-425e-b7ef-40cbdc46e040.png)
+![image](https://user-images.githubusercontent.com/2099358/220049391-a89dc7b4-188a-48fd-96fa-446c8263ad68.png)
 
-4. With the configuration selected, click the green bug button at the top.  You should be dropped into a debugging session, and be able to set breakpoints or halt the processor as needed.
+4. With the configuration selected, click the green bug button at the top.  If source files have been modified, the code will be rebuilt and downloaded to the target.  Then, GDB will start.
+
+Note: If you wish to have the code stop at main(), you must set a breakpoint there before starting the debug session.
 
 Note: With CLion, the GDB command line console is available by going to the GDB tab in the Debug panel.  You can use this console in parallel with the GUI to evaluate expressions and set breakpoints.
 
 ![image](https://user-images.githubusercontent.com/2099358/187105850-0632954a-6ecb-44ae-960d-d848ef732cc8.png)
 
-Note: To reset the MCU, type `monitor reset` into the debug console.
+Note: To reset the MCU, press the R-with-a-bar-over-it button.

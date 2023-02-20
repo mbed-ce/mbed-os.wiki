@@ -79,18 +79,7 @@ NOTE: When working with Mbed projects, "CMake: Delete Cache and Reconfigure" is 
 
 ## Debugging
 1. First, if you haven't already, you will need to make sure the project is configured to use an upload method that supports debugging. Read about upload methods on the [Upload Methods page](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods), and select a method to use using the `UPLOAD_METHOD:` option in cmake-variants.yaml.
-2. Now, we need to start the GDB server that VS Code connects to.  Once your board is plugged in, open a terminal in the `build` directory and run `ninja gdbserver`.
-3. In VS Code, open the Run and Debug sidebar and click the pulldown menu at the top.  Then, find the configuration matching your executable.  This will  start with "Connect to GDB", then your target name.  Make sure to select the one that matches your build variant too -- if you most recently flashed code using the Develop variant, don't pick the "Debug" one from the menu or things will be broken!
-
-![image](https://user-images.githubusercontent.com/2099358/187106928-d0f37ad2-d2aa-4f91-bdb1-8fcbdd8c2b00.png)
-
-4. Click the play button at the top left.  You should be dropped into a debugging session, and be able to set breakpoints or halt the processor as needed.
-
-Note: In VS Code, the GDB command line console is available by going to the DEBUG CONSOLE tab at the bottom.  You can use this console in parallel with the GUI to evaluate expressions and set breakpoints.
-
-![image](https://user-images.githubusercontent.com/2099358/187107446-d88e6647-5027-443d-b230-0bacbe5d3679.png)
-
-Note: To reset the MCU, press the green power button at the top center.
+2. Once this is done, if you go to the "Run and Debug" pane on the left, you should see a list of launch configurations at the top.  Simply select your application and press the play button.  If all goes well, you should be dropped into a debug session in the application!
 
 ## Using WSL (Windows Subsystem for Linux)
 

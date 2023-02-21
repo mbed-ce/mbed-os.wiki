@@ -1,4 +1,4 @@
-# STM32H725xE MCU feature overview
+# MCU [STM32H725xE](https://github.com/mbed-ce/mbed-os/tree/master/targets/TARGET_STM/TARGET_STM32H7/TARGET_STM32H725xE) feature overview
 | CPU | Flash/Code Memory | RAM | Communication Peripherals | Other Features |
 |---|---|---|---|---|
 | Cortex-M7FD, clocked at up to 550 MHz | 512 Kbytes<br>| up to 564 Kbytes| <ul><li>5x I2C</li><li>5x USART/UART</li><li>1x LPUART</li><li>6x SPI</li><li>2x FDCAN (Just CAN is supported)</li><li>1x USB OTG FS</li><li>1x Ethernet</li></ol> | <ul><li>ADC - 2x 16bit, 1x 12bit (AnalogIn)</li><li>DAC - 2x 12bit (AnalogOut)</li><li>PWM</li><li>RTC</li><li>Hardware CRC Engine</li><li>DMA (currently not supported)</li><li>Up to 24 Timers</li><li>GPIO with external interrupt capability</li></ol>|

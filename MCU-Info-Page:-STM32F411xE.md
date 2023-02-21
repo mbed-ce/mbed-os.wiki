@@ -1,4 +1,4 @@
-# [STM32F411xE](https://github.com/mbed-ce/mbed-os/tree/master/targets/TARGET_STM/TARGET_STM32F4/TARGET_STM32F411xE) MCU feature overview
+# MCU [STM32F411xE](https://github.com/mbed-ce/mbed-os/tree/master/targets/TARGET_STM/TARGET_STM32F4/TARGET_STM32F411xE) feature overview
 | CPU | Flash/Code Memory | RAM | Communication Peripherals | Other Features |
 |---|---|---|---|---|
 | Cortex-M4F, clocked at up to 100 MHz | **Total:** up to 512 Kbytes<br>| **Total:** 128 Kbytes| <ul><li>3x I2C</li><li>3x USART/UART</li><li>3x USART</li><li>5x SPI</li><li>1x USB OTG FS</li></ol> | <ul><li>12bit ADC (AnalogIn)</li><li>PWM</li><li>RTC</li><li>Hardware CRC Engine</li><li>DMA (currently not supported)</li><li>Up to 11 Timers</li><li>GPIO with external interrupt capability</li></ol>|

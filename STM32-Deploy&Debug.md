@@ -128,6 +128,7 @@ int main()
 ## DFU over USB
 
 DFU is Device Firmware Upload over on-chip USB interface. So when you are able to connect to the on-chip USB interface via USB cable, then is just bring 3v3 to a BOOT pin (look to MCU/board page or MCU manual) during reset or power up of the MCU.
+
 ![DFU](https://user-images.githubusercontent.com/23274499/213302786-22d995d6-9ca7-4277-9600-c719e89986a8.PNG)
 
 1. Run STM32CubeProgrammer (for more just **app**)
@@ -160,6 +161,7 @@ If there is not on-board UART to USB convertor or ST-Link then you could use any
     }
 }
 ```
+However, DTR signal will be necessary!
 
 >
 > Special thanks to **Zoltan Hudak** for sharing his materials.

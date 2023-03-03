@@ -41,5 +41,8 @@ TODO
 TODO
 
 
+## Alternative upload with .uf2
+[elf2uf2](https://github.com/rej696/elf2uf2)
+
 ## Known issues
 * TODO

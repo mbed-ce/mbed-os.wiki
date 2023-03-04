@@ -214,7 +214,7 @@ Serial number of the ST-Link probe to connect to.  If blank, will connect to any
 
 This upload method is an open-source clone of ST's STM32CUBE flasher and debugger, supporting a wider range of devices and host machines.  
 
-It can be downloaded from [the project releases page](https://github.com/stlink-org/stlink/releases/latest), or installed through your package manager on many linux distributions.  On Windows, once the stlink folder has been extracted into Program Files, it should be automatically be detected by CMake.
+It can be downloaded from [the project releases page](https://github.com/stlink-org/stlink/releases), or installed through your package manager on many linux distributions.  On Windows, once the stlink folder has been extracted into Program Files, it should be automatically be detected by CMake.
 
 ### Parameters
 

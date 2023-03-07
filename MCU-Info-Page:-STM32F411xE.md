@@ -10,7 +10,7 @@
 * Nucleo-F411RE
 * MultiTech mDot (F411RE)
 * MultiTech Dragonfly (F411RE)
-* [Blackpill (F411CE)](https://github.com/JohnsTest/test/wiki/MCU-Info-Page:-STM32F411xE#blackpill-f411ce-overview)
+* [Blackpill (F411CE)](https://github.com/mbed-ce/mbed-os/wiki/MCU-Info-Page:-STM32F411xE#blackpill-f411ce-overview-v31)
 
 
 

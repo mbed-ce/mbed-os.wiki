@@ -40,6 +40,13 @@ TODO
 ### Core Clock
 TODO
 
+## Debug probe
+ ### Picoprobe (for more just PPD - PicoProbeDebugger)
+ PPD is cheapest way to have a debugger for the RP2040, just buy second Raspberry Pi Pico for 4$ and and upload picoprobe.uf2 file (from official site TODO), then connect necessary wires and you have it done.
+![Picoprobeconnection](https://www.digikey.com/maker-media/bed6afe4-af01-4a6a-b2d0-d768934f6ab5)
+The PPD
+TODO
+
 
 ## Alternative upload with .uf2
 [elf2uf2](https://github.com/rej696/elf2uf2)

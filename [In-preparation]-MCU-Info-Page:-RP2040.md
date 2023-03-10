@@ -41,15 +41,17 @@ TODO
 TODO
 
 ## Debug probe
- ### Picoprobe (for more just PPD - PicoProbeDebugger)
- PPD is cheapest way to have a debugger for the RP2040, just buy second Raspberry Pi Pico for 4$ and and upload picoprobe.uf2 file (from official site TODO), then connect necessary wires and you have it done.
-![Picoprobeconnection](https://www.digikey.com/maker-media/bed6afe4-af01-4a6a-b2d0-d768934f6ab5)
-The PPD
-TODO
+### Picoprobe (for more just PPD - PicoProbeDebugger)
+ PPD is cheapest way how to get a debugger for the RP2040, just buy second Raspberry Pi Pico for 4$ and and upload [picoprobe.uf2 from official web page](https://www.raspberrypi.com/documentation/microcontrollers/raspberry-pi-pico.html#debugging-using-another-raspberry-pi-pico), then connect necessary wires [according to page 61 of getting-started-with-pico](https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf) and you have it done.
+> If you want to use USB to UART bridge functionality of the PPD, then keep in mind you need a Serial monitor with handling of DTR signal. Also when you want use it during debugging then you need disconnect the COM port before debug session start and connect back after session is started.
+
+### Alternatives 
+* Raspberry Pi Debug Probe, same probe just plug & play, however with additional cost.
+* If you want spend more money the [pitaya-link](https://makerdiary.com/products/pitaya-link) could be good choice
 
 
-## Alternative upload with .uf2
-[elf2uf2](https://github.com/rej696/elf2uf2)
+## Dragc&drop with.uf2
+If you want to upload binary via dragc&drop then you need an app called [elf2uf2](https://github.com/rej696/elf2uf2) after clone and build the app just use this command in console `elf2uf2 C:\WORK_SPACE\PROJECT_NAME\build\main.elf C:\WORK_SPACE\PROJECT_NAME\build\main.uf2, this gnare the .uf2 file that you can upload via drag&drop.
 
 ## Known issues
 * TODO

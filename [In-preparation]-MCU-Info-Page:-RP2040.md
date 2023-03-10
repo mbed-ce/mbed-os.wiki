@@ -26,7 +26,7 @@ TODO
 
 ## Getting started with Raspeberry Pi Pico under MbedCE
 * Choose and setup environment and new project according to [MbedCE guides](https://github.com/mbed-ce/mbed-os/wiki).
-* Because Raspeberry Pi Pico is board without an on-board debugger then you also need to choose an external debug probe. Currently only Picoprobe is supported
+* Because Raspeberry Pi Pico is board without an on-board debugger then you also need to choose an external [debug-probe](https://github.com/mbed-ce/mbed-os/wiki/%5BIn-preparation%5D-MCU-Info-Page:-RP2040#debug-probe)
 * Choose an upload method according to [MbedCE Upload methods](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods) in the context of choosed Deploy/Debug method. Also care must be taken about the supported methods for [Raspeberry Pi Pico](https://github.com/mbed-ce/mbed-os/blob/master/targets/upload_method_cfg/RASPBERRY_PI_PICO.cmake). Currently supported just by pyOCD.
 * For more use [MbedCE Wiki](https://github.com/mbed-ce/mbed-os/wiki)
 

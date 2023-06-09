@@ -5,7 +5,7 @@ Mbed OS currently supports the following targets:
 - `MIMXRT1050_EVK` [MIMXRT1050 EVK](https://www.nxp.com/design/development-boards/i-mx-evaluation-and-development-boards/i-mx-rt1050-evaluation-kit:MIMXRT1050-EVK), either revision (see below)
 - `MIMXRT1060_EVK` [MIMXRT1060 EVK](https://www.nxp.com/design/development-boards/i-mx-evaluation-and-development-boards/i-mx-rt1060-evaluation-kit:MIMXRT1060-EVKB)
 - `TEENSY_40` Teensy 4.0, which has an MIMXRT1062.
-- `TEENSY_41` Teensy 4.1, which has an MIMXRT1062 + an Ethernet interface (fully supported by Mbed)
+- `TEENSY_41` Teensy 4.1, which has an MIMXRT1062 + an Ethernet interface (which is fully supported by Mbed)
 
 ![MIMXRT1050 EVK Picture](https://www.nxp.com/assets/images/en/dev-board-image/IMX_RT1050-EVKB_TOP-LR.jpg)
 

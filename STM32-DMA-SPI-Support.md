@@ -36,7 +36,7 @@ Some devices simply use an "OR" gate to combine several peripherals' DMA request
 - STM32F3
 - STM32L1
 
-Note: None of these devices have SPI peripherals that conflict with each other, so if you are not using DMA in your own application, you shouldn't need to worry about the channel assignments.
+Note: None of these devices have SPI peripherals that conflict with each other, so since Mbed only uses DMA for SPI, if you are not using DMA for other things in your own application, you shouldn't need to worry about the channel assignments.
 
 Other devices use a "request selection" model.  On these devices, each DMA channel has several possible request lines it can use, each of which goes to one peripheral.  These devices generally have at least two possible channel+request combinations for each peripheral, so you have more possible configurations for DMA.  However, you can still run into trouble if both possible options for a peripheral are used by other DMA channels...
 

@@ -30,17 +30,20 @@ The first option is to load files to the board directly using its bootloader.  T
 
 Before the bootloader can be used, the `picotool` loader program must be installed.  On Windows, you may download a binary for the tool [here](https://sourceforge.net/projects/rpi-pico-utils/files/v1.3.0/picotool.exe/download) and copy it into any location on your PATH.  For other platforms, install instructions can be found on the [picotool repository](https://github.com/raspberrypi/picotool).
 
-Now, put your Pico into bootloader mode using the procedure above and run `picotool info` in a terminal window.  You should see your device show up!  This indicates it's ready to be programmed by Mbed.
+Now, put your Pico into bootloader mode using the procedure above and run `picotool info` in a terminal window.  You should see your device show up!  This indicates it's ready to be programmed by Mbed.  Use "RASPBERRY_PI_PICO" for MBED_TARGET, which tells Mbed to use the USB port as a serial portby default.
 
 **For Windows only:** If your device is not showing up, you might need to manually load the WinUSB driver for it.  This can be done using [Zadig](https://zadig.akeo.ie/).
 
 ![Zadig screenshot](https://i.ibb.co/QH6hpR1/zadig-rp2boot-winusb.png)
 
-* Choose and setup environment and a new project according to [MbedCE guides](https://github.com/mbed-ce/mbed-os/wiki).
-* Because Raspeberry Pi Pico is board without an on-board debugger then you also need to choose an external [debug-probe](https://github.com/mbed-ce/mbed-os/wiki/%5BIn-preparation%5D-MCU-Info-Page:-RP2040#debug-probe)
-* Choose an upload method according to [MbedCE Upload methods](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods) in the context of choosed Deploy/Debug method. Also care must be taken about the supported methods for [Raspeberry Pi Pico](https://github.com/mbed-ce/mbed-os/blob/master/targets/upload_method_cfg/RASPBERRY_PI_PICO.cmake). Currently supported just by pyOCD.
-* For more use [MbedCE Wiki](https://github.com/mbed-ce/mbed-os/wiki)
+### Programming with an SWD Debugger
 
+If you plan to use your Pico for more advanced development, it might be worthwhile to hook up an SWD debugger.  This allows you to program it automatically instead of going through the dance above.  Mbed supports any debugger which exposes the CMSIS-DAP interface, including the highly affordable [Raspberry Pi Picoprobe](https://www.raspberrypi.com/products/debug-probe/) and the [Makerdiary Pitaya-Link](https://makerdiary.com/products/pitaya-link).  To hook up the probe, you must:
+- Connect the probe ground to your target ground
+- Connect the SWDIO and SWCLK signals between the probe and the target
+- Connect the probe's UART signals (TX and RX) to the target.  (Careful! On the Pitaya-Link, the signal labeled "TX" is actually the receive line and should be connected to your board's TX pin).
+
+Use "RASPBERRY_PI_PICO_SWD" for MBED_TARGET, which activates SWD debug support and activates the serial console on the TX and RX pins.  It is recommended to use "OPENOCD" for your UPLOAD_METHOD, though PYOCD may also work.  Once Mbed CE is configured and your probe is hooked up, you should be able to flash code using Mbed CE like normal!
 
 ## Additional information
 * Default STDIO console used for MbedOS crash reports or printf debugging uses macros CONSOLE_TX aka pin mask P0 and CONSOLE_RX aka pin mask P1.

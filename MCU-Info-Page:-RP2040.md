@@ -14,20 +14,25 @@
 ## Raspberry Pi Pico Board
 ![Pinout Diagram](https://github.com/mbed-ce/mbed-os/assets/2099358/4c8e4132-7a12-4c51-9cf3-9069a1d7f78d)
 
-**Board features**
-* Small foot-print
-* TODO
+The RPi Pico board is the standard dev board for the RP2040.
 
-**Board limitations**
-* TODO
+[Datasheet](https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf)
 
 ## Raspberry Pi Pico W Board
 ![Pinout Diagram](https://github.com/mbed-ce/mbed-os/assets/2099358/6b1b5eea-e72a-4437-9ada-92e3ec87461c)
 
-## SparkFun Thing Plus
+The RPi Pico W extends the base Pico board with a Cypress (Infineon) CYW43493KUBG wi-fi module.  The board should work just like a regular Pico, except that GPIO23 through GPIO25, plus GPIO29, are connected to the wifi module and not available.  However, currently Mbed supports neither the SDIO hardware interface nor this model of Wi-Fi module, so if you wish to use the Mbed network stack, I would recommend against using this board.
+
+[Datasheet](https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf)
+
+## SparkFun Thing Plus RP2040
 ![Board Picture](https://cdn.sparkfun.com//assets/parts/1/6/8/7/0/17745-SparkFun_Thing_Plus_-_RP2040-01a.jpg)
 
 [Schematic](https://cdn.sparkfun.com/assets/5/4/f/6/b/RP2040_Thing_Plus_Schematic.pdf)
+
+The SparkFun Thing Plus RP2040 extends the standard RP2040 board with some additional circuitry, including a battery charger and battery fuel gauge.  It also provides an 8x larger flash chip.
+
+It also has a reset button, which lets you reboot to bootloader mode without replugging the USB connector, which might help save wear and tear on your board.  However, the SWDIO and SWCLK pads are much harder to access on this board, so connecting a debugger is more difficult.
 
 # Getting started with Raspberry Pi Pico under MbedCE
 If you're using a Raspberry Pi Pico with Mbed, you have two options for how to program it. 

@@ -61,9 +61,9 @@ Use "RASPBERRY_PI_PICO_SWD" for MBED_TARGET, which activates SWD debug support a
 
 #### Raspberry Pi Picoprobe
 We have two option here, buy one or make one. It is possible to buy an official [Raspberry Pi Picoprobe](https://www.raspberrypi.com/products/debug-probe/) but for price of 2-3 Picos.
-If you are maker...
+If you are a maker...
 * buy one more [Pico](https://www.raspberrypi.com/documentation/microcontrollers/raspberry-pi-pico.html)
-* [download picoprobe binary](https://github.com/raspberrypi/picoprobe/releases) and upload it according to first part of [Programming with the Bootloader](https://github.com/mbed-ce/mbed-os/wiki/MCU-Info-Page:-RP2040#programming-with-the-bootloader)
+* [download picoprobe binary](https://github.com/raspberrypi/picoprobe/releases)(uf2) and upload it according to first part of [Programming with the Bootloader](https://github.com/mbed-ce/mbed-os/wiki/MCU-Info-Page:-RP2040#programming-with-the-bootloader)
 * prepare wires according to picture below
 * a case is optional but you can make one soft with a heat shrink or make one with [3D printer](https://www.thingiverse.com/search?q=picoprobe&page=1&type=things&sort=relevant)
 ![image](https://github.com/mbed-ce/mbed-os/assets/23274499/29899e29-a409-498b-b164-7dfc186a1029)

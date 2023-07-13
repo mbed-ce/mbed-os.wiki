@@ -52,12 +52,21 @@ You should now be able to load code, such as the hello world program, and see yo
 
 ### Programming with an SWD Debugger
 
-If you plan to use your Pico for more advanced development, it might be worthwhile to hook up an SWD debugger.  This allows you to program it automatically instead of going through the dance above.  Mbed supports any debugger which exposes the CMSIS-DAP interface, including the highly affordable [Raspberry Pi Picoprobe](https://www.raspberrypi.com/products/debug-probe/) and the [Makerdiary Pitaya-Link](https://makerdiary.com/products/pitaya-link).  To hook up the probe, you must:
+If you plan to use your Pico for more advanced development, it might be worthwhile to hook up an SWD debugger.  This allows you to program it automatically instead of going through the dance above.  Mbed supports any debugger which exposes the CMSIS-DAP interface, including the highly affordable [Raspberry Pi Picoprobe]() and the [Makerdiary Pitaya-Link](https://makerdiary.com/products/pitaya-link).  To hook up the probe, you must:
 - Connect the probe ground to your target ground
 - Connect the SWDIO and SWCLK signals between the probe and the target
 - Connect the probe's UART signals (TX and RX) to the target.  (Careful! On the Pitaya-Link, the signal labeled "TX" is actually the receive line and should be connected to your board's TX pin).
 
 Use "RASPBERRY_PI_PICO_SWD" for MBED_TARGET, which activates SWD debug support and activates the serial console on the TX and RX pins.  It is recommended to use "OPENOCD" for your UPLOAD_METHOD, though PYOCD may also work.  Once Mbed CE is configured and your probe is hooked up, you should be able to flash code using Mbed CE like normal!
+
+#### Raspberry Pi Picoprobe
+We have two option here, buy one or make one. It is possible to buy an official [Raspberry Pi Picoprobe](https://www.raspberrypi.com/products/debug-probe/) but for price of 2-3 Picos.
+If you are maker...
+* buy one more [Pico](https://www.raspberrypi.com/documentation/microcontrollers/raspberry-pi-pico.html)
+* [download picoprobe binary](https://github.com/raspberrypi/picoprobe/releases) and upload it according to first part of [Programming with the Bootloader](https://github.com/mbed-ce/mbed-os/wiki/MCU-Info-Page:-RP2040#programming-with-the-bootloader)
+* prepare wires according to picture below
+* a case is optional but you can make one soft with a heat shrink or make one with [3D printer](https://www.thingiverse.com/search?q=picoprobe&page=1&type=things&sort=relevant)
+![image](https://github.com/mbed-ce/mbed-os/assets/23274499/29899e29-a409-498b-b164-7dfc186a1029)
 
 # Other Board Info
 
@@ -90,3 +99,9 @@ Mbed requires a 12MHz crystal oscillator to be present on the XOUT and XIN pins.
 
 ## Timer Usage
 The RP2040 features a single internal TIMER module with 4 alarm outputs which can trigger interrupts.  Mbed uses ALARM0 to implement the us ticker, and currently also may write to (and change) the time value under certain circumstances.  So, it is recommended not to use the TIMER or its alarms in user code.  Use Mbed Timers and Tickers instead.
+
+
+
+
+
+

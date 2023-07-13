@@ -57,7 +57,7 @@ Use "RASPBERRY_PI_PICO_SWD" for MBED_TARGET, which activates SWD debug support a
 # Other Board Info
 
 ## PWM Pin Assignment
-The RP2040 supports PWM on all 29 I/O pins, using a fixed muxing architecture:
+The RP2040 supports PWM on all 30 I/O pins, using a fixed muxing architecture:
 
 ![PWM Muxing Table](https://github.com/mbed-ce/mbed-os/assets/2099358/f01ff207-85fb-4f70-8321-010178276a6a)
 
@@ -80,5 +80,8 @@ Note: If you use the RASPBERRY_PI_PICO_SWDconfiguration, the above configuration
 ## RTC Limitations
 On this processor, the RTC cannot keep time through a reset.  It will revert back to being uninitialized, and you must write a new time to it before you can use it.
 
-### Core Clock
-TODO
+## Core Clock
+Mbed requires a 12MHz crystal oscillator to be present on the XOUT and XIN pins.  Or, alternately, a 12MHz logic level square wave may be fed into the XIN pin from an external clock source.
+
+## Timer Usage
+The RP2040 features a single internal TIMER module with 4 alarm outputs which can trigger interrupts.  Mbed uses ALARM0 to implement the us ticker, and currently also may write to (and change) the time value under certain circumstances.  So, it is recommended not to use the TIMER or its alarms in user code.  Use Mbed Timers and Tickers instead.

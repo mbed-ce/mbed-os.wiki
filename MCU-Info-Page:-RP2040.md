@@ -28,11 +28,11 @@ The RPi Pico W extends the base Pico board with a Cypress (Infineon) CYW43493KUB
 ## SparkFun Thing Plus RP2040
 ![Board Picture](https://cdn.sparkfun.com//assets/parts/1/6/8/7/0/17745-SparkFun_Thing_Plus_-_RP2040-01a.jpg)
 
-[Schematic](https://cdn.sparkfun.com/assets/5/4/f/6/b/RP2040_Thing_Plus_Schematic.pdf)
-
 The SparkFun Thing Plus RP2040 extends the standard RP2040 board with some additional circuitry, including a battery charger and battery fuel gauge.  It also provides an 8x larger flash chip.
 
 It also has a reset button, which lets you reboot to bootloader mode without replugging the USB connector, which might help save wear and tear on your board.  However, the SWDIO and SWCLK pads are much harder to access on this board, so connecting a debugger is more difficult.
+
+[Schematic](https://cdn.sparkfun.com/assets/5/4/f/6/b/RP2040_Thing_Plus_Schematic.pdf)
 
 # Getting started with Raspberry Pi Pico under MbedCE
 If you're using a Raspberry Pi Pico with Mbed, you have two options for how to program it. 

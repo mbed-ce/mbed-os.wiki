@@ -52,7 +52,7 @@ You should now be able to load code, such as the hello world program, and see yo
 
 ### Programming with an SWD Debugger
 
-If you plan to use your Pico for more advanced development, it might be worthwhile to hook up an SWD debugger.  This allows you to program it automatically instead of going through the dance above.  Mbed supports any debugger which exposes the CMSIS-DAP interface, including the highly affordable [Raspberry Pi Picoprobe]() and the [Makerdiary Pitaya-Link](https://makerdiary.com/products/pitaya-link).  To hook up the probe, you must:
+If you plan to use your Pico for more advanced development, it might be worthwhile to hook up an SWD debugger.  This allows you to program it automatically instead of going through the dance above.  Mbed supports any debugger which exposes the CMSIS-DAP interface, including the highly affordable [Raspberry Pi Picoprobe](https://github.com/mbed-ce/mbed-os/wiki/MCU-Info-Page:-RP2040#raspberry-pi-picoprobe) and the [Makerdiary Pitaya-Link](https://makerdiary.com/products/pitaya-link).  To hook up the probe, you must:
 - Connect the probe ground to your target ground
 - Connect the SWDIO and SWCLK signals between the probe and the target
 - Connect the probe's UART signals (TX and RX) to the target.  (Careful! On the Pitaya-Link, the signal labeled "TX" is actually the receive line and should be connected to your board's TX pin).

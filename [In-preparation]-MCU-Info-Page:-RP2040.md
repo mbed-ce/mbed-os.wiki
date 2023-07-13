@@ -2,17 +2,17 @@
 | CPU | Flash/Code Memory | RAM | Communication Peripherals | Other Features |
 |---|---|---|---|---|
 | 133 MHz dual Cortex-M0+ | 2 MB Flash memory<br> (ext. on-board chip)| 264 KB SRAM <br> (in six independent banks)| <ul><li>2x I2C</li><li>2x USART/UART</li><li>2x SPI</li><li>1x USB</li></ol> | <ul><li>ADC 3x 12bit (AnalogIn)</li><li>PWM</li><li>RTC</li><li>GPIO with external interrupt capability</li></ol>|
-### Datasheets
-- Electrical Datasheet: [RP2040](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)
+
+# Datasheets
+- Datasheet and Reference Manual: [RP2040](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)
 - For more manuals or notes [visit raspberrypi.com page](https://www.raspberrypi.com/products/raspberry-pi-pico/)
 
-## Boards based on this MCU:
+# Boards based on this MCU:
 * [Raspberry Pi Pico and Pico W](https://www.raspberrypi.com/products/raspberry-pi-pico/)
 * [SparkFun Thing Plus - RP2040](https://www.sparkfun.com/products/17745)
 
-# Raspeberry Pi Pico overview (Pico)
-> NOTE: TODO
-
+## Raspberry Pi Pico Board
+![Pinout Diagram](https://github.com/mbed-ce/mbed-os/assets/2099358/4c8e4132-7a12-4c51-9cf3-9069a1d7f78d)
 
 **Board features**
 * Small foot-print
@@ -21,8 +21,15 @@
 **Board limitations**
 * TODO
 
+## Raspberry Pi Pico W Board
+![Pinout Diagram](https://github.com/mbed-ce/mbed-os/assets/2099358/6b1b5eea-e72a-4437-9ada-92e3ec87461c)
 
-## Getting started with Raspeberry Pi Pico under MbedCE
+## SparkFun Thing Plus
+![Board Picture](https://cdn.sparkfun.com//assets/parts/1/6/8/7/0/17745-SparkFun_Thing_Plus_-_RP2040-01a.jpg)
+
+[Schematic](https://cdn.sparkfun.com/assets/5/4/f/6/b/RP2040_Thing_Plus_Schematic.pdf)
+
+# Getting started with Raspberry Pi Pico under MbedCE
 If you're using a Raspberry Pi Pico with Mbed, you have two options for how to program it. 
 
 ### Programming with the Bootloader

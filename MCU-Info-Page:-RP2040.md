@@ -1,7 +1,7 @@
 # MCU [RP2040]() feature overview
 | CPU | Flash/Code Memory | RAM | Communication Peripherals | Other Features |
 |---|---|---|---|---|
-| 133 MHz dual Cortex-M0+ | 2 MB Flash memory<br> (ext. on-board chip)| 264 KB SRAM <br> (in six independent banks)| <ul><li>2x I2C</li><li>2x USART/UART</li><li>2x SPI</li><li>1x USB</li></ol> | <ul><li>ADC 3x 12bit (AnalogIn)</li><li>PWM</li><li>RTC</li><li>GPIO with external interrupt capability</li></ol>|
+| 133 MHz dual Cortex-M0+.  Note that only core 0 is currently supported by Mbed. | 2 MB Flash memory<br> (ext. on-board chip)| 264 KB SRAM <br> (in six independent banks)| <ul><li>2x I2C</li><li>2x USART/UART</li><li>2x SPI</li><li>1x USB</li></ol> | <ul><li>ADC 3x 12bit (AnalogIn)</li><li>16x PWM</li><li>RTC</li><li>GPIO with external interrupt capability</li></ol>|
 
 # Datasheets
 - Datasheet and Reference Manual: [RP2040](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)
@@ -37,7 +37,9 @@ The first option is to load files to the board directly using its bootloader.  T
 
 Before the bootloader can be used, the `picotool` loader program must be installed.  On Windows, you may download a binary for the tool [here](https://sourceforge.net/projects/rpi-pico-utils/files/v1.3.0/picotool.exe/download) and copy it into any location on your PATH.  For other platforms, install instructions can be found on the [picotool repository](https://github.com/raspberrypi/picotool).
 
-Now, put your Pico into bootloader mode using the procedure above and run `picotool info` in a terminal window.  You should see your device show up!  This indicates it's ready to be programmed by Mbed.  Use "RASPBERRY_PI_PICO" for MBED_TARGET, which tells Mbed to use the USB port as a serial portby default.
+Now, put your Pico into bootloader mode using the procedure above and run `picotool info` in a terminal window.  You should see your device show up!  This indicates it's ready to be programmed by Mbed.  Use "RASPBERRY_PI_PICO" for MBED_TARGET, which tells Mbed to use the USB port as a serial port by default.
+
+You should now be able to load code, such as the hello world program, and see your program's output on the board's USB serial port!
 
 **For Windows only:** If your device is not showing up, you might need to manually load the WinUSB driver for it.  This can be done using [Zadig](https://zadig.akeo.ie/).
 
@@ -52,11 +54,31 @@ If you plan to use your Pico for more advanced development, it might be worthwhi
 
 Use "RASPBERRY_PI_PICO_SWD" for MBED_TARGET, which activates SWD debug support and activates the serial console on the TX and RX pins.  It is recommended to use "OPENOCD" for your UPLOAD_METHOD, though PYOCD may also work.  Once Mbed CE is configured and your probe is hooked up, you should be able to flash code using Mbed CE like normal!
 
-## Additional information
-* Default STDIO console used for MbedOS crash reports or printf debugging uses macros CONSOLE_TX aka pin mask P0 and CONSOLE_RX aka pin mask P1.
-* TODO
+# Other Board Info
 
+## PWM Pin Assignment
+The RP2040 supports PWM on all 29 I/O pins, using a fixed muxing architecture:
 
+![PWM Muxing Table](https://github.com/mbed-ce/mbed-os/assets/2099358/f01ff207-85fb-4f70-8321-010178276a6a)
+
+Basically, there are 8 independent PWM generators, and each GPIO is mapped to either the A or the B output of one of these generators.  The A and B outputs must share the same period, but can have independent pulse widths (duty cycles).
+
+Be careful: two pins which are connected to the same output of the same PWM generator can't be both used for PWM at the same time.  For example, I could use GPIOs 0 and 17 for PWM at the same time, because one uses generator 0 channel A and the other uses generator 0 channel B.  However, I couldn't use GPIOs 0 and 16 for PWM at the same time, because those both use generator 0 channel A.
+
+### USB Serial
+Since the RP2040 boards lack a separate USB-serial converter chip, by default, Mbed OS uses the USB port as a USB-serial adapter so that you can view what your code is printing.  Unfortunately, this prevents the USB port from being used for anything else.  To change this behavior, drop the following lines in your mbed_app.json's target_overrides section:
+
+```json
+"target.console-usb": false,
+"target.console-uart": true
+```
+
+This will redirect the debug console to the TX and RX pins instead (pins 0 and 1), freeing up the USB port for your application to use.  Of course, you'll need to connect an external 3.3V USB-serial adapter to those pins if you want to view your debug console...
+
+Note: If you use the RASPBERRY_PI_PICO_SWDconfiguration, the above configuration change is applied automatically.
+
+## RTC Limitations
+On this processor, the RTC cannot keep time through a reset.  It will revert back to being uninitialized, and you must write a new time to it before you can use it.
 
 ### Core Clock
 TODO

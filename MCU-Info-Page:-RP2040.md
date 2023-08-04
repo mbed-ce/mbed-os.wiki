@@ -89,7 +89,7 @@ Since the RP2040 boards lack a separate USB-serial converter chip, by default, M
 
 This will redirect the debug console to the TX and RX pins instead (pins 0 and 1), freeing up the USB port for your application to use.  Of course, you'll need to connect an external 3.3V USB-serial adapter to those pins if you want to view your debug console...
 
-Note: If you use the RASPBERRY_PI_PICO_SWDconfiguration, the above configuration change is applied automatically.
+Note: If you use the RASPBERRY_PI_PICO_SWD configuration, the above configuration change is applied automatically.
 
 ## RTC Limitations
 On this processor, the RTC cannot keep time through a reset.  It will revert back to being uninitialized, and you must write a new time to it before you can use it.
@@ -100,8 +100,8 @@ Mbed requires a 12MHz crystal oscillator to be present on the XOUT and XIN pins.
 ## Timer Usage
 The RP2040 features a single internal TIMER module with 4 alarm outputs which can trigger interrupts.  Mbed uses ALARM0 to implement the us ticker, and currently also may write to (and change) the time value under certain circumstances.  So, it is recommended not to use the TIMER or its alarms in user code.  Use Mbed Timers and Tickers instead.
 
+## Multicore Support
+Currently, Mbed is only able to execute on core 0 of the MCU -- the second core is not started so it essentially works as a singlecore device.  This is due to Mbed's underlying RTOS, Keil RTX, lacking support for multicore processors.  Ultimately, most applications will likely be OK using one core, but the second core is certainly be useful for applications where you need multiple things to happen at once or where you need both time-critical I/O and a general purpose program to execute simultaneously.
 
-
-
-
+With the current architecture of Mbed, it would be possible to use the RP2040 in a "split" configuration, where each of the two cores has its own program  to execute and its own RAM region to use.  This is less memory efficient than having both cores execute the same program image (like how a multi-core desktop works), but since the RP2040 has a lot of RAM it should be feasible.  Doing this would require linker script additions, build system changes, and some sort of inter-core communication API to be created.  PRs are welcome!
 

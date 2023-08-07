@@ -344,11 +344,13 @@ To use a board with Picotool, first boot it into bootloader mode by holding down
 Whether the Picotool upload method can be activated.
 
 
-### Options
+### Options:
 
-> PICOTOOL_TARGET_BUS and PICOTOOL_TARGET_ADDRESS
+> PICOTOOL_TARGET_BUS
 
-**Type:** Integers
+> PICOTOOL_TARGET_ADDRESS
+
+**Type:** Integer
 
 If you have multiple RPi Pico devices plugged in, these options may be set in order to select which one you want to program.  The bus number and address can be found by running `picotool list` when multiple RPi Picos in bootloader mode are plugged in.
 

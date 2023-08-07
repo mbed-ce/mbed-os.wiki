@@ -27,6 +27,7 @@ The below table lists each upload method, the device types it works on, its _par
 |[stlink](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#stlink)|`-DUPLOAD_METHOD=STLINK`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
 |[ArduinoBossac](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#arduinobossac)|`-DUPLOAD_METHOD=ARDUINO_BOSSAC`|✔️|❌|Fast|Arduino Boards (w/ Arduino bootloader)
 |[Redlink](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#redlink)|`-DUPLOAD_METHOD=REDLINK`|✔️|✔️|Fast|NXP and Freescale boards, custom boards with DAPLink probes
+|[Picotool](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#picotool)|`-DUPLOAD_METHOD=PICOTOOL`|✔️|❌|Fast|Raspberry Pi boards
 
 ### Common Parameter (for all methods)
 
@@ -319,6 +320,37 @@ Extra connect arguments to pass to Redlink tool.  These can be gotten by watchin
 **Type:** String
 
 Serial number of the debug probe to connect to.  If blank, will connect to any probe.  You can get the serial number of a DAPLink probe from `pyocd list`.
+
+## Picotool
+
+Picotool is a program for uploading code to Raspberry Pi devices with UF2 ROM bootloaders.  It's needed in order for Mbed to program these devices.
+
+To install Picotool, on Windows, you may download a binary for the tool [here](https://sourceforge.net/projects/rpi-pico-utils/files/v1.3.0/picotool.exe/download) and copy it into any location on your PATH. For other platforms, you will likely need to install it from source.  Install instructions can be found on the [picotool repository](https://github.com/raspberrypi/picotool).
+
+As long as picotool is installed onto your PATH, it should be found automatically by CMake.  If it's not, you can manually set its location by passing `-DPicotool=/path/to/picotool`. to CMake.
+
+To use a board with Picotool, first boot it into bootloader mode by holding down the BOOT (aka BOOTSEL) button when plugging in the USB cable.  To make sure it's working, run `picotool info` in a terminal, and you should see your board show up.
+
+**For Windows only:** If your device is not showing up, you might need to manually install the WinUSB driver for it.  This can be done using [Zadig](https://zadig.akeo.ie/).
+
+![Zadig screenshot](https://i.ibb.co/QH6hpR1/zadig-rp2boot-winusb.png)
+
+### Parameters: 
+
+> PICOTOOL_UPLOAD_ENABLED
+
+**Type:** Bool
+
+Whether the Picotool upload method can be activated.
+
+
+### Options
+
+> PICOTOOL_TARGET_BUS and PICOTOOL_TARGET_ADDRESS
+
+**Type:** Integers
+
+If you have multiple RPi Pico devices plugged in, these options may be set in order to select which one you want to program.  The bus number and address can be found by running `picotool list` when multiple RPi Picos in bootloader mode are plugged in.
 
 # Creating your Own Upload Method
 

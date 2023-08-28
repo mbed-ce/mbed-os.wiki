@@ -22,7 +22,8 @@ This page will show you how to take an existing Mbed CE project and develop it u
 
 ![image](https://user-images.githubusercontent.com/2099358/187104010-6e70cbc4-de34-4a9a-a14c-194ceaf472aa.png)
 
-5. If the project does not already have a cmake-variants.yaml file, you will need to create one.  This file does two things: it lists the build types (develop, debug, release) that the project can be built as, and it also supplies the CMake options for each Mbed target that you want to build for.  Here's a template for you to use:
+5. If the project does not already have a `cmake-variants.yaml` file, you will need to create one. <small>Note that in VSCode, `cmake-variants.yaml` needs to live in your project's root directory.</small>
+	1. This file does two things: (1) it lists the build types (develop, debug, release) that the project can be built as, and (2) it also supplies the CMake options for each Mbed target that you want to build for.  Here's a template for you to use:
 
 ```yaml
 buildType:
@@ -51,6 +52,7 @@ board:
 ```
 
 Just replace `YOUR_MBED_TARGET` with your Mbed target name (e.g. `LPC1768` or `NUCLEO_L452RE_P`), and replace `YOUR_UPLOAD_METHOD` with your [upload method name](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods) (e.g. `MBED` or `OPENOCD`).
+- Note: if you created a custom target in `custom_targets.json`, your custom target must be all capitalized.
 
 Later on, if you want your project to support multiple different Mbed targets, you can add them as entries in the `board:` section in this file.
 

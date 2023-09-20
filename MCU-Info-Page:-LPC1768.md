@@ -63,7 +63,7 @@ void main()
 }
 ```
 
-Despite these issues, LocalFileSystem might still be useful if you just want to make a simple application which saves data onto the dev board memory, with minimal code and no external storage.  An example of how to use the API is available in the LocalFileSystem.h header [here](https://github.com/mbed-ce/mbed-os/blob/master/platform/include/platform/LocalFileSystem.h#L69).  Just remember to keep the MCU from going to sleep!
+Despite these issues, LocalFileSystem might still be useful if you just want to make a simple application which saves data onto the dev board memory, with minimal code and no external storage.  For an example of how to use this API, see the [Mbed CE LocalFileSystem example](https://github.com/mbed-ce/mbed-localfilesystem-example)!
 
 ## Other Notes
 ### TIM3 Usage

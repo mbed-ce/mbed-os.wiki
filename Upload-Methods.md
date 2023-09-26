@@ -26,7 +26,7 @@ The below table lists each upload method, the device types it works on, its _par
 |[STM32Cube](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#stm32cube)|`-DUPLOAD_METHOD=STM32CUBE`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
 |[stlink](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#stlink)|`-DUPLOAD_METHOD=STLINK`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
 |[ArduinoBossac](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#arduinobossac)|`-DUPLOAD_METHOD=ARDUINO_BOSSAC`|✔️|❌|Fast|Arduino Boards (w/ Arduino bootloader)
-|[Redlink](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#redlink)|`-DUPLOAD_METHOD=REDLINK`|✔️|✔️|Fast|NXP and Freescale boards, custom boards with DAPLink probes
+|[LinkServer](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#linkserver)|`-DUPLOAD_METHOD=LINKSERVER`|✔️|✔️|Fast|NXP and Freescale boards, custom boards with DAPLink probes
 |[Picotool](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#picotool)|`-DUPLOAD_METHOD=PICOTOOL`|✔️|❌|Fast|Raspberry Pi boards
 
 ### Common Parameter (for all methods)
@@ -273,53 +273,35 @@ Whether the ArduinoBossac upload method can be activated.
 
 Serial port name to talk to the bootloader on, e.g. COM7 or /dev/ttyACM0.
 
-## Redlink
+## LinkServer
 
-Redlink is the debug server included with NXP's IDE, MCUXpresso.  It supports debugging a number of different NXP and Freescale targets via CMSIS-DAP hardware.  To function, it relies on certain NXP XML and script files, which must be extracted from the MCUXpresso project for a given MCU.
+As of 2023, NXP has [released](https://mcuoneclipse.com/2023/05/14/linkserver-for-microcontrollers/) an official command-line tool for debugging their development boards.  This replaces the old Redlink system that was tightly integrated with MCUXpresso IDE.  (though, technically it doesn't replace Redlink, it just adds a new command line user interface on top and packages it as a standalone tool).  
 
-To install Redlink, you must, unfortunately, download and install the entire [MCUXpresso IDE](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-integrated-development-environment-ide:MCUXpresso-IDE).  CMake should automatically locate it if installed to its default location (`C:/nxp/MCUXpressoIDE_xxx/ide` on Windows, `/usr/local/mcuxpressoide/ide` on Linux).  Otherwise, you will need to set the `MCUXPRESSO_IDE_PATH` variable to point to the folder which contains mcuxpressoide.ini.
+To install LinkServer, download and run one of the installer packages from [here](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/linkserver-for-microcontrollers:LINKERSERVER).  The installers seem pretty straightforward for Windows, Mac, and Linux -- you just run the file after downloading it.  That said, they only seem to support a pretty limited set of Linux distros -- I was able to get the package to install on Ubuntu 20 x64 but you might have to get creative on other distros.
 
-Unfortunately, Redlink is mostly an internal NXP tool, and is not very well documented -- support for it had to be reverse engineered based on the command line that the IDE calls it with.  It works fine for flashing code, but debugging is a bit rough.  In particular, I have not been able to find a way to make Redlink reset the MCU other than killing and restarting the Redlink process.  If anyone figures out how to do that, please let the project know!
+Once you install LinkServer, CMake should find it automatically.  If not, pass `-DLinkServer_PATH=</path/to/LinkServer>` to CMake.
 
 ### Parameters: 
 
-> REDLINK_UPLOAD_ENABLED
+> LINKSERVER_UPLOAD_ENABLED
 
 **Type:** Bool
 
-Whether the REDLINK upload method can be activated.
+Whether the LINKSERVER upload method can be activated.
 
-> REDLINK_PART_NUMBER
+> LINKSERVER_DEVICE
 
 **Type:** String
 
-Part number (-p) argument to pass to Redlink
-
-> REDLINK_PART_XML_DIR
-
-**Type:** Folder Path
-
-Directory where the XML files for this MCU can be found.
-
-> REDLINK_CLOCK_SPEED
-
-**Type:** Integer
-
-JTAG/SWD clock speed to talk to the target at, in kHz.
-
-> REDLINK_CONNECT_ARGS
-
-**Type:** List of strings
-
-Extra connect arguments to pass to Redlink tool.  These can be gotten by watching the command that MCUXpresso IDE executes when you start a debug session.
+Chip name and board to connect to, separated by a colon.  Example: `MIMXRT1062xxxxx:MIMXRT1060-EVKB`.  This gets passed as the "device" argument to the LinkServer executable.
 
 ### Options:
 
-> REDLINK_PROBE_SN
+> LINKSERVER_PROBE_SN
 
 **Type:** String
 
-Serial number of the debug probe to connect to.  If blank, will connect to any probe.  You can get the serial number of a DAPLink probe from `pyocd list`.
+Serial number, or substring of the serial number, of the probe to connect to.  You can get the list of probes and their serial numbers from `LinkServer probes`.
 
 ## Picotool
 

@@ -54,7 +54,7 @@ _note: We do not recommend using the official Debian/Ubuntu `gcc-arm-none-eabi` 
 5. Add the following line to the end of your .bash_profile file: `export PATH=/usr/local/gcc-arm/bin:$PATH`
 6. Save the file and exit by hitting Ctrl-O, then Enter, then Ctrl-X
 7. Restart all terminal windows or run `source ~/.bash_profile` in all open terminal windows.
-8. Install some Python dependency packages into your system Python: `sudo apt-get install python3-intelhex python3-prettytable python3-future python3-jinja2 python3-click python3-git python3-tqdm python3-tabulate python3-requests python3-psutil python3-pyudev python3-typing-extensions python3-serial python3-dotenv`
+8. Install some Python dependency packages into your system Python: `sudo apt-get install python3-intelhex python3-prettytable python3-future python3-jinja2 python3-click python3-git python3-tqdm python3-tabulate python3-requests python3-psutil python3-pyudev python3-typing-extensions python3-serial python3-dotenv python3-appdirs`
    - Note: If you have an alternate python interpreter installed (e.g. Anaconda, or a newer Python installed from a PPA), you might need to install these packages into this interpreter in the appropriate way.
 
 The toolchain should now be set up!

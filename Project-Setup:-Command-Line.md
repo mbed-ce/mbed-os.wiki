@@ -3,6 +3,7 @@ This page will show you how to take an existing Mbed CE project, build it, and d
 ## Building
 1. Open a terminal in the project directory.
 2. Make sure you have the needed Python requirements: `python3 -m pip install -r mbed-os/tools/requirements.txt` (use python instead of python3 on Windows)
+   - On recent Debian/Ubuntu versions, pip can no longer install packages to the system interpreter.  On these systems, you should use `xargs sudo apt-get install -y < tools/requirements.apt.txt` to install the needed python packages via apt instead.
 3. Create and enter a build directory: `mkdir build && cd build`
 4. Run CMake: `cmake .. -GNinja -DCMAKE_BUILD_TYPE=Develop -DMBED_TARGET=<your mbed target>`
     - Valid options for the MBED_TARGET option are any supported Mbed OS board target, such as `LPC1768` or `NUCLEO_F429ZI`

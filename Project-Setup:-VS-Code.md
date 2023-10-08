@@ -13,7 +13,7 @@ This page will show you how to take an existing Mbed CE project and develop it u
 
 ## Loading your Project
 1. First, make sure the Python requirements for the project are installed.  Open a terminal in the project root and run `python3 -m pip install -r mbed-os/tools/requirements.txt` (use python instead of python3 on Windows)
-    - On recent Debian/Ubuntu versions, pip can no longer install packages to the system interpreter.  On these systems, you should use `xargs sudo apt-get install -y < tools/requirements.apt.txt` to install the needed python packages via apt instead.
+    - On recent Debian/Ubuntu versions, pip can no longer install packages to the system interpreter.  On these systems, you should use `xargs sudo apt-get install -y < mbed-os/tools/requirements.apt.txt` to install the needed python packages via apt instead.
 1. Go to File > Open Folder, and browse to the root directory of the Mbed project
 2. Click Yes to the trust dialog
 

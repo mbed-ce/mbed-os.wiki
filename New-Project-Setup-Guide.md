@@ -15,8 +15,7 @@ This page will walk you through the process of setting up a totally blank projec
     }
 }
 ```
-5. Make sure you have the needed Python requirements: `python3 -m pip install -r mbed-os/tools/requirements.txt` (use python instead of python3 on Windows)
-7. Create a basic CMakeLists.txt:
+6. Create a basic CMakeLists.txt:
 ```cmake
 cmake_minimum_required(VERSION 3.19)
 cmake_policy(VERSION 3.19)
@@ -34,7 +33,7 @@ project(MyMbedApp)
 
 mbed_finalize_build()
 ```
-8. Create an empty program, MyProgram.cpp:
+7. Create an empty program, MyProgram.cpp:
 ```cpp
 #include "mbed.h"
 
@@ -47,7 +46,7 @@ int main()
 	return 0;
 }
 ```
-9. Create build rules for your program by adding this to your CMakeLists just before the end:
+8. Create build rules for your program by adding this to your CMakeLists just before the end:
 ```cmake
 add_executable(MyProgram MyProgram.cpp)
 target_link_libraries(MyProgram mbed-os) # Can also link to mbed-baremetal here
@@ -57,7 +56,7 @@ Note: Unlike Mbed OS 6, Mbed CE lets you create multiple executables, as well as
 
 However, if you create library targets, make sure to link them to `mbed-core-flags`, not `mbed-os`.
 
-10. Now, you are ready to set up the CMake project for editing.  We have three ways to do this:
+9. Now, you are ready to set up the CMake project for editing.  We have three ways to do this:
     - On the [command line](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-Command-Line)
     - Using the [CLion IDE](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-CLion)
     - Using the [VS Code IDE](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-VS-Code)

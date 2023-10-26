@@ -4,7 +4,7 @@ This page will walk you through the process of setting up a totally blank projec
 1. Optional: Add in a [basic gitignore file](https://github.com/mbed-ce/mbed-ce-hello-world/blob/master/.gitignore)
 2. Add Mbed OS as a submodule: `git submodule add --depth 1 https://github.com/mbed-ce/mbed-os.git mbed-os`
 3. Make sure that only the most recent commit of Mbed OS is cloned: `git config -f .gitmodules submodule.mbed-os.shallow true`
-4. Create a basic mbed_app.json:
+4. Create a basic mbed_app.json5:
 ```json
 {
     "target_overrides": {
@@ -22,7 +22,7 @@ cmake_policy(VERSION 3.19)
 
 # Initialize Mbed OS build system. 
 # Note: This block must be before the include of app.cmake
-set(MBED_APP_JSON_PATH mbed_app.json)
+set(MBED_APP_JSON_PATH mbed_app.json5)
 
 include(mbed-os/tools/cmake/app.cmake)
 add_subdirectory(mbed-os)

@@ -55,6 +55,8 @@ mbed_set_post_build(MyProgram)
 ```
 Note: Unlike Mbed OS 6, Mbed CE lets you create multiple executables, as well as STATIC and OBJECT libraries, in one CMake project.
 
+However, if you create library targets, make sure to link them to `mbed-core-flags`, not `mbed-os`.
+
 10. Now, you are ready to set up the CMake project for editing.  We have three ways to do this:
     - On the [command line](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-Command-Line)
     - Using the [CLion IDE](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-CLion)

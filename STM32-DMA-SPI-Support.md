@@ -46,7 +46,7 @@ These "request selection" devices include:
 - STM32L4
 - STM32L0
 
-Lastly, yet other devices use a DMA Mux-based architecture.  The DMA mux is a separate input stage to the DMA controller which allows any DMA request source to be routed to any DMA channel.  On these devices, the selection of DMA channels can be done completely arbitrary and basically is just done by Mbed in numeric order.  DMA Mux devices include:
+Lastly, yet other devices use a DMA Mux-based architecture.  The DMA mux is a separate input stage to the DMA controller which allows any DMA request source to be routed to any DMA channel.  On these devices, the selection of DMA channels can be done completely arbitrarily and basically is just done by Mbed in numeric order.  DMA Mux devices include:
 - STM32L4+
 - STM32H7
 - STM32G0

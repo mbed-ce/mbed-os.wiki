@@ -38,7 +38,7 @@ Some devices simply use an "OR" gate to combine several peripherals' DMA request
 
 Note: None of these devices have SPI peripherals that conflict with each other, so since Mbed only uses DMA for SPI, if you are not using DMA for other things in your own application, you shouldn't need to worry about the channel assignments.
 
-Other devices use a "request selection" model.  On these devices, each DMA channel has several possible request lines it can use, each of which goes to one peripheral.  These devices generally have at least two possible channel+request combinations for each peripheral, so you have more possible configurations for DMA.  However, you can still run into trouble if both possible options for a peripheral are used by other DMA channels...
+Other devices use a "request selection" model.  On these devices, each DMA channel has several possible request lines it can use, each of which goes to one peripheral.  These devices generally have at least two possible channel+request combinations for each peripheral, so you have more possible configurations for DMA.  However, you can still run into trouble if both possible options for a peripheral are used by other DMA channels.
 
 These "request selection" devices include:
 - STM32F4
@@ -46,7 +46,7 @@ These "request selection" devices include:
 - STM32L4
 - STM32L0
 
-Lastly, yet other devices use a DMA Mux-based architecture.  The DMA mux is a separate input stage to the DMA controller which allows any DMA request source to be routed to any DMA channel.  On these devices, the selection of DMA channels can be done completely arbitrarily and basically is just done by Mbed in numeric order.  DMA Mux devices include:
+Lastly, other devices use a DMA Mux-based architecture.  The DMA mux is a separate input stage to the DMA controller which allows any DMA request source to be routed to any DMA channel.  On these devices, the selection of DMA channels can be done completely arbitrarily and basically is just done by Mbed in numeric order.  DMA Mux devices include:
 - STM32L4+
 - STM32H7
 - STM32G0

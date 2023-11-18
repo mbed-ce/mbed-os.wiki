@@ -2,7 +2,7 @@ Mbed CE supports DMA-based SPI on most STM32 device families.  This allows SPI t
 
 ### What Is DMA?
 
-DMA, or Direct Memory Access, is a feature of many microprocessors that allows data to be moved around without intervention by the host processor.  Broadly speaking, a DMA controller is like a simple coprocessor which is programmed by means of a "descriptor" -- instruction data which tells it what to do.  By creating the right descriptor, you can do almost anything with a DMA controller - from a simple to memory-to-memory copy to complete automation of peripherals on a chip.
+DMA, or Direct Memory Access, is a feature of many microprocessors that allows data to be moved around without intervention by the host processor.  Broadly speaking, a DMA controller is like a simple coprocessor which is programmed by means of a "descriptor" -- instruction data which tells it what to do.  By creating the right descriptor, you can do almost anything with a DMA controller - from a simple memory-to-memory copy to complete automation of peripherals on a chip.
 
 When used with SPI peripherals, DMA is very powerful.  Normally, asynchronous SPI on STM32 devices is done with interrupts, but this has major disadvantages.  The SPI peripheral can only store a few bytes at a time, so it has to keep interrupting the CPU to get it to queue up more data.  This will eat up a lot of your CPU time, and above a certain SPI frequency, the CPU simply can't keep up anymore.  But since DMA can operate without the CPU's intervention, it gets around these limitations. Once a DMA SPI transaction is started (which normally takes 1s to 10s of microseconds), it will run completely in the background without CPU intervention.
 

@@ -48,6 +48,8 @@ By default, Mbed OS assumes that a 32.768kHz crystal is connected to the OSC32_I
 Mbed uses the 32-bit timer (TIM2) to drive the us ticker, meaning that it and its PWMs are unavailable for applications to use.
 ### -P Variant
 The 64 pin package of this processor comes in two variants, the -P version (with SMPS [Switched Mode Power Supply] support) and the regular one without this feature.  These versions are nearly identical from a software perspective, except that two IO pins, PC_5 and PD_2, are unavailable on the -P package.  Since the Nucleo dev board uses the -P package, these pins are not available in the Mbed OS headers for the MCU.  If you are using the non-P version and have a dire need for them, you could generate your own pin name headers ([instructions here](https://github.com/mbed-ce/mbed-os/tree/master/targets/TARGET_STM)) and create a custom target with them.
+### SPI Clock Frequencies
+STM32L4 family devices have a fairly limited number of SPI SCLK frequencies available.  SCLK can only be created by dividing the core clock (usually 80 or 120 MHz for this family) by a power of 2 (e.g. divide by 2, 4... 256).  This means that the minimum possible frequency is 80MHz / 256 = 325kHz.  If you need to run SPI at slow frequencies, you might need to use a different chip!
 
 ## Datasheets
 - Electrical Datasheet: [DS11912](https://www.st.com/resource/en/datasheet/stm32l452re.pdf)

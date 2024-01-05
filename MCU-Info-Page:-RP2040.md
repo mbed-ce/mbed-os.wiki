@@ -1,7 +1,7 @@
 # MCU [RP2040]() feature overview
 | CPU | Flash/Code Memory | RAM | Communication Peripherals | Other Features |
 |---|---|---|---|---|
-| 133 MHz dual Cortex-M0+.  Note that only core 0 is currently supported by Mbed. | 2 MB Flash memory<br> (ext. on-board chip)| 264 KB SRAM <br> (in six independent banks)| <ul><li>2x I2C</li><li>2x USART/UART</li><li>2x SPI</li><li>1x USB</li></ol> | <ul><li>ADC 3x 12bit (AnalogIn)</li><li>16x PWM</li><li>RTC</li><li>GPIO with external interrupt capability</li></ol>|
+| 125 MHz dual Cortex-M0+.  Note that only core 0 is currently supported by Mbed. | 2 MB Flash memory<br> (ext. on-board chip)| 264 KB SRAM <br> (in six independent banks)| <ul><li>2x I2C</li><li>2x USART/UART</li><li>2x SPI</li><li>1x USB</li></ol> | <ul><li>ADC 3x 12bit (AnalogIn)</li><li>16x PWM</li><li>RTC</li><li>GPIO with external interrupt capability</li></ol>|
 
 # Datasheets
 - Datasheet and Reference Manual: [RP2040](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)

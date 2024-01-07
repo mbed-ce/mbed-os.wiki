@@ -53,7 +53,7 @@ Then, you should be able to upload code by running `ninja flash-<your program>`,
 
 **Warning:** Uploading code with an SWD debugger will overwrite the bootloader installed on your board, preventing you from uploading code over USB.  To restore it, flash the bootloader binary located [here](https://github.com/arduino/ArduinoCore-mbed/tree/master/bootloaders/nano33ble) with a command like:
 ```
-openocd" -f interface/cmsis-dap.cfg -c "transport select swd" -f target/nrf52.cfg -c "program bootloader.elf reset exit"
+openocd -f interface/cmsis-dap.cfg -c "transport select swd" -f target/nrf52.cfg -c "program bootloader.elf reset exit"
 ```
 
 ## Bluetooth Stacks

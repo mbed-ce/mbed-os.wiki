@@ -32,6 +32,6 @@ sudo udevadm trigger
 To enable non-root users to access the device for programming, you may also need to add udev rules that set the correct permissions.  Download this config file [here](https://github.com/arduino/OpenOCD/blob/master/contrib/60-openocd.rules) and copy it to /etc/udev/rules.d.  Then, reload udev as above.  You may also need to add your user account to the "plugdev" group if it's not already:
 
 ```
-sudo usermod -G plugdev <your username>
+sudo usermod -a -G plugdev <your username>
 ```
 Then, log out and log in to make the change effective.

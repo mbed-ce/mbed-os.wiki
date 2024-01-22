@@ -1,5 +1,6 @@
 # Configuration over .json and .json5 files
 Is good for...
+
 //TODO
 
 

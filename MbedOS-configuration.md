@@ -1,8 +1,9 @@
 # Configuration over .json and .json5 files
-
+Is good for...
 //TODO
 
 
-# Configuration ove .cmake files
+# Configuration over .cmake files
+Is good for...
 
 //TODO

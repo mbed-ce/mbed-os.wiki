@@ -147,7 +147,7 @@ This upload method utilizes the [OpenOCD](http://openocd.org/) application to fl
 
 OpenOCD can be installed through most distro package managers, and Windows binaries can be downloaded from [here](https://github.com/openocd-org/openocd/releases/latest).  On Windows, if you extract the downloaded files into a folder called e.g. `openocd-0.11` in Program Files, it should be automatically be detected by CMake.
 
-Note: We recommend using at least openocd 0.11, as this brings in a great deal of improvements and fixes.
+Note: We recommend using at least openocd 0.11, as this brings in a great deal of improvements and fixes.  Additionally, for support of some newer targets such as STM32U5, OpenOCD 0.12 might be required.
 
 ### Parameters
 

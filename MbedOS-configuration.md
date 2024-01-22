@@ -1,8 +1,8 @@
-# The .json and .json5 files
+# Configuration over .json and .json5 files
 
 //TODO
 
 
-# The .cmake files
+# Configuration ove .cmake files
 
 //TODO

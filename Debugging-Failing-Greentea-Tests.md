@@ -18,8 +18,8 @@ Total Test time (real) =  12.44 sec
 ```
 
 Under the hood, when you run the test, the following sequence of things happens:
-1. CTest runs a small shim CMake script (`<build dir>/hal/tests/TESTS/mbed_hal/reset_reason/mbed-run-greentea-mbed-hal-reset-reason.cmake`) which runs the other test commands.
-2. The code is built and flashed onto the device using the Mbed build system: `ninja flash-mbed-hal-reset-reason`.  In my configuration, this calls openocd to flash the binary.
+1. CTest runs a small shim CMake script (`<build dir>/hal/tests/TESTS/mbed_hal/reset_reason/mbed-run-greentea-test-mbed-hal-reset-reason.cmake`) which runs the other test commands.
+2. The code is built and flashed onto the device using the Mbed build system: `ninja flash-test-mbed-hal-reset-reason`.  In my configuration, this calls openocd to flash the binary.
 3. The MCU resets and the code boots.  The code waits for the sync string from the host.
 4. The test script starts mbedhtrun, which communicates with the MCU: `mbedhtrun --skip-flashing -p COM3 -e I:/RPL/mbed-os/hal/tests/TESTS/mbed_hal/reset_reason/../../host_tests -m NUCLEO_L452RE_P --baud-rate=9600`
 5. mbedhtrun resets the device, sends the sync string, and the test starts running.

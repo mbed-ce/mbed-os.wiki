@@ -8,7 +8,8 @@ _Note: These instructions use the command line, but this can also be done using 
     - If the Mbed board has USB support, connect its USB port to a free USB port on your machine.  On Windows, you will need to use Zadig to install drivers, see [here](https://github.com/mbed-ce/mbed-os/tree/master/drivers/usb/tests/TESTS/usb_device).  On Linux, you will need to install additional udev rules, see "Set up the USB device" [here](https://github.com/mbed-ce/mbed-os/wiki/Setting-up-a-Raspberry-Pi-as-a-Jenkins-Agent).
 2. Clone this repository and open a terminal there.
     - You can also use the mbed-os submodule of another project, if you have one handy
-3. Install the Python requirements (see [Project Setup Command Line page](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-Command-Line))
+3. Install the Python requirements (see [Project Setup Command Line page](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-Command-Line)).  Also install the Python requirements in mbed-os/tools/requirements-ci-build.txt.
+
 4. Create a build dir and enter it:
 ```
 mkdir build_<your target> && cd build_<your target>

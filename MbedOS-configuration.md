@@ -22,9 +22,9 @@ target_link_libraries(main mbed-baremetal mbed-events)
 ```
 
 ### USB capability:
-`mbed-usb` (can be manually enabled - baremetal profile)
+`mbed-usb` (can be also manually enabled in baremetal profile)
 ### Storage capability:
-`mbed-storage` (can be manually enabled - baremetal profile)
+`mbed-storage` (can be also manually enabled in baremetal profile)
 
 ### MbedTLS capability:
 `mbed-mbedtls `   

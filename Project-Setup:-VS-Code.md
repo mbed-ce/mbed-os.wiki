@@ -1,9 +1,12 @@
 This page will show you how to take an existing Mbed CE project and develop it using the VS Code IDE.
 
+Note that VS Code can develop locally, or over an SSH connection to a remote host, or over a connection to Windows Subsystem for Linux if you use it.
+
 ## Setting Up VS Code
 
 1. If you don't have VS Code, you'll need to install it per the instructions [here](https://code.visualstudio.com/download).  Open it, and go through the getting started wizard according to your preferences.
-2. Go to the Extensions menu on the left, then search for and install the following extensions:
+2. If connecting to a remote workspace, connect to it now and open the mbed-os folder.
+2. Go to the Extensions menu on the left, then search for and install the following extensions.  If connected to a remote workspace, make sure to install the extensions for the remote host as well.
     - C/C++
     - Better C++ Syntax (recommended addon for C/C++)
     - CMake Tools (allows building CMake projects)

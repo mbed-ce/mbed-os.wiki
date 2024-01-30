@@ -16,7 +16,7 @@ For example USB is component what is not included in full MbedOS profile so you 
 ```
 target_link_libraries(main mbed-os mbed-usb)
 ```
-Another examples is `mbed-events`. The Mbed evets API is part of MbedOS part in default but not in baremetal profile. So if you need it in the baremetal profile then you have to do it like this.+
+Another examples is `mbed-events`. The Mbed evets API is part of MbedOS part in default but not in baremetal profile. So if you need it in the baremetal profile then you have to do it like this.
 ```
 target_link_libraries(main mbed-baremetal mbed-events)
 ```
@@ -27,6 +27,8 @@ target_link_libraries(main mbed-baremetal mbed-events)
 `mbed-storage` (can be also manually enabled in baremetal profile)
 
 ### MbedTLS capability:
-`mbed-mbedtls `   
+`mbed-mbedtls `  
+
+//TODO 
 
 

@@ -23,6 +23,10 @@ target_link_libraries(main mbed-baremetal mbed-events)
 
 ### USB capability:
 `mbed-usb` (can be also manually enabled in baremetal profile)
+
+### Ethernet capability (TCP/IP, UDP):
+`mbed-netsocket`
+
 ### Storage capability:
 `mbed-storage` (can be also manually enabled in baremetal profile)
 

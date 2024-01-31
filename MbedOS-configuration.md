@@ -22,7 +22,41 @@ Another example is block devices.  These were split out from the main Mbed libra
 target_link_libraries(YourApplication mbed-os mbed-storage-flashiap)
 ```
 
-## Custom Libraries
+## Mbed Libraries
+### USB capability:
+- `mbed-usb` contains majority of USB functionality (can be also manually enabled in baremetal profile)
+- `mbed-usb-msd` provides USBMSD.h (USB Mass Storage Device support)
+- `mbed-usb-cdc-ecm` provides USBCDC_ECM.h (Simulated USB Ethernet adapter support) (RTOS required, not compatible with baremetal)
+
+### Ethernet capability (TCP/IP, UDP):
+- `mbed-netsocket` will pull in the default network stack and socket libraries.  Refer to [this doc page](https://os.mbed.com/docs/mbed-os/v6.16/apis/connectivity-architecture.html) for more information about Mbed's network stack options.
+
+### Storage capability:
+- `mbed-storage` (can be also manually enabled in baremetal profile)
+- `mbed-storage-blockdevice` provides [non-driver-related block device headers](https://github.com/mbed-ce/mbed-os/tree/master/storage/blockdevice/include/blockdevice)
+- `mbed-storage-dataflash` provides DataFlashBlockDevice.h (Block device for [DataFlash](https://en.wikipedia.org/wiki/DataFlash) interface SPI flashes)
+- `mbed-storage-flashiap` provides FlashIAPBlockDevice.h (Block device which uses MCU flash as storage)
+- `mbed-storage-i2cee` provides I2CEEBlockDevice.h (Block device for I2C EEPROMs)
+- `mbed-storage-ospif` provides OSPIFBlockDevice.h (Block device for octal SPI SFDP flashes)
+- `mbed-storage-qspif` provides QSPIFBlockDevice.h (Block device for quad SPI SFDP flashes)
+- `mbed-storage-spif` provides SPIFBlockDevice.h (Block device for regular SPI SFDP flashes)
+- `mbed-storage-sd` provides SDBlockDevice.h (Block device for (micro)SD/SDHC cards).  Now supports asynchronous (DMA) SPI in Mbed CE!
+- `mbed-storage-spinand` provides SPINANDBlockDevice.h (block device for QSPI NAND flashes).
+
+*Note: Currently, all of the driver block devices require their matching COMPONENT to be enabled for your target.  Out of the box, this will only be true if the chip's dev board actually has that component; e.g. only dev boards with an SD card slot will enable COMPONENT_SD and make the `mbed-storage-sd` target available.
+
+To change this, you will need to add a line like the following to your target_overrides in mbed_app.json:
+```json
+"target.components_add" : ["DATAFLASH", "FLASHIAP", "SD"],
+```
+This will enable the component and activate the matching library.  
+
+### MbedTLS capability:
+`mbed-mbedtls `  
+
+//TODO 
+
+## Libraries In Your Application
 If you need to make a library within your own code, you can use CMake's [add_library()](https://cmake.org/cmake/help/latest/command/add_library.html) command.  This library can then be linked to multiple different applications, and the code inside only gets compiled once.
 
 Example:
@@ -40,20 +74,5 @@ mbed_set_post_build(MyMbedOSExe)
 ```
 
 Note that the library is linked to `mbed-core-flags`, not `mbed-os`.  This is a limitation of CMake object libraries; only the executable should be linked to `mbed-os`, NOT the libraries.  Note that if the library needs to use RTOS features, it should like to `mbed-rtos-flags` as well to get access to the RTOS.
-
-## Mbed Libraries
-### USB capability:
-`mbed-usb` (can be also manually enabled in baremetal profile)
-
-### Ethernet capability (TCP/IP, UDP):
-`mbed-netsocket`
-
-### Storage capability:
-`mbed-storage` (can be also manually enabled in baremetal profile)
-
-### MbedTLS capability:
-`mbed-mbedtls `  
-
-//TODO 
 
 

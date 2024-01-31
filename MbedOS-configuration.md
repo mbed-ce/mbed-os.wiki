@@ -28,7 +28,7 @@ target_link_libraries(YourApplication mbed-os mbed-storage-flashiap)
 - `mbed-usb-msd` provides USBMSD.h (USB Mass Storage Device support)
 - `mbed-usb-cdc-ecm` provides USBCDC_ECM.h (Simulated USB Ethernet adapter support) (RTOS required, not compatible with baremetal)
 
-### Ethernet capability (TCP/IP, UDP):
+### Network capability (TCP/IP, UDP):
 - `mbed-netsocket` will pull in the default network stack and socket libraries.  Refer to [this doc page](https://os.mbed.com/docs/mbed-os/v6.16/apis/connectivity-architecture.html) for more information about Mbed's network stack options.
 
 ### Storage capability:
@@ -49,7 +49,9 @@ To change this, you will need to add a line like the following to your target_ov
 ```json
 "target.components_add" : ["DATAFLASH", "FLASHIAP", "SD"],
 ```
-This will enable the component and activate the matching library.  
+This will enable the component and activate the matching library.
+
+TODO: file system block devices, KVStore  
 
 ### MbedTLS capability:
 `mbed-mbedtls `  

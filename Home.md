@@ -23,3 +23,6 @@ This wiki will provide information about setting up Mbed CE, contributing to it,
 
 ## Supported targets:
   TODO
+
+## Libraries
+MbedCE has another github organization for Libraries and examples - [Mbed-CE Libraries & Examples](https://github.com/mbed-ce-libraries-examples)

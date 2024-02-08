@@ -181,6 +181,8 @@ If you need the *programmer only*, you can install the relatively lightweight ST
 
 If you need the programmer and the debugger, you must install the whole STM32CubeIDE or STM32CubeCLT.  If you installed to the default install location, CMake should find it automatically.  If not, set the `STM32CUBE_IDE_PATH` or `STM32CUBE_CLT_PATH` variable to point to the IDE or CLT install dir, which CMake will use to find the other tools.  Note that on Macs this needs to point to the IDE dir inside the app package, e.g. `-DSTM32CUBE_IDE_PATH=/Applications/STM32CubeIDE.app/Contents/Eclipse`.
 
+Unfortunately, one big limitation of STM32Cube is that there are no ARM Linux builds.  So if you are trying to use something like a Raspberry Pi, you might have to use OpenOCD or stlink instead.
+
 ### Parameters: 
 
 > STM32CUBE_UPLOAD_ENABLED

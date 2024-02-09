@@ -65,14 +65,16 @@ Example:
 ```cmake
 add_library(SomeLibrary STATIC LibSource1.cpp LibSource2.cpp)
 target_link_libraries(SomeLibrary PUBLIC mbed-core-flags) # This is needed so that the library can access Mbed includes
+target_include_directories(SomeLibrary INTERFACE .)
 
 add_executable(MyMbedOSExe)
 target_link_libraries(MyMbedOSExe SomeLibrary mbed-os)
 mbed_set_post_build(MyMbedOSExe)
 
+# another alternative for bare metal profile
 add_executable(MyMbedBaremetalExe)
-target_link_libraries(MyMbedOSExe SomeLibrary mbed-baremetal)
-mbed_set_post_build(MyMbedOSExe)
+target_link_libraries(MyMbedBaremetalExee SomeLibrary mbed-baremetal)
+mbed_set_post_build(MyMbedBaremetalExe)
 ```
 
 Note that the library is linked to `mbed-core-flags`, not `mbed-os`.  This is a limitation of CMake object libraries; only the executable should be linked to `mbed-os`, NOT the libraries.  Note that if the library needs to use RTOS features, it should like to `mbed-rtos-flags` as well to get access to the RTOS.

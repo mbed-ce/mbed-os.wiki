@@ -64,8 +64,9 @@ If you need to make a library within your own code, you can use CMake's [add_lib
 Example:
 ```cmake
 add_library(SomeLibrary STATIC LibSource1.cpp LibSource2.cpp)
-target_link_libraries(SomeLibrary PUBLIC mbed-core-flags) # This is needed so that the library can access Mbed includes
 target_include_directories(SomeLibrary INTERFACE .)
+target_link_libraries(SomeLibrary PUBLIC mbed-core-flags) # This is needed so that the library can access Mbed includes
+
 
 add_executable(MyMbedOSExe)
 target_link_libraries(MyMbedOSExe SomeLibrary mbed-os)

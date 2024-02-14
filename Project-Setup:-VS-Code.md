@@ -113,4 +113,4 @@ Then it is important to use the filesystem in WSL, so copy/clone projects into y
 To use USB debuging hardware, the USB device must be attached to the Linux VM. There is a bridge 'usbipd', and a few steps to follow:
 https://learn.microsoft.com/en-us/windows/wsl/connect-usb
 
-An alternative is usbipd-wi, available on https://github.com/dorssel/usbipd-win
+An alternative is usbipd-win, available on https://github.com/dorssel/usbipd-win

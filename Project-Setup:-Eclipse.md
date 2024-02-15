@@ -16,14 +16,15 @@ This page will show you how to take an existing Mbed CE project and develop it u
     ninja
     cd ..
    ```
+3. Run Eclipse, choose the workspace and choose *Create a new Embedded C/C++project* 
+4. Select *Empty or Existing CMake Project*
+5. Fill same project name of MbedCE project or select the folder and pres *Finish* (When you do not see all files of MbedCE project in the Eclipse project folder then just close and re-open the project).
+
 ## Building
-1. Run Eclipse, choose the workspace and choose *Create a new Embedded C/C++project* 
-2. Select *Empty or Existing CMake Project*
-3. Fill same project name of MbedCE project or select the folder and pres *Finish* (When you do not see all files of MbedCE project in the Eclipse project folder then just close and re-open the project).
-4. In top panel choose *Run* > *External Tools* > *External Tools Configurations* make new configuration.
+In top panel choose *Run* > *External Tools* > *External Tools Configurations* make new configuration.
    - on *Main* card into the *Location* line place path to the .bat file
-   - on *Working Directory* line set path to the project folder.
-   - into *Arguments* window place a build type (Develo, Debug, Release) and your target target then in correct format and separated by a comma.
+   - on *Working Directory* line set path of the project folder.
+   - into *Arguments* window place one of build types (Develop, Debug, Release) and next to (separated by a comma) place your target name in correct format.
    - After correct configuration click on *Apply* and finaly *Run* button. It should look like this 
    ![image](https://github.com/mbed-ce/mbed-os/assets/23274499/e7da81ed-d698-4690-89c6-7e454df76b01)
 

@@ -8,7 +8,7 @@ This wiki will provide information about setting up Mbed CE, contributing to it,
  - [Toolchain](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide) and [Upload methods](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods) setup guides.
  - [VS-Code setup](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-VS-Code) includes Build, Deploy and Debug
  - [CLion setup](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-CLion) includes Build, Deploy and Debug
- - [Eclipse setup](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-Eclipse)
+ - [Eclipse setup](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-Eclipse) includes Build, TODO
  - [Command-Line setup](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-Command-Line) includes Build, Deploy and Debug
 
 ## Documentation and information:

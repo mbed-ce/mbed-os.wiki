@@ -22,6 +22,7 @@ This page will show you how to take an existing Mbed CE project and develop it u
 
 ## Building
 In top panel choose *Run* > *External Tools* > *External Tools Configurations* make new configuration.
+   - fill a name of the configuration, it could be handy when you have multiple projects or targets (optional)
    - on *Main* card into the *Location* line place path to the .bat file
    - on *Working Directory* line set path of the project folder.
    - into *Arguments* window place one of build types (Develop, Debug, Release) and next to (separated by a comma) place your target name in correct format.

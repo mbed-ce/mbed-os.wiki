@@ -13,7 +13,7 @@ Note: CLion is a paid product for commercial use, costing about $100 (there's a 
 
 ## Importing the Project
 1. First, make sure the Python requirements for the project are installed.  Open a terminal in the project root and run `python3 -m pip install -r mbed-os/tools/requirements.txt` (use python instead of python3 on Windows)
-    - On recent Debian/Ubuntu versions, pip can no longer install packages to the system interpreter.  On these systems, you should use `xargs sudo apt-get install -y < mbed-os/tools/requirements.apt.txt` to install the needed python packages via apt instead.
+    - This is no longer needed with mbed-os from 3-14-2024 or later
 2. Now, in CLion, click on Open, then browse to the root folder of your project.  Then, click OK.
 
 ![image](https://user-images.githubusercontent.com/2099358/187101223-2e95b918-11b6-4275-9dc8-d4e063f83f45.png)

@@ -16,7 +16,7 @@ Note that VS Code can develop locally, or over an SSH connection to a remote hos
 
 ## Loading your Project
 1. First, make sure the Python requirements for the project are installed.  Open a terminal in the project root and run `python3 -m pip install -r mbed-os/tools/requirements.txt` (use python instead of python3 on Windows)
-    - On recent Debian/Ubuntu versions, pip can no longer install packages to the system interpreter.  On these systems, you should use `xargs sudo apt-get install -y < mbed-os/tools/requirements.apt.txt` to install the needed python packages via apt instead.
+    - This is no longer needed with mbed-os from 3-14-2024 or later
 1. Go to File > Open Folder, and browse to the root directory of the Mbed project
 2. Click Yes to the trust dialog
 

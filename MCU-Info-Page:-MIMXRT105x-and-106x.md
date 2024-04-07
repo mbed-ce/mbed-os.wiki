@@ -36,7 +36,7 @@ The MIMXRT uses a fairly complex memory layout, and the way that the dev kit is 
 
 ### Internal Memory
 Internally, the chip contains three RAM banks by default:
-- 128kiB Instruction Tightly Coupled Memory (ITCM).  This can be used to cache functions and execute them quicker than by running them out of flash. Functions can be placed here by preceding them with the `__attribute__((section("CodeQuickAccess")))` attribute.  This will caus ethe function to be loaded from flash into ITCM at boot, and then executed out of ITCM.
+- 128kiB Instruction Tightly Coupled Memory (ITCM).  This can be used to cache functions and execute them quicker than by running them out of flash. Functions can be placed here by preceding them with the `__attribute__((section("CodeQuickAccess")))` attribute.  This will cause the function to be loaded from flash into ITCM at boot, and then executed out of ITCM.
 - 128kiB Data Tightly Coupled Memory (DTCM).  This can be used to store global data for the fastest possible access by the MCU core.  Give declarations the `__attribute__((section("DataQuickAccess")))` to place them here.
 - 256kiB OCRAM.  This is a general-purpose memory bank that can be used to store anything.  Currently the Mbed linker script does not place anything here.
 

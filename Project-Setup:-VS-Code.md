@@ -53,6 +53,10 @@ board:
       short: YOUR_MBED_TARGET
       settings:
         MBED_TARGET: YOUR_MBED_TARGET
+        # Fill your upload method according to variants below
+        # - universal: NONE, MBED, JLINK, PYOCD, OPENOCD
+        # - target specific: STLINK, STM32CUBE, LINKSERVER, PICOTOOL, ARDUINO_BOSSAC
+        # For more visit - https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#upload-method-list
         UPLOAD_METHOD: YOUR_UPLOAD_METHOD
 ```
 

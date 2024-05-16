@@ -1,6 +1,6 @@
 ## Nicla Sense ME Overview
 
-The Arduino Nicla Sense ME is a small Mbed-compatible board from Arduino containing a general-purpose microcontroller with Bluetooth capabilities.  The Arduino Nano 33 BLE uses a U-Blox ANNA-B112 module, which itself contains an nRF52832 MCU.  Unlike most Arduino boards, the Nicla Sense ME _includes a built-in debugger_ (yes!), so you can flash and debug it just like a normal Mbed-enabled board with no modifications.  This board is a convenient option for smaller projects which need to use bluetooth in an affordable and small form factor!
+The Arduino Nicla Sense ME is a small Mbed-compatible board from Arduino containing a general-purpose microcontroller with Bluetooth capabilities.  The Arduino Nano 33 BLE uses a U-Blox ANNA-B112 module, which itself contains an nRF52832 MCU.  Unlike most Arduino boards, the Nicla Sense ME _includes a built-in debugger_ (yes!), so you can flash and debug it just like a normal Mbed-enabled board with no modifications.  This board is a convenient option for smaller projects which need to use bluetooth and various sensors (motion, etc) in a small form factor!
 
 ![Nicla Sense ME](https://store-usa.arduino.cc/cdn/shop/products/ABX00050_01.iso_934x700.jpg?v=1631089821)
 
@@ -27,18 +27,6 @@ Most Mbed boards are limited to using specific peripherals (e.g. I2C, SPI, PWM) 
 
 There's an additional consideration for SPI and I2C busses: Each of the two I2C instances shares resources with one of the three SPIs.  So, if you create two I2Cs, you only can create one SPI, and if you create three SPIs you can't use I2C at all.
 
-### USB Serial
-Since the Arduino Nano 33 BLE lacks a separate USB-serial converter chip, when the bootloader is used, Mbed OS uses the USB port as a USB-serial adapter so that you can view what your code is printing.  Unfortunately, this prevents the USB port from being used for anything else.  To change this behavior, drop the following lines in your mbed_app.json's target_overrides section:
-
-```json
-"target.console-usb": false,
-"target.console-uart": true
-```
-
-This will redirect the debug console to the Arduino's RX and TX pins instead, freeing up the USB port for your application to use.  Of course, you'll need to connect an external 3.3V USB-serial adapter to those pins if you want to view your debug console...
-
-Note: If you use the ARDUINO_NANO33BLE_SWD configuration, the above configuration change is applied automatically.
-
 ### Timer Usage
 The nRF52840 features five 32-bit timer/counter modules.  Mbed OS uses TIMER1 to provide its internal time reference, leaving the other four timers (TIMER0, TIMER2-TIMER4) available for you to use.
 
@@ -48,6 +36,6 @@ The Mbed HAL implementation for nRF52 currently only supports three I2C frequenc
 Mbed CE is interested in removing this limitation but no concrete plans have been made.
 
 ## Datasheets
-- Arduino Nano 33 BLE top and bottom pinout: [Pinout-NANOble_latest.pdf](https://content.arduino.cc/assets/Pinout-NANOble_latest.pdf)
-- Arduino Nano 33 BLE internal schematic: [NANO33BLE_V4.0_sch.pdf](https://content.arduino.cc/assets/NANO33BLE_V4.0_sch.pdf)
-- nRF52840 reference manual and electrical datasheet: [nRF52840_PS_v1.7.pdf](https://infocenter.nordicsemi.com/pdf/nRF52840_PS_v1.7.pdf)
+- Nicla Sense ME top and bottom pinout: [ABX00050-full-pinout.pdf](https://content.arduino.cc/assets/ABX00050-full-pinout.pdf)
+- Nicla Sense ME internal schematic: [Nicla_sense_schematic.PDF](https://content.arduino.cc/assets/Nicla_sense_schematic.PDF)
+- nRF52832 reference manual and electrical datasheet: [nRF52832_PS_v1.9.pdf](https://docs.nordicsemi.com/bundle/nRF52832_PS_v1.9/resource/nRF52832_PS_v1.9.pdf)

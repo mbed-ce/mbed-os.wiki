@@ -12,28 +12,26 @@ Note: CLion is a paid product for commercial use, costing about $100 (there's a 
 ![image](https://user-images.githubusercontent.com/2099358/187101127-f3cdba83-2932-4c56-8eba-8e96ec781c1b.png)
 
 ## Importing the Project
-1. First, make sure the Python requirements for the project are installed.  Open a terminal in the project root and run `python3 -m pip install -r mbed-os/tools/requirements.txt` (use python instead of python3 on Windows)
-    - This is no longer needed with mbed-os from 3-14-2024 or later
-2. Now, in CLion, click on Open, then browse to the root folder of your project.  Then, click OK.
+1. Now, in CLion, click on Open, then browse to the root folder of your project.  Then, click OK.
 
 ![image](https://user-images.githubusercontent.com/2099358/187101223-2e95b918-11b6-4275-9dc8-d4e063f83f45.png)
 
-3. You'll likely get the below trust dialog box.  Click on Trust Project.
+2. You'll likely get the below trust dialog box.  Click on Trust Project.
 
 ![image](https://user-images.githubusercontent.com/2099358/187101279-83d64ed6-0e80-4671-93bf-ac8b935d6f67.png)
 
-4. If this is your first project, CLion will ask about setting up a toolchain.  You can accept the defaults here and click Next, because the Mbed build system overrides the compiler selection.
+3. If this is your first project, CLion will ask about setting up a toolchain.  You can accept the defaults here and click Next, because the Mbed build system overrides the compiler selection.
 
 ![image](https://user-images.githubusercontent.com/2099358/187101341-b8bb3788-61be-4182-b44e-979d81f223a4.png)
 
-5. Now, you will get a wizard to create a build profile.  For now, change the "Name" and "Build type" settings to "Develop".  Also, in the "CMake Options" field, set MBED_TARGET to match your board name (e.g. `-DMBED_TARGET=NUCLEO_L452RE_P` for the Nucleo L452RE board). Also, optionally you can specify the [upload method](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods) to use.  Or, leave this unset to use the Mbed OS defaults for your board.
+4. Now, you will get a wizard to create a build profile.  For now, change the "Name" and "Build type" settings to "Develop".  Also, in the "CMake Options" field, set MBED_TARGET to match your board name (e.g. `-DMBED_TARGET=NUCLEO_L452RE_P` for the Nucleo L452RE board). Also, optionally you can specify the [upload method](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods) to use.  Or, leave this unset to use the Mbed OS defaults for your board.
     - If you need Debug or Release configurations, you can come back here later and create them following the same process.
 
 ![Build Profiles Screen](https://user-images.githubusercontent.com/2099358/188508936-ed9958f1-ae2c-472d-b507-ef7bec556419.png)
 
 Finally, hit Finish.
 
-6.  If all goes well, you should see the CMake project successfully configure and load.  If not, you may need to double-check the [toolchain setup guide](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide) to make sure everything is set up OK.
+5.  If all goes well, you should see the CMake project successfully configure and load.  If not, you may need to double-check the [toolchain setup guide](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide) to make sure everything is set up OK.
 
 NOTE: When working with Mbed projects, the Tools > CMake > Reset Cache and Reload Project option is your friend if things break.  If your project did not find the compilers successfully, things moved on the disk, or you're getting other errors, make it your first recourse to try this option.
 

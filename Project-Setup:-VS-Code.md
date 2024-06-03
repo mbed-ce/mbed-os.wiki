@@ -15,8 +15,6 @@ Note that VS Code can develop locally, or over an SSH connection to a remote hos
        - NOTE: If you have GDB 8 instead of a newer version (common in older GNU ARM toolchains) you will need to install version 1.4.4 of this extension, future versions dropped support for it.  
 
 ## Loading your Project
-1. First, make sure the Python requirements for the project are installed.  Open a terminal in the project root and run `python3 -m pip install -r mbed-os/tools/requirements.txt` (use python instead of python3 on Windows)
-    - This is no longer needed with mbed-os from 3-14-2024 or later
 1. Go to File > Open Folder, and browse to the root directory of the Mbed project
 2. Click Yes to the trust dialog
 

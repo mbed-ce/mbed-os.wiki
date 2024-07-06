@@ -13,6 +13,15 @@ The Memory Bank Information feature will provide information about the available
 - Linker scripts: Mbed OS is chock full of copy-pasted linker scripts.  In many cases, the only real differences between them are the sizes of memory banks (if even that -- some are identical!).  If the linker scripts had well-defined access to information about a target's memory banks, they could use this info to adjust themselves, to some extent, to the current target being compiled for.  This, in turn, would let us significantly cut down on the number of duplicate/near duplicate linker scripts in Mbed.
 - Custom target users: In many cases, Mbed officially supports one specific variant of an MCU with X amount of memory, but someone wants to develop for another variant with Y amount of memory.  Currently, this requires editing the linker script, which is a fairly high barrier to entry (I didn't really learn linker scripts until I'd been employed full time as an embedded SW engineer for over a year).  Or, you could *not* do that, and just hope that the memory layout of your new chip is similar enough to work.  With a smarter system to declare memory bank information, and a linker script that is set up to take in that information, making these kind of custom targets could be done without modifying any linker scripts!
 
+# 1.2 Goals of the proposal
+1. Provide memory bank information to Mbed and its tools that conveys:
+    1. Where each bank starts and ends
+    2. The type of each mem bank (flash vs RAM)
+    3. The user identifiable name of each bank (e.g. builtin flash, DTCM, ITCM, etc). 
+2. Be compatible, within reason, with C/C++ code and JSON files designed for the Mbed CLI 1 memory bank system.
+    1. Naming of #defines should not change, though new ones can be added
+    2. Where it makes sense, mbed_app.json properties should work in the same way as Mbed CLI 1.
+
 # 2. Prior Work
 As people with experience with Mbed CLI 1 may remember, Mbed OS actually used to have a feature somewhat similar to this.  Mbed CLI 1 had behavior where it would read the CMSIS MCU description file, list out the memory banks as #defines, and then add those to the build.  However, this feature was... flawed, for several reasons:
 - It was not very well documented, making it a bit of a mystery where the memory bank defines came from.  Like, by default, they came out of the CMSIS MCU descriptions file, but they could also be overridden via undocumented mbed_app.json/targets.json options.

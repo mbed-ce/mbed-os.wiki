@@ -27,3 +27,9 @@ As people with experience with Mbed CLI 1 may remember, Mbed OS actually used to
 - It was not very well documented, making it a bit of a mystery where the memory bank defines came from.  Like, by default, they came out of the CMSIS MCU descriptions file, but they could also be overridden via undocumented mbed_app.json/targets.json options.
 - It didn't preserve the names of memory banks, losing out on potentially useful information (e.g. which of the memory banks is DTCM and which is general RAM)
 - It was unclear to users and developers if it was supposed to declare the memory *that exists* on a target, or the memory *that Mbed should be using*. (as in, for splitting up RAM and flash to share with a bootloader or another core). In practice, this led to different people using it in different ways.
+
+### References
+- [1] https://github.com/ARMmbed/mbed-tools/pull/270
+- [2] https://github.com/ARMmbed/mbed-os/issues/15253
+- [3] https://github.com/ARMmbed/mbed-os/issues/9716
+- [4] https://github.com/ARMmbed/mbed-tools/pull/307

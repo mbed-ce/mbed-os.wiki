@@ -28,8 +28,21 @@ As people with experience with Mbed CLI 1 may remember, Mbed OS actually used to
 - It didn't preserve the names of memory banks, losing out on potentially useful information (e.g. which of the memory banks is DTCM and which is general RAM)
 - It was unclear to users and developers if it was supposed to declare the memory *that exists* on a target, or the memory *that Mbed should be using*. (as in, for splitting up RAM and flash to share with a bootloader or another core). In practice, this led to different people using it in different ways.
 
+## 2.1 Prior Behavior
+As far as I can tell, the only real place that the Mbed CLI 1 behavior was documented was in the pull request [4] and the issue [3], and by the code itself ([here](https://github.com/ARMmbed/mbed-os/blob/20340d79413b73a59bf6d2034d5e1d7fc19f9889/tools/toolchains/mbed_toolchain.py#L901) and [here](https://github.com/ARMmbed/mbed-os/blob/20340d79413b73a59bf6d2034d5e1d7fc19f9889/tools/config/__init__.py#L716)).
+
+As best I understand it, this code would:
+- look for the following properties in mbed_app.json: `target.mbed_app_start`, `target.mbed_app_size`, `target.mbed_rom_start`, `target.mbed_rom_size`, ` target.mbed_ram_start`, `target.mbed_ram_size`.
+- Also read the memory banks info from the CMSIS MCU descriptions JSON
+- Given that the target can have multiple ROM and RAM banks, use some rather shaky name-based logic to determine the "primary" bank for each
+- Override the primary banks' address and size based on the target.[rom/ram]_[start/size] properties
+- Add definitions in the from of MBED_[RAM/ROM]_[START/SIZE], MBED_[RAM/ROM]1_[START/SIZE], MBED_[RAM/ROM]2_[START/SIZE]... for each memory bank, indicating the bank's start address and size (and throwing away the actual name of the memory bank as declared in CMSIS JSON)
+- Also add `MBED_APP_[START/SIZE]` if `target.mbed_app_start` and `target.mbed_app_size` were declared in JSON.
+
+
 ### References
 - [1] https://github.com/ARMmbed/mbed-tools/pull/270
 - [2] https://github.com/ARMmbed/mbed-os/issues/15253
 - [3] https://github.com/ARMmbed/mbed-os/issues/9716
-- [4] https://github.com/ARMmbed/mbed-tools/pull/307
+- [4] https://github.com/ARMmbed/mbed-os/pull/10008
+- [5] https://github.com/ARMmbed/mbed-tools/pull/307

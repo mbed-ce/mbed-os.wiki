@@ -39,6 +39,8 @@ As best I understand it, this code would:
 - Add definitions in the from of MBED_[RAM/ROM]_[START/SIZE], MBED_[RAM/ROM]1_[START/SIZE], MBED_[RAM/ROM]2_[START/SIZE]... for each memory bank, indicating the bank's start address and size (and throwing away the actual name of the memory bank as declared in CMSIS JSON)
 - Also add `MBED_APP_[START/SIZE]` if `target.mbed_app_start` and `target.mbed_app_size` were declared in JSON.
 
+## 2.2 Mbed CLI 2 Behavior
+Mbed CLI 2, which is the basis for Mbed CE's build system, unfortunately didn't seem to understand the nuances of this behavior.  They only set it up to handle the case where the attributes are defined directly in the target JSON, *not* the case where the memory bank info is loaded from the CMSIS MCU description file [1] [5].  They also didn't attempt to handle `mbed_app_start` and `mbed_app_size`, which causes issues with certain target definitions that use those attributes.
 
 ### References
 - [1] https://github.com/ARMmbed/mbed-tools/pull/270

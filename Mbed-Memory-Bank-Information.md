@@ -73,7 +73,7 @@ Let's demonstrate how this system could be used to implement multi-core support 
 
 ## cmsis_mcu_descriptions.json5
 The RP2040 is currrently described as:
-```json
+```json5
 "RP2040": {
         "memories": {
             "IRAM1": {
@@ -135,8 +135,8 @@ The RP2040 is currrently described as:
 This doesn't need any changes and can stay as is.  Note that in older versions of CMSIS pack descriptions, the memory bank names apparently had to be IRAMx/IROMx, but now they can be anything -- the `access` field is used to determine if it is ROM or RAM.
 
 ## Adding Flash Information
-We would first have to add information about the board flash to the RP2040 target:
-```json
+We would first have to add information about the board flash to the RP2040 target in targets.json:
+```json5
 "RP2040": {
     ...
     "memory_overrides:" {

@@ -59,13 +59,134 @@ Lastly, I'd like to have the configuration script dump this information to a JSO
 
 ## 3.2 Specific Behavior
 1. The configuration script will read the memory bank info from the CMSIS MCU description for the target based on the `device_name` property in JSON.  A warning will be issued if the JSON is missing the device_name property.
-2. For each bank, compile definitions will be added, in the form of `MBED_[ROM/RAM]_[START/SIZE]`.
-3. Overrides, in the form of `mbed_override_rom_<name>_start/size` and `mbed_override_ram_<name>_start/size`, will be processed.
-4. For each bank, a second set of compile definitions will be added including the override information, in the form of `MBED_CONFIGURED_[ROM/RAM]_[START/SIZE]`.
-5. A `target_memory_banks.json` file will be written out in the build directory, containing information about each memory bank any overrides.
+2. For each bank, compile definitions will be added, in the form of `MBED_[ROM/RAM][[number]/_BANK_name]_[START/SIZE]`.
+    1. For legacy compatibility, "number" in the above definition starts as empty string for the zeroth bank, then increments to 1, 2, etc.
+    2. Per the CMSIS spec, if there's a bank with `default = true`, it will become the "bank 0" of that type, e.g. MBED_RAM_START/MBED_ROM_START.  Otherwise, the first listed bank in the MCU description will become bank 0.
+3. Overrides, given through a `memory_override` section (see below for format), will be processed.
+    1. Note that banks not defined in JSON are also allowed to be overridden.  This is a good way to implement configuration of external memories that are addressable, but are not built into the MCU (and therefore aren't described by the CMSIS mcu descriptions file)
+4. For each bank, a second set of compile definitions will be added including the override information, in the form of `MBED_CONFIGURED_[ROM/RAM][number/name]_[START/SIZE]`.
+    1. Note that numbering will be consistent for overridden banks, e.g. `MBED_CONFIGURED_RAM1_START` is guaranteed to refer to the same memory bank as `MBED_RAM1_START`.
+5. A `target_memory_banks.json` file will be written out in the build directory, containing information about each memory bank any overrides (see below for format).
 
 # 4. Worked Example
-Let's demonstra
+Let's demonstrate how this system could be used to implement multi-core support on the RP2040 (this doesn't currently exist in Mbed, but having a working memory bank info system would make it a lot easier)!
+
+## cmsis_mcu_descriptions.json5
+The RP2040 is currrently described as:
+```json
+"RP2040": {
+        "memories": {
+            "IRAM1": {
+                "access": {
+                    "execute": false,
+                    "peripheral": false,
+                    "read": true,
+                    "secure": false,
+                    "write": true
+                },
+                "default": true,
+                "size": 0x40000, // 256kiB
+                "start": 0x20000000,
+                "startup": false
+            },
+
+
+            // Scratch banks are commonly used for critical data and functions accessed only by
+            // one core (when only one core is accessing the RAM bank, there is no opportunity for stalls).
+            "SCRATCH_X": {
+                "access": {
+                    "execute": false,
+                    "peripheral": false,
+                    "read": true,
+                    "secure": false,
+                    "write": true
+                },
+                "default": false,
+                "size": 0x1000, // 4kiB
+                "start": 0x20040000,
+                "startup": false
+            },
+            "SCRATCH_Y": {
+                "access": {
+                    "execute": false,
+                    "peripheral": false,
+                    "read": true,
+                    "secure": false,
+                    "write": true
+                },
+                "default": false,
+                "size": 0x1000, // 4kiB
+                "start": 0x20041000,
+                "startup": false
+            }
+        },
+        "name": "RP2040",
+        "processor": {
+            "Symmetric": {
+                "core": "CortexM0Plus",
+                "fpu": "None",
+                "mpu": "Present",
+                "units": 2
+            }
+        },
+        "vendor": "Raspberry Pi:x"
+    }
+```
+This doesn't need any changes and can stay as is.  Note that in older versions of CMSIS pack descriptions, the memory bank names apparently had to be IRAMx/IROMx, but now they can be anything -- the `access` field is used to determine if it is ROM or RAM.
+
+## Adding Flash Information
+We would first have to add information about the board flash to the RP2040 target:
+```json
+"RP2040": {
+    ...
+    "memory_overrides:" {
+        "QSPI_FLASH": {
+                // Mark this memory as flash.
+                // Note: Meaning of these values (albeit in XML rather than JSON) is documented here:
+                // https://www.keil.com/pack/doc/CMSIS_Dev/Pack/html/pdsc_family_pg.html#element_memory
+                // See also here for how they get converted from XML to JSON:
+                // https://github.com/pyocd/cmsis-pack-manager/blob/032a73a93e108e1b0e268ea47d92dbe573002846/rust/cmsis-pack/src/pdsc/device.rs#L466
+                "access": {
+                    "execute": true,
+                    "peripheral": false,
+                    "read": true,
+                    "secure": false,
+                    "write": false
+                },
+                "default": true,
+                "startup": true,
+
+                // Configure size and start address in memory
+                "size": 0x200000, // 2MiB
+                "start": 0x10000000 
+            }
+        }
+    }
+}
+```
+
+This bank, plus the ones defined in cmsis_mcu_descriptions.json5, would create the following definitions:
+- `MBED_RAM_START=0x20000000`, `MBED_RAM_SIZE=0x40000`, `MBED_RAM_BANK_IRAM1_START=0x20000000`, `MBED_RAM_BANK_IRAM1_SIZE=0x40000` (from the main internal RAM bank)
+- `MBED_RAM1_START=0x20040000`, `MBED_RAM1_SIZE=0x1000`, `MBED_RAM_BANK_SCRATCH_X_START=0x20040000`, `MBED_RAM_BANK_SCRATCH_Y_SIZE=0x1000` (from scratch X)
+- `MBED_RAM2_START=0x20041000`, `MBED_RAM2_SIZE=0x1000`, `MBED_RAM_BANK_SCRATCH_X_START=0x20041000`, `MBED_RAM_BANK_SCRATCH_Y_SIZE=0x1000` (from scratch Y)
+
+Then, after applying the override, we would get:
+- `MBED_CONFIGURED_RAM_START=0x20000000`, `MBED_CONFIGURED_RAM_SIZE=0x40000`, `MBED_CONFIGURED_RAM_BANK_IRAM1_START=0x20000000`, `MBED_CONFIGURED_RAM_BANK_IRAM1_SIZE=0x40000` (from the main internal RAM bank)
+- `MBED_CONFIGURED_RAM1_START=0x20040000`, `MBED_CONFIGURED_RAM1_SIZE=0x1000`, `MBED_CONFIGURED_RAM_BANK_SCRATCH_X_START=0x20040000`, `MBED_CONFIGURED_RAM_BANK_SCRATCH_Y_SIZE=0x1000` (from scratch X)
+- `MBED_CONFIGURED_RAM2_START=0x20041000`, `MBED_CONFIGURED_RAM2_SIZE=0x1000`, `MBED_CONFIGURED_RAM_BANK_SCRATCH_X_START=0x20041000`, `MBED_CONFIGURED_RAM_BANK_SCRATCH_Y_SIZE=0x1000` (from scratch Y)
+- `MBED_CONFIGURED_ROM_START=0x10000000`, `MBED_CONFIGURED_ROM_SIZE=0x200000`, `MBED_CONFIGURED_ROM_BANK_QSPI_FLASH_START=0x10000000`, `MBED_CONFIGURED_ROM_BANK_QSPI_FLASH=0x200000` (from the external QSPI flash)
+
+We would add two new target definitions to Mbed:
+
+```json
+"RP2040_CORE_0": {
+    
+}
+```
+
+
+## Linker Script
+We coul
 
 ### References
 - [1] https://github.com/ARMmbed/mbed-tools/pull/270

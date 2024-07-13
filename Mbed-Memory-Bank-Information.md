@@ -40,7 +40,32 @@ As best I understand it, this code would:
 - Also add `MBED_APP_[START/SIZE]` if `target.mbed_app_start` and `target.mbed_app_size` were declared in JSON.
 
 ## 2.2 Mbed CLI 2 Behavior
-Mbed CLI 2, which is the basis for Mbed CE's build system, unfortunately didn't seem to understand the nuances of this behavior.  They only set it up to handle the case where the attributes are defined directly in the target JSON, *not* the case where the memory bank info is loaded from the CMSIS MCU description file [1] [5].  They also didn't attempt to handle `mbed_app_start` and `mbed_app_size`, which causes issues with certain target definitions that use those attributes.
+Mbed CLI 2, which is the basis for Mbed CE's build system, unfortunately didn't seem to understand the nuances of this behavior.  They only set it up to handle the case where the attributes are defined directly in the target JSON, *not* the case where the memory bank info is loaded from the CMSIS MCU description file [1] [5].  They also didn't attempt to handle `mbed_app_start` and `mbed_app_size`, which causes issues with certain target definitions that use those attributes (e.g. Arduino boards with a bootloader).
+
+We've only gotten away with this for so long because few places in the code actually make use of the memory defines, and nothing immediately explodes if they aren't defined (e.g. linker scripts will fall back to hardcoded values).  However, these defines should be restored in order to bring back functionality that's been lost with Mbed CLI 2!
+
+# 3. Proposed Mbed CE Behavior.
+
+# 3.1 Rationale
+The Mbed CLI 1 behavior *mostly* made sense. However, I'd like to make three changes to it.  
+
+First of all, Mbed CLI 1 threw away the names of the memory banks, instead putting them in a relatively arbitrary order.  These bank names are valuable information, as, within a target family, it's very useful to have a standardized way to know which bank is DTCM, which is ITCM, which is backup SRAM, etc.  In the new system, I would like to still provide the old-style numbered definitions, but also provide named definitions, based on the name of each bank in the CMSIS MCU descriptions.  This will be much more useful for target code and linker scripts that wants to identify specific banks of memory.
+
+The second change is, the old system made it rather unclear whether variables like mbed_rom_start/size and mbed_ram_start/size represented the entire physical memory on the device, or a specific area of RAM that the application was supposed to use. I'd like to resolve that ambiguity. In Mbed CE, we will define that mbed_rom_start/size and mbed_ram_start/size always represent the memory banks available on the device, regardless of what Mbed is configured to use.  These attributes can *only* be populated through cmsis_mcu_descriptions.json; they cannot be overridden.  In exchange, we will add new targets.json/mbed_app.json attributes like `mbed_override_rom_<name>_start/size` and `mbed_override_ram_<name>_start/size` which can be used to override the start address and/or size of a named memory bank.
+
+The configured bank addresses and sizes shall be exposed to the application through a new set of defines, similar to the original names but with `CONFIGURED` in their names.  This allows application code to decide for itself whether it wants the actual physical sizes of the memories (e.g. FlashIAPBlockDevice) or the configured sizes (e.g. Mbed Stats).
+
+Lastly, I'd like to have the configuration script dump this information to a JSON file in the build dir.  This adds an easy place for other tooling, such as memap, to get information about memory banks.
+
+## 3.2 Specific Behavior
+1. The configuration script will read the memory bank info from the CMSIS MCU description for the target based on the `device_name` property in JSON.  A warning will be issued if the JSON is missing the device_name property.
+2. For each bank, compile definitions will be added, in the form of `MBED_[ROM/RAM]_[START/SIZE]`.
+3. Overrides, in the form of `mbed_override_rom_<name>_start/size` and `mbed_override_ram_<name>_start/size`, will be processed.
+4. For each bank, a second set of compile definitions will be added including the override information, in the form of `MBED_CONFIGURED_[ROM/RAM]_[START/SIZE]`.
+5. A `target_memory_banks.json` file will be written out in the build directory, containing information about each memory bank any overrides.
+
+# 4. Worked Example
+Let's demonstra
 
 ### References
 - [1] https://github.com/ARMmbed/mbed-tools/pull/270

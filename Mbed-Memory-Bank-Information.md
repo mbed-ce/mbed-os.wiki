@@ -59,10 +59,11 @@ Lastly, I'd like to have the configuration script dump this information to a JSO
 
 ## 3.2 Specific Behavior
 1. The configuration script will read the memory bank info from the CMSIS MCU description for the target based on the `device_name` property in JSON.  A warning will be issued if the JSON is missing the device_name property.
-2. For each bank, compile definitions will be added, in the form of `MBED_[ROM/RAM][[number]/_BANK_name]_[START/SIZE]`.
+2. It will also read in additional banks from the `memory_banks` section in the target JSON.  The `memory_banks` section has the same format as the CMSIS memory descriptions (see below for details).  This is intended for declaring additional memory banks that are external to the MCU and therefore can't be specified as a property of the CMSIS MCU description.
+3. For each bank, compile definitions will be added, in the form of `MBED_[ROM/RAM][[number]/_BANK_name]_[START/SIZE]`.
     1. For legacy compatibility, "number" in the above definition starts as empty string for the zeroth bank, then increments to 1, 2, etc.
     2. Per the CMSIS spec, if there's a bank with `default = true`, it will become the "bank 0" of that type, e.g. MBED_RAM_START/MBED_ROM_START.  Otherwise, the first listed bank in the MCU description will become bank 0.
-3. Overrides, given through a `memory_override` section (see below for format), will be processed.
+4. Overrides, given through a `memory_bank_config` section in the targets JSON, are also processed.
     1. Note that banks not defined in JSON are also allowed to be overridden.  This is a good way to implement configuration of external memories that are addressable, but are not built into the MCU (and therefore aren't described by the CMSIS mcu descriptions file)
 4. For each bank, a second set of compile definitions will be added including the override information, in the form of `MBED_CONFIGURED_[ROM/RAM][number/name]_[START/SIZE]`.
     1. Note that numbering will be consistent for overridden banks, e.g. `MBED_CONFIGURED_RAM1_START` is guaranteed to refer to the same memory bank as `MBED_RAM1_START`.

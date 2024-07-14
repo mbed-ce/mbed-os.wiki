@@ -68,6 +68,8 @@ Lastly, I'd like to have the configuration script dump this information to a JSO
     1. Note that numbering will be consistent for overridden banks, e.g. `MBED_CONFIGURED_RAM1_START` is guaranteed to refer to the same memory bank as `MBED_RAM1_START`.
 5. A `target_memory_banks.json` file will be written out in the build directory, containing information about each memory bank any overrides (see below for format).
 
+NOTE: Separate, but related, functionality is the ability to select *which* memory banks a target executes out of (e.g. specifying if data and/or stack is stored in external or internal RAM).  Currently, this API only allows restricting the size that the application uses in each memory bank.  Selection of which memory banks to use for what currently must be done with target-specific options that affect the linker script and/or startup code, and I don't have plans to change this at present.
+
 # 4. Worked Example
 Let's demonstrate how this system could be used to implement multi-core support on the RP2040 (this doesn't currently exist in Mbed, but having a working memory bank info system would make it a lot easier)!
 
@@ -134,7 +136,7 @@ The RP2040 is currrently described as:
 ```
 This doesn't need any changes and can stay as is.  Note that in older versions of CMSIS pack descriptions, the memory bank names apparently had to be IRAMx/IROMx, but now they can be anything -- the `access` field is used to determine if it is ROM or RAM.
 
-## Adding Flash Information
+## Adding Flash Information to RP2040
 We would first have to add information about the board flash to the RP2040 target in targets.json:
 ```json5
 "RP2040": {
@@ -176,11 +178,26 @@ Then, after applying the override, we would get:
 - `MBED_CONFIGURED_RAM2_START=0x20041000`, `MBED_CONFIGURED_RAM2_SIZE=0x1000`, `MBED_CONFIGURED_RAM_BANK_SCRATCH_X_START=0x20041000`, `MBED_CONFIGURED_RAM_BANK_SCRATCH_Y_SIZE=0x1000` (from scratch Y)
 - `MBED_CONFIGURED_ROM_START=0x10000000`, `MBED_CONFIGURED_ROM_SIZE=0x200000`, `MBED_CONFIGURED_ROM_BANK_QSPI_FLASH_START=0x10000000`, `MBED_CONFIGURED_ROM_BANK_QSPI_FLASH=0x200000` (from the external QSPI flash)
 
-We would add two new target definitions to Mbed:
+## Splitting the Two Cores
+To set up multi-core execution, we would add two new target definitions to Mbed:
 
 ```json
 "RP2040_CORE_0": {
-    
+    "memory_overrides:" {
+        "QSPI_FLASH": {
+            "start": 0x10000000,
+            "size": 0x100000, // 1MiB
+        },
+        
+    }
+},
+"RP2040_CORE_1": {
+    "memory_overrides:" {
+        "QSPI_FLASH": {
+            "start": 0x10100000,
+            "size": 0x100000, // 1MiB
+        }
+    }
 }
 ```
 

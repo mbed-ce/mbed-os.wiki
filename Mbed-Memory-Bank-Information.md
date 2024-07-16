@@ -142,7 +142,7 @@ We would first have to add information about the board flash to the RP2040 targe
 ```json5
 "RP2040": {
     ...
-    "memory_overrides:" {
+    "memory_banks:" {
         "QSPI_FLASH": {
                 // Mark this memory as flash.
                 // Note: Meaning of these values (albeit in XML rather than JSON) is documented here:

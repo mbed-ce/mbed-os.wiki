@@ -23,6 +23,8 @@ Of course ST-Link cooperate with STM software, for example with STM32CubeProgram
 ## Getting started with NUCLEO on-board ST-LINK/V2-1 and external MCU
 ![Nucleo_ST-Link](https://user-images.githubusercontent.com/23274499/213252617-ae0845ff-c865-4b6f-ad28-1146ae8c0d05.png)
 
+
+
 ### Prepare ST-Link for external MCU:
 * remove two jumpers on CN2 header (marked in orange)
 * remove jumper from PWR header (marked in blue)
@@ -35,16 +37,23 @@ Of course ST-Link cooperate with STM software, for example with STM32CubeProgram
   * pin 5. NRST is pin for resetting MCU and could be connected to same pin on MCU
   * pin 6. SWO is pin for SWO communication and could be connected to same pin on MCU - for more look below
 
+> [!WARNING]
+> For some targets is necessary to remove SLEEP via mbed_app.json file. Without this is not possible to perform the debugging session - `"device_has_remove": ["SLEEP"]`
+
 Choose a variant with which you will deploy your program into target MCU.
 ### Drag & drop
 This method is just for upload and for this method is necessary have the pin 1. of SWD(CN4) VDD_TARGET connected to power source (3v3 max) of target MCU!
 1. just put already compiled binary file into the MSD memory and it is done.
 2. second variant is used via an IDE - [Upload method MBED](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#mbed-usb)
 
-**Notes:**
-* If the pin 1. of SWD(CN4) VDD_TARGET will be not connected to VDD of target MCU, then the USB MSD memory will show low capacity.
-* When MSD memory show your self with low capacity (few KB), then target MCU is not properly connected or powered.
-* For Drag & Drop is not necessary to install any driver under MS Windows. Do not be surprised when your binary will disappear from the memory because the file is consumed after deploy.
+> [!NOTE] 
+> If the pin 1. of SWD(CN4) VDD_TARGET will be not connected to VDD of target MCU, then the USB MSD memory will show low capacity.
+
+> [!NOTE] 
+> When MSD memory show your self with low capacity (few KB), then target MCU is not properly connected or powered.
+
+> [!NOTE]
+> For Drag & Drop is not necessary to install any driver under MS Windows. Do not be surprised when your binary will disappear from the memory because the file is consumed after deploy.
 
 ### SWD
 The SWD allow you Deploy and Debug any code in any connected MCU. Debugging is the most important feature in a programmer's life, so also this part is very important.
@@ -55,8 +64,8 @@ For example:
 
 ![stm32f103c8t6_debug_con](https://user-images.githubusercontent.com/23274499/211671358-7d25dfe6-4ea8-46af-a4c0-ed84c3f10306.png)
 
-**Notes:**
-* For SWD connection between your target and the Debugger is recommended to use wires approximately 10cm long. With longest wires there is a risk about bad and unstable connection (personal experiences with Blackpill).
+> [!NOTE] 
+> For SWD connection between your target and the Debugger is recommended to use wires approximately 10cm long. With longest wires there is a risk about bad and unstable connection (personal experiences with Blackpill).
 
 
 ## Serial debugging with ST-Link
@@ -65,9 +74,11 @@ Default STDIO console is working on regular UART and is used for MbedOS crash re
 
 For that we also need a Serial Terminal on PC side - Puty, Teraterm, Termite, YAT and so on.
 
-**Notes:**
-* Be careful wires between UARTs must be crossed that means RX->TX and TX->RX.
-* Default baud rate in MbedCE is 115200
+> [!NOTE]
+> Be careful wires between UARTs must be crossed that means RX->TX and TX->RX.
+
+> [!NOTE]
+> Default baud rate in MbedCE is 115200
 
 ### SWO
 SWO(Serial Wire Output) via SWO pin on SWD connector could be connected to MCU's SWO pin (look to MCU/board page) for a serial communication over one wire with Serial Wire Viewer. Serial Wire Viewer is part of [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html)
@@ -139,9 +150,11 @@ DFU is Device Firmware Upload over on-chip USB interface. So when you are able t
 6. Press blue button Download
 7. Wait until it is done.
 
-**Notes:**
-* here counts with a chip what has on-chip USB interface!
-* if the USB is not recognized, then try reconnect USB or disconnect peripherals.
+> [!NOTE]
+> here counts with a chip what has on-chip USB interface!
+
+> [!NOTE]
+> if the USB is not recognized, then try reconnect USB or disconnect peripherals.
 
 ## Serial debugging without ST-Link
 If there is not on-board UART to USB convertor or ST-Link then you could use any USB to TTL convertor for example based on FTDI chip or something similar. But if you don't have a UART to USB adapter handy, and you aren't using the USB port in your code, you can also have the board send console output over its own USB port. Just drop the following target overrides into your mbed-app.json:

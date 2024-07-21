@@ -75,5 +75,6 @@ git config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
 git fetch origin
 git checkout master
 git reset --hard origin/master
+git config -f .gitmodules submodule.mbed-os.shallow false
 ```
 That will get you on a master branch that matches master branch on this repo, and you can make commits, PRs, and forks like normal.

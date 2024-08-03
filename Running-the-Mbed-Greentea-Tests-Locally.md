@@ -23,6 +23,8 @@ cmake .. -GNinja -DMBED_TARGET=<your target> -DCMAKE_BUILD_TYPE=Develop -DMBED_B
 Replace `<your serial port>` with the serial port you found in step 1.
 Replace `<your upload method>` with the upload method you wish to use.  The CI runner is integrated with the upload method system, so whatever you select here will get used during the test run.  Note: you can also pass other upload method related options in this command, such as setting the `STM32CUBE_PROBE_SN` to select a specific device.
 
+Note: If you are testing a board with Wi-Fi support, you may also need to set additional variables (`MBED_GREENTEA_WIFI_SECURE_SSID`, `MBED_GREENTEA_WIFI_SECURE_PASSWORD`, and `MBED_GREENTEA_WIFI_SECURE_PROTOCOL`) to pass in your wifi network info.  See [here](https://github.com/mbed-ce/mbed-os/tree/master/connectivity/netsocket/tests/TESTS/netsocket) for details.
+
 6. Run the build:
 ```
 ninja

@@ -170,13 +170,13 @@ We would first have to add information about the board flash to the RP2040 targe
 
 This bank, plus the ones defined in cmsis_mcu_descriptions.json5, would create the following definitions:
 - `MBED_RAM_START=0x20000000`, `MBED_RAM_SIZE=0x40000`, `MBED_RAM_BANK_IRAM1_START=0x20000000`, `MBED_RAM_BANK_IRAM1_SIZE=0x40000` (from the main internal RAM bank)
-- `MBED_RAM1_START=0x20040000`, `MBED_RAM1_SIZE=0x1000`, `MBED_RAM_BANK_SCRATCH_X_START=0x20040000`, `MBED_RAM_BANK_SCRATCH_Y_SIZE=0x1000` (from scratch X)
-- `MBED_RAM2_START=0x20041000`, `MBED_RAM2_SIZE=0x1000`, `MBED_RAM_BANK_SCRATCH_X_START=0x20041000`, `MBED_RAM_BANK_SCRATCH_Y_SIZE=0x1000` (from scratch Y)
+- `MBED_RAM1_START=0x20040000`, `MBED_RAM1_SIZE=0x1000`, `MBED_RAM_BANK_SCRATCH_X_START=0x20040000`, `MBED_RAM_BANK_SCRATCH_X_SIZE=0x1000` (from scratch X)
+- `MBED_RAM2_START=0x20041000`, `MBED_RAM2_SIZE=0x1000`, `MBED_RAM_BANK_SCRATCH_Y_START=0x20041000`, `MBED_RAM_BANK_SCRATCH_Y_SIZE=0x1000` (from scratch Y)
 
 Then, after applying the override, we would get:
 - `MBED_CONFIGURED_RAM_START=0x20000000`, `MBED_CONFIGURED_RAM_SIZE=0x40000`, `MBED_CONFIGURED_RAM_BANK_IRAM1_START=0x20000000`, `MBED_CONFIGURED_RAM_BANK_IRAM1_SIZE=0x40000` (from the main internal RAM bank)
-- `MBED_CONFIGURED_RAM1_START=0x20040000`, `MBED_CONFIGURED_RAM1_SIZE=0x1000`, `MBED_CONFIGURED_RAM_BANK_SCRATCH_X_START=0x20040000`, `MBED_CONFIGURED_RAM_BANK_SCRATCH_Y_SIZE=0x1000` (from scratch X)
-- `MBED_CONFIGURED_RAM2_START=0x20041000`, `MBED_CONFIGURED_RAM2_SIZE=0x1000`, `MBED_CONFIGURED_RAM_BANK_SCRATCH_X_START=0x20041000`, `MBED_CONFIGURED_RAM_BANK_SCRATCH_Y_SIZE=0x1000` (from scratch Y)
+- `MBED_CONFIGURED_RAM1_START=0x20040000`, `MBED_CONFIGURED_RAM1_SIZE=0x1000`, `MBED_CONFIGURED_RAM_BANK_SCRATCH_X_START=0x20040000`, `MBED_CONFIGURED_RAM_BANK_SCRATCH_X_SIZE=0x1000` (from scratch X)
+- `MBED_CONFIGURED_RAM2_START=0x20041000`, `MBED_CONFIGURED_RAM2_SIZE=0x1000`, `MBED_CONFIGURED_RAM_BANK_SCRATCH_Y_START=0x20041000`, `MBED_CONFIGURED_RAM_BANK_SCRATCH_Y_SIZE=0x1000` (from scratch Y)
 - `MBED_CONFIGURED_ROM_START=0x10000000`, `MBED_CONFIGURED_ROM_SIZE=0x200000`, `MBED_CONFIGURED_ROM_BANK_QSPI_FLASH_START=0x10000000`, `MBED_CONFIGURED_ROM_BANK_QSPI_FLASH=0x200000` (from the external QSPI flash)
 
 ## Splitting the Two Cores
@@ -189,7 +189,10 @@ To set up multi-core execution, we would add two new target definitions to Mbed:
             "start": 0x10000000,
             "size": 0x100000, // 1MiB
         },
-        
+        "IRAM1": {
+            "size": 0x20000, // 128kiB
+            "start": 0x20000000,
+        },
     }
 },
 "RP2040_CORE_1": {
@@ -197,14 +200,34 @@ To set up multi-core execution, we would add two new target definitions to Mbed:
         "QSPI_FLASH": {
             "start": 0x10100000,
             "size": 0x100000, // 1MiB
-        }
+        },
+        "IRAM1": {
+            "size": 0x20000, // 128kiB
+            "start": 0x20020000,
+        },
     }
 }
 ```
-
+These overrides split both the RAM and the flash into two regions of equal size using `memory_overrides`.
 
 ## Linker Script
-We coul
+To make use of this memory information, the linker script's definition of the memories would probably end up looking something like this. (see the full file [here](https://github.com/mbed-ce/mbed-os/blob/master/targets/TARGET_RASPBERRYPI/TARGET_RP2040/TOOLCHAIN_GCC_ARM/memmap_default_mbed.ld)
+```
+MEMORY
+{
+    FLASH(rx) : ORIGIN = MBED_CONFIGURED_ROM_START, LENGTH = MBED_CONFIGURED_ROM_SIZE
+    RAM(rwx) : ORIGIN =  MBED_CONFIGURED_RAM_START, LENGTH = MBED_CONFIGURED_RAM_SIZE
+
+    /*
+     * Store stack in one of the two scratch banks.  If building for core 0, use scratch X, otherwise use scratch Y.
+     */
+#if MBED_CONFIGURED_ROM_START == MBED_ROM_START
+    STACK_RAM(rwx) : ORIGIN = MBED_RAM_BANK_SCRATCH_X_START, LENGTH = MBED_RAM_BANK_SCRATCH_X_SIZE
+#else
+    STACK_RAM(rwx) : ORIGIN = MBED_RAM_BANK_SCRATCH_Y_START, LENGTH = MBED_RAM_BANK_SCRATCH_Y_SIZE
+#endif
+}
+```
 
 ### References
 - [1] https://github.com/ARMmbed/mbed-tools/pull/270

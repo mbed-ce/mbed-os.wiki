@@ -67,7 +67,7 @@ Lastly, I'd like to have the configuration script dump this information to a JSO
     1. Note that banks not defined in JSON are also allowed to be overridden.  This is a good way to implement configuration of external memories that are addressable, but are not built into the MCU (and therefore aren't described by the CMSIS mcu descriptions file)
 4. For each bank, a second set of compile definitions will be added including the override information, in the form of `MBED_CONFIGURED_[ROM/RAM][number/name]_[START/SIZE]`.
     1. Note that numbering will be consistent for overridden banks, e.g. `MBED_CONFIGURED_RAM1_START` is guaranteed to refer to the same memory bank as `MBED_RAM1_START`.
-5. A `target_memory_banks.json` file will be written out in the build directory, containing information about each memory bank any overrides (see below for format).
+5. A `target_memory_banks.json` file will be written out in the build directory, containing information about each memory bank and any overrides.
 
 NOTE: Separate, but related, functionality is the ability to select *which* memory banks a target executes out of (e.g. specifying if data and/or stack is stored in external or internal RAM).  Currently, this API only allows restricting the size that the application uses in each memory bank.  Selection of which memory banks to use for what currently must be done with target-specific options that affect the linker script and/or startup code, and I don't have plans to change this at present.
 
@@ -182,7 +182,7 @@ Then, after applying the override, we would get:
 ## Splitting the Two Cores
 To set up multi-core execution, we would add two new target definitions to Mbed:
 
-```json
+```js
 "RP2040_CORE_0": {
     "memory_overrides:" {
         "QSPI_FLASH": {
@@ -211,7 +211,7 @@ To set up multi-core execution, we would add two new target definitions to Mbed:
 These overrides split both the RAM and the flash into two regions of equal size using `memory_overrides`.
 
 ## Linker Script
-To make use of this memory information, the linker script's definition of the memories would probably end up looking something like this. (see the full file [here](https://github.com/mbed-ce/mbed-os/blob/master/targets/TARGET_RASPBERRYPI/TARGET_RP2040/TOOLCHAIN_GCC_ARM/memmap_default_mbed.ld)
+To make use of this memory information, the linker script's definition of the memories would probably end up looking something like this. (see the current version of the file [here](https://github.com/mbed-ce/mbed-os/blob/master/targets/TARGET_RASPBERRYPI/TARGET_RP2040/TOOLCHAIN_GCC_ARM/memmap_default_mbed.ld))
 ```
 MEMORY
 {
@@ -228,6 +228,8 @@ MEMORY
 #endif
 }
 ```
+
+This linker script uses several of the new features being added here, including the ability to refer to specific banks by name and the distinction between hardware values and configured values (here used to determine if we are building for core 0 or core 1).  Functionality like this isn't possible to add to Mbed without this proposal!
 
 ### References
 - [1] https://github.com/ARMmbed/mbed-tools/pull/270

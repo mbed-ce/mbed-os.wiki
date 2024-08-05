@@ -26,7 +26,7 @@ The Memory Bank Information feature will provide information about the available
 As people with experience with Mbed CLI 1 may remember, Mbed OS actually used to have a feature somewhat similar to this.  Mbed CLI 1 had behavior where it would read the CMSIS MCU description file, list out the memory banks as #defines, and then add those to the build.  However, this feature was... flawed, for several reasons:
 - It was not very well documented, making it a bit of a mystery where the memory bank defines came from.  Like, by default, they came out of the CMSIS MCU descriptions file, but they could also be overridden via undocumented mbed_app.json/targets.json options.
 - It didn't preserve the names of memory banks, losing out on potentially useful information (e.g. which of the memory banks is DTCM and which is general RAM)
-- It was unclear to users and developers if it was supposed to declare the memory *that exists* on a target, or the memory *that Mbed should be using*. (as in, for splitting up RAM and flash to share with a bootloader or another core). In practice, this led to different people using it in different ways.
+- It was unclear to users and developers if it was supposed to declare the memory *that exists* on a target, or the memory *that Mbed should be using*. (as in, for splitting up RAM and flash to share with a bootloader or another core). In practice, this led to different people and targets using it in different ways.
 
 ## 2.1 Prior Behavior
 As far as I can tell, the only real place that the Mbed CLI 1 behavior was documented was in the pull request [4] and the issue [3], and by the code itself ([here](https://github.com/ARMmbed/mbed-os/blob/20340d79413b73a59bf6d2034d5e1d7fc19f9889/tools/toolchains/mbed_toolchain.py#L901) and [here](https://github.com/ARMmbed/mbed-os/blob/20340d79413b73a59bf6d2034d5e1d7fc19f9889/tools/config/__init__.py#L716)).
@@ -230,6 +230,32 @@ MEMORY
 ```
 
 This linker script uses several of the new features being added here, including the ability to refer to specific banks by name and the distinction between hardware values and configured values (here used to determine if we are building for core 0 or core 1).  Functionality like this isn't possible to add to Mbed without this proposal!
+
+# 5. Conclusion
+I believe that adding memory bank information in this manner would be a huge step forward for Mbed OS development.  It would unlock several new features, including, but not limited to, less janky multicore support, easier configuration for custom targets, MCUboot support, and better memory usage reporting.  Perhaps the biggest step forward of all would be to the way we write linker scripts: Currently, they are almost always specific to one CPU part number, meaning that they are a huge pain to make changes to and can very easily get out of sync.  However, with the more detailed information provided by this proposal, it should be possible to create linker scripts that can cover a wide range of devices, and can even support newly added devices without changes!  I'm really looking forward to how much cleaner this will make the low levels of Mbed.
+
+To be honest, the only real sacrifice being made with this design is backward compatibility: there isn't really a way for this design to support old style memory definitions directly in targets.json (e.g. [this kind](https://github.com/mbed-ce/mbed-os/blob/c1e3c86a4da19aa580a537d399da6381d97641c5/targets/targets.json5#L3693)), and they will have to be updated.  
+
+# Appendix: Updating Existing Code
+## JSON files
+mbed_app.json and targets.json entries that use the old properties to try and override memory banks will have to be updated to the new format given above.
+## cmsis_nvic.h files
+Lots of these currently look like this:
+```cpp
+#if !defined(MBED_RAM_START)
+#define MBED_RAM_START  0x20000000
+#endif
+
+#if !defined(MBED_RAM_SIZE)
+#define MBED_RAM_SIZE  (256*1024)
+#endif
+```
+I believe these type of defines were meant to be a backup in case the memory bank information from the build system wasn't available.  And that backup got used up until now with Mbed CE!  However, once this proposal is implemented, this code will go back to being unused, and can even be removed if needed.
+
+## Linker scripts
+Linker scripts will not need any updates right away, but they should gradually be migrated to use the new style named defines (e.g. `MBED_RAM_BANK_IRAM1_START`) instead of hardcoding addresses.  That way, even if the memory banks have different sizes/addresses on different devices, the linker script will still work.
+
+Worth noting that the decision on whether to use the configured addresses and sizes or the physical ones is basically up to the linker script author.  In most cases, one should try to use the configured addrs and sizes, especially for the main flash and RAM banks.  This will provide the best experience when using the bootloader, which basically works by installing itself at the start of the main flash bank, then shifting the application backward and reducing its size to compensate.  However, there are times when it doesn't really make sense to make the size of a memory bank configurable, e.g. when there is a boot header that needs to live at a specific address or when there's a 3rd party blob that needs to be copied into a specific section (such as Nordic SoftDevice).  So, it is up to the script author's judgement here, and I have no doubt that we will refine this guidance further as we move closer to implementing bootloader support and other more advanced functionality.
 
 ### References
 - [1] https://github.com/ARMmbed/mbed-tools/pull/270

@@ -63,7 +63,7 @@ Lastly, I'd like to have the configuration script dump this information to a JSO
 3. For each bank, compile definitions will be added, in the form of `MBED_[ROM/RAM][[number]/_BANK_name]_[START/SIZE]`.
     1. For legacy compatibility, "number" in the above definition starts as empty string for the zeroth bank, then increments to 1, 2, etc.
     2. Per the CMSIS spec, if there's a bank with `default = true`, it will become the "bank 0" of that type, e.g. MBED_RAM_START/MBED_ROM_START.  Otherwise, the first listed bank in the MCU description will become bank 0.
-4. Overrides, given through a `memory_bank_overrides` section in the targets JSON, are also processed.
+4. Overrides, given through a `memory_bank_config` section in the targets JSON, are also processed.
     1. Note that banks not defined in JSON are also allowed to be overridden.  This is a good way to implement configuration of external memories that are addressable, but are not built into the MCU (and therefore aren't described by the CMSIS mcu descriptions file)
 4. For each bank, a second set of compile definitions will be added including the override information, in the form of `MBED_CONFIGURED_[ROM/RAM][number/name]_[START/SIZE]`.
     1. Note that numbering will be consistent for overridden banks, e.g. `MBED_CONFIGURED_RAM1_START` is guaranteed to refer to the same memory bank as `MBED_RAM1_START`.
@@ -184,7 +184,7 @@ To set up multi-core execution, we would add two new target definitions to Mbed:
 
 ```js
 "RP2040_CORE_0": {
-    "memory_bank_overrides:" {
+    "memory_bank_config:" {
         "QSPI_FLASH": {
             "start": 0x10000000,
             "size": 0x100000, // 1MiB
@@ -196,7 +196,7 @@ To set up multi-core execution, we would add two new target definitions to Mbed:
     }
 },
 "RP2040_CORE_1": {
-    "memory_bank_overrides:" {
+    "memory_bank_config:" {
         "QSPI_FLASH": {
             "start": 0x10100000,
             "size": 0x100000, // 1MiB

@@ -1,7 +1,19 @@
 # STM32H7 Family of MCUs
 Since its launch in 2017, the STM32H7 family has risen to an impressive level of popularity.  As they boast high clock rates and powerful peripherals, yet are still reasonably simple to integrate into a PCB design, there's a lot to love on these chips!  Mbed OS currently supports a number of STM32H7 MCUs, and this page will provide comparisons of each and some background information.
 
-
+## MCU Table
+| MCU                     | Mbed Target(s)                                                                | Auxilliary M4 Core | TCM RAM | Other RAM | Core Clock (Overdrive/Standard) | AHB Clock (Overdrive/Standard) |
+|-------------------------|-------------------------------------------------------------------------------|--------------------|---------|-----------|---------------------------------|--------------------------------|
+| STM32H743xI STM32H753xI | NUCLEO_H743ZI2                                                                |                    |         |           | 480MHz/400MHz                   | 240MHz/200MHz                  |
+| STM32H723xG             | NUCLEO_H723ZG                                                                 |                    |         |           | 550MHz/400MHz                   | 275MHz/200MHz                  |
+| STM32H725xE             | WIO_H725AE                                                                    |                    |         |           | 550MHz/400MHz                   | 275MHz/200MHz                  |
+| STM32H735xG             |                                                                               |                    |         |           | 550MHz/400MHz                   | 275MHz/200MHz                  |
+| STM32H745xI             | NUCLEO_H745ZI_Q_CM7 NUCLEO_H745ZI_Q_CM4                                       | Yes                |         |           | 480MHz/400MHz                   | 240MHz/200MHz                  |
+| STM32H747xI             | DISCO_H747I_CM7 DISCO_H747I_CM4 ARDUINO_PORTENTA_H7_M7 ARDUINO_PORTENTA_H7_M4 | Yes                |         |           | 480MHz/400MHz                   | 240MHz/200MHz                  |
+| STM32H750xB             |                                                                               |                    |         |           | 280MHz/200MHz                   | 280MHz/200MHz                  |
+| STM32H7A3xI STM32H7B3xI | NUCLEO_H7A3ZI_Q                                                               |                    |         |           | 280MHz/200MHz                   | 280MHz/200MHz                  |
+|                         |                                                                               |                    |         |           |                                 |                                |
+|                         |                                                                               |                    |         |           |                                 |                                |
 
 
 

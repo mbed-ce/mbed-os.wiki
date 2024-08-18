@@ -13,17 +13,21 @@ Each sub-family has generally the same configuration, the only differences withi
 
 * Overdrive (also known as VOS0) is an overclock mode that increases CPU speed but does not work over the full temperature range, does not work with some power configurations, and is not recommended for safety related applications.
 
-## MCUs and Mbed Targets
-| MCU                        | Mbed Target(s) | Auxilliary M4 Core | TCM RAM                 | Other RAM                                                             | Flash                               | Core Clock (Overdrive*/Standard) | AHB Clock (Overdrive/Standard) |
-|----------------------------|----------------------------------------------------------------------------------------|--------------------|-------------------------|-----------------------------------------------------------------------|-------------------------------------|---------------------------------|--------------------------------|
-| STM32H723xG|NUCLEO_H723ZG||**64kiB** ITCM (+192kiB that can be remapped from SRAM_D1), **128kiB** DTCM|**320kiB** SRAM_D1 **32kiB** SRAM_D2 **16kiB** SRAM_D3 **4kiB** Backup SRAM|1MiB, clocked at 70MHz| 550MHz/400MHz | 275MHz/200MHz |
-| STM32H725xE                | WIO_H725AE||**64kiB** ITCM (+192kiB that can be remapped from SRAM_D1), **128kiB** DTCM|**320kiB** SRAM_D1 **32kiB** SRAM_D2 **16kiB** SRAM_D3 **4kiB** Backup SRAM|512kiB, clocked at 70MHz|550MHz/400MHz                   | 275MHz/200MHz                  |
-| STM32H735xG                |||**64kiB** ITCM (+192kiB that can be remapped from SRAM_D1), **128kiB** DTCM|**320kiB** SRAM_D1 **32kiB** SRAM_D2 **16kiB** SRAM_D3 **4kiB** Backup SRAM|2MiB, clocked at 70MHz|550MHz/400MHz                   | 275MHz/200MHz                  |
-| STM32H743xI<br>STM32H753xI | NUCLEO_H743ZI2|| **64kiB** ITCM, **128kiB** DTCM | **512kiB** SRAM_D1 **288kiB** SRAM_D2 **64kiB** SRAM_D3 **4kiB** Backup SRAM | 2MiB in two banks, clocked at 70MHz | 480MHz/400MHz                   | 240MHz/200MHz                  |
-| STM32H745xI                | NUCLEO_H745ZI_Q_CM7<br>NUCLEO_H745ZI_Q_CM4| Yes|**64kiB** ITCM, **128kiB** DTCM|**512kiB** SRAM_D1 **288kiB** SRAM_D2 **64kiB** SRAM_D3 **4kiB** Backup SRAM|2MiB in two banks, clocked at 70MHz| 480MHz/400MHz                   | 240MHz/200MHz                  |
-| STM32H747xI                | DISCO_H747I_CM7<br>DISCO_H747I_CM4<br>ARDUINO_PORTENTA_H7_M7<br>ARDUINO_PORTENTA_H7_M4 | Yes |**64kiB** ITCM, **128kiB** DTCM|**512kiB** SRAM_D1 **288kiB** SRAM_D2 **64kiB** SRAM_D3 **4kiB** Backup SRAM|2MiB in two banks, clocked at 70MHz| 480MHz/400MHz | 240MHz/200MHz                  |
-| STM32H750xB                |                                                                                        |                    |                         |                                                                       |                                     | 280MHz/200MHz                   | 280MHz/200MHz                  |
-| STM32H7A3xI<br>STM32H7B3xI | NUCLEO_H7A3ZI_Q                                                                        |                    |                         |                                                                       |                                     | 280MHz/200MHz                   | 280MHz/200MHz                  |
+## Specific MCUs
+Note that flash memory amounts vary by part number so I'll also list them below.
+
+|MCU|Sub-Family|Mbed Target(s) Using This MCU|Onboard Flash Memory|
+|---|----------|-----------------------------|-----|
+|STM32H723xG|STM32H72x Family|NUCLEO_H723ZG|1MiB|
+|STM32H725xE|STM32H72x Family|WIO_H725AE|512kiB|
+|STM32H735xG|STM32H72x Family||1MiB|
+|STM32H743xI|STM32H743 Family|NUCLEO_H743ZI2|2MiB in two banks|
+|STM32H753xI|STM32H743 Family||2MiB in two banks|
+|STM32H750xB|STM32H743 Family||128kiB|
+|STM32H745xI|STM32H745/47 Family|NUCLEO_H745ZI_Q_CM7, NUCLEO_H745ZI_Q_CM4|2MiB in two banks|
+|STM32H747xI|STM32H745/47 Family|DISCO_H747I_CM7, DISCO_H747I_CM4, ARDUINO_PORTENTA_H7_M7, ARDUINO_PORTENTA_H7_M4|2MiB in two banks|
+|STM32H7A3xI|STM32H7Ax Family|NUCLEO_H7A3ZI_Q|2MiB in two banks|
+|STM32H7B3xI|STM32H7Ax Family||2MiB in two banks|
 
 ### Comparison vs MIMXRT Family
 The STM32H7 can be seen as a direct competitor to NXP's MIMXRT family of devices (e.g. the [MIMXRT105x](https://github.com/mbed-ce/mbed-os/wiki/MCU-Info-Page:-MIMXRT105x-and-106x)).  Both MCUs hit some of the highest clock rates available in Cortex-M microprocessors, and both are to some extent the flagship line from their respective companies.  Having used MCUs from both families quite a bit, I'd say that I'm in a good position to compare them.

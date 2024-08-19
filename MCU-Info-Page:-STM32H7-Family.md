@@ -78,7 +78,7 @@ If you make a custom board with the STM32H7 and wish to change around the clocki
   }
 ```
 
-Note that Mbed CE has refactored the clock configuration for STM32H7 MCUs (and we hope to do this for other STMicro MCUs as well).  You can now use *any HSE crystal frequency between 2 and 50MHz*, so long as the frequency is divisible by either 2MHz or 5MHz.
+Note that Mbed CE has refactored the clock configuration for STM32H7 MCUs (and we hope to do this for other STMicro MCUs as well).  You can now use *any HSE crystal frequency between 2 and 50MHz*, so long as the frequency is divisible by either 2MHz or 5MHz.  Modifying Mbed source files is no longer required to change the HSE frequency!
 
 ## Other Info
 ### Comparison vs MIMXRT Family

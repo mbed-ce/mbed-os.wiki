@@ -50,6 +50,8 @@ For more detailed information on the domain system, refer to [the AN5557 app not
 ### Cortex-M4 Coprocessor
 The STM32H745/47 family of MCUs contain two cores: a primary Cortex-M7 core and a secondary Cortex-M4 core.  Though there are multiple ways to configure this, Mbed generally has the Cortex-M7 and M4 cores run from the first and second banks of flash, respectively.  Since each flash bank can be loaded independently, building and flashing code for a dual core MCU is basically like building and flashing code for two different MCUs, except that they are inside the same chip.  Each MCU uses its own section of flash and its own RAM banks, so they are almost totally independent from one another.
 
+As far as I'm aware, communication between the cores is... something that Mbed has not really hashed out yet.
+
 ### Multiple DMAs
 STM32H7 chips actually have *four* different DMA controllers:
 - The general purpose DMA controllers (DMA1 and DMA2).  These are used for basic transfers (copy x amount of bytes between memory and a peripheral) and more advanced looping/double buffered transfers

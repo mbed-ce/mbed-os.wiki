@@ -11,9 +11,9 @@ Each sub-family has generally the same configuration, the only differences withi
 | STM32H745/47 Family | STM32H745xI STM32H747xI | Yes |**64kiB** ITCM, **128kiB** DTCM|**512kiB** SRAM_D1 **288kiB** SRAM_D2 **64kiB** SRAM_D3 **4kiB** Backup SRAM|480MHz/400MHz| 240MHz/200MHz|
 | STM32H7Ax Family | STM32H7A3xI STM32H7B3xI ||**64kiB** ITCM, **128kiB** DTCM|**1MiB** AXI SRAM, **128kiB** AHB SRAM **32kiB** SRD SRAM **4kiB** Backup SRAM|280MHz/200MHz                   | 280MHz/200MHz                  |
 
-* TCM (Tightly Coupled Memory) RAM is memory that runs at the same speed as the core and will be faster than other RAM for code and data access.  As the TCM is relatively small, Mbed doesn't make much use of it by default, but advanced users can speed up their programs by relocating commonly used data and code into TCM.
+*TCM (Tightly Coupled Memory) RAM is memory that runs at the same speed as the core and will be faster than other RAM for code and data access.  As the TCM is relatively small, Mbed doesn't make much use of it by default, but advanced users can speed up their programs by relocating commonly used data and code into TCM.
 
-** Overdrive (also known as VOS0) is an overclock mode that increases CPU speed but does not work over the full temperature range, does not work with some power configurations, and is not recommended for safety related applications.
+**Overdrive (also known as VOS0) is an overclock mode that increases CPU speed but does not work over the full temperature range, does not work with some power configurations, and is not recommended for safety related applications.
 
 ## Specific MCUs
 Note that flash memory amounts vary by part number so I'll also list them below.  Also note that lots more part numbers exist for each of these MCU families, it's just that these are the only ones explicitly supported by Mbed at present.

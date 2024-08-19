@@ -53,8 +53,11 @@ The STM32H745/47 family of MCUs contain two cores: a primary Cortex-M7 core and 
 ### Multiple DMAs
 STM32H7 chips actually have *four* different DMA controllers:
 - The general purpose DMA controllers (DMA1 and DMA2).  These are used for basic transfers (copy x amount of bytes between memory and a peripheral) and more advanced looping/double buffered transfers
-- 
+- The Master DMA (MDMA).  This DMA is designed for copying data around within the D1 domain and for copying data produced by a DMA1/DMA2 request into the D1 domain.  Of note is that this is the *only* DMA that has access to the ITCM and DTCM memory -- other DMAs cannot access it at all.
+- DMA2D, which is a graphics specific DMA designed for copying and manipulating bitmaps
+- Basic DMA (BDMA).  This DMA is pretty similar to DMA1 and DMA2 (I did not spot any major differences in my cursory read through) except that it lives in the D3 domain and can only access peripherals and memory in that domain.
 
+## Other Info
 ### Comparison vs MIMXRT Family
 The STM32H7 can be seen as a direct competitor to NXP's MIMXRT family of devices (e.g. the [MIMXRT105x](https://github.com/mbed-ce/mbed-os/wiki/MCU-Info-Page:-MIMXRT105x-and-106x)).  Both MCUs hit some of the highest clock rates available in Cortex-M microprocessors, and both are to some extent the flagship line from their respective companies.  Having used MCUs from both families quite a bit, I'd say that I'm in a good position to compare them.
 

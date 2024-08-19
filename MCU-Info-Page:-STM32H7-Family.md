@@ -59,6 +59,27 @@ STM32H7 chips actually have *four* different DMA controllers:
 - DMA2D, which is a graphics specific DMA designed for copying and manipulating bitmaps
 - Basic DMA (BDMA).  This DMA is pretty similar to DMA1 and DMA2 (I did not spot any major differences in my cursory read through) except that it lives in the D3 domain and can only access peripherals and memory in that domain.
 
+## Clocking
+STM32H7 chips feature an internal oscillator accurate to approx. +-1%, as well as connections for an external high speed oscillator (HSE) and a low speed 32.768kHz oscillator (LSE).  The LSE is used for some functionality like the low power ticker and the LPUART, but you can also disable the LSE and use the internal 32kHz oscillator instead.
+
+If you make a custom board with the STM32H7 and wish to change around the clocking, you could create an [alias-only custom target](https://github.com/mbed-ce/mbed-ce-custom-targets) with a JSON file like:
+```js
+  "MY_CUSTOM_TARGET ": {
+    "inherits": ["NUCLEO_H743ZI2"],
+    "overrides": {
+      "clock_source": "USE_PLL_HSE_EXTC", // USE_PLL_HSE_EXTC = external CMOS oscillator, USE_PLL_HSE_XTAL = external crystal, USE_PLL_HSI = internal 64MHz oscillator
+      "hse_value": "25000000", // Frequency in Hz of the external crystal / oscillator
+      "lse_available": true, // Change to false if you do not have an LSE
+
+      // Optional, increase LSE drive strength if your LSE crystal is not starting reliably.
+      // See mbed-os/targets/TARGET_STM/README.md for details
+      // "lse_drive_load_level": "RCC_LSEDRIVE_HIGH"
+    }
+  }
+```
+
+Note that Mbed CE has refactored the clock configuration for STM32H7 MCUs (and we hope to do this for other STMicro MCUs as well).  You can now use *any HSE crystal frequency between 2 and 50MHz*, so long as the frequency is divisible by either 2MHz or 5MHz.
+
 ## Other Info
 ### Comparison vs MIMXRT Family
 The STM32H7 can be seen as a direct competitor to NXP's MIMXRT family of devices (e.g. the [MIMXRT105x](https://github.com/mbed-ce/mbed-os/wiki/MCU-Info-Page:-MIMXRT105x-and-106x)).  Both MCUs hit some of the highest clock rates available in Cortex-M microprocessors, and both are to some extent the flagship line from their respective companies.  Having used MCUs from both families quite a bit, I'd say that I'm in a good position to compare them.

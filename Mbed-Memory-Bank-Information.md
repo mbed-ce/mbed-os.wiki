@@ -51,7 +51,7 @@ The Mbed CLI 1 behavior *mostly* made sense. However, I'd like to make three cha
 
 First of all, Mbed CLI 1 threw away the names of the memory banks, instead putting them in a relatively arbitrary order.  These bank names are valuable information, as, within a target family, it's very useful to have a standardized way to know which bank is DTCM, which is ITCM, which is backup SRAM, etc.  In the new system, I would like to still provide the old-style numbered definitions, but also provide named definitions, based on the name of each bank in the CMSIS MCU descriptions.  This will be much more useful for target code and linker scripts that wants to identify specific banks of memory.
 
-The second change is, the old system made it rather unclear whether variables like mbed_rom_start/size and mbed_ram_start/size represented the entire physical memory on the device, or a specific area of RAM that the application was supposed to use. I'd like to resolve that ambiguity. In Mbed CE, we will define that mbed_rom_start/size and mbed_ram_start/size always represent the memory banks available on the device, regardless of what Mbed is configured to use.  These attributes can *only* be populated through cmsis_mcu_descriptions.json; they cannot be overridden.  In exchange, we will add new targets.json/mbed_app.json attributes which can be used to override the start address and/or size of a named memory bank.
+The second change is, the old system made it rather unclear whether attributes like mbed_rom_start/size and mbed_ram_start/size represented the entire physical memory on the device, or a specific area of RAM that the application was supposed to use. I'd like to resolve that ambiguity. In Mbed CE, we will define that mbed_rom_start/size and mbed_ram_start/size always represent the memory banks available on the device, regardless of what Mbed is configured to use.  These attributes can be populated through cmsis_mcu_descriptions.json or the target JSON but should not be overridden.  In exchange, we will add new targets.json/mbed_app.json attributes which can be used to override the start address and/or size of a named memory bank.
 
 The configured bank addresses and sizes shall be exposed to the application through a new set of defines, similar to the original names but with `CONFIGURED` in their names.  This allows application code to decide for itself whether it wants the actual physical sizes of the memories (e.g. FlashIAPBlockDevice) or the configured sizes (e.g. Mbed Stats).
 
@@ -253,7 +253,36 @@ Lots of these currently look like this:
 I believe these type of defines were meant to be a backup in case the memory bank information from the build system wasn't available.  And that backup got used up until now with Mbed CE!  However, once this proposal is implemented, this code will go back to being unused, and can even be removed if needed.
 
 ## Linker scripts
-Linker scripts will not need any updates right away, but they should gradually be migrated to use the new style named defines (e.g. `MBED_RAM_BANK_IRAM1_START`) instead of hardcoding addresses.  That way, even if the memory banks end up having different sizes/addresses on different devices, the linker script will still work, and linker scripts for multiple targets can be combined.
+Linker scripts will not need any updates right away, except for those that were relying on MBED_ROM_START/MBED_RAM_START/etc as a way to access overridden memory attributes from the JSON definition.  These will be updated as part of the memory bank info PR.
+
+All linker scripts should gradually be migrated to use the new style named defines (e.g. `MBED_RAM_BANK_IRAM1_START`) instead of hardcoding addresses.  That way, even if the memory banks end up having different sizes/addresses on different devices, the linker script will still work, and linker scripts for multiple targets can be combined.
+
+There are also lots of linker scripts that use `MBED_APP_START`/`MBED_APP_SIZE` like so:
+```cpp
+#if !defined(MBED_APP_START)
+   #define MBED_APP_START 0x00010000
+#endif
+
+#if !defined(MBED_APP_SIZE)
+   #define MBED_APP_SIZE 0x00070000
+#endif
+
+MEMORY
+{
+    FLASH (rx) : ORIGIN = MBED_APP_START, LENGTH = MBED_APP_SIZE
+    RAM  (rwx) : ORIGIN = 0x20000000, LENGTH = 0x00028000
+}
+```
+These defines used to be defined by the old code when the bootloader was in use to relocate the application in flash.  However, MBED_APP_START is not defined by the new configuration system, and in most cases the `MBED_CONFIGURED_ROM_BANK_xxx_START/SIZE` defines should be used instead.
+
+Linker scripts that are set up like won't break immediately, but it will prevent the flash and RAM size of the target from being configured.  Code like the above should be changed to something like
+```
+MEMORY
+{
+    FLASH (rx) : ORIGIN = MBED_CONFIGURED_ROM_BANK_IROM1_START, LENGTH = MBED_CONFIGURED_ROM_BANK_IROM1_SIZE
+    RAM  (rwx) : ORIGIN = MBED_CONFIGURED_RAM_BANK_IRAM1_START, LENGTH = MBED_CONFIGURED_RAM_BANK_IRAM1_SIZE
+}
+```
 
 Worth noting that the decision on whether to use the configured addresses and sizes or the physical ones is basically up to the linker script author.  In most cases, one should try to use the configured addrs and sizes, especially for the main flash and RAM banks.  This will provide the best experience when using the bootloader, which basically works by installing itself at the start of the main flash bank, then shifting the application backward and reducing its size to compensate.  However, there are times when it doesn't really make sense to make the size of a memory bank configurable, e.g. when there is a boot header that needs to live at a specific address or when there's a 3rd party blob that needs to be copied into a specific section (such as Nordic SoftDevice).  So, it is up to the script author's judgement here, and I have no doubt that we will refine this guidance further as we move closer to implementing bootloader support and other more advanced functionality.
 

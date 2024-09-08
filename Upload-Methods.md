@@ -163,6 +163,12 @@ Whether the OpenOCD upload method can be activated.
 
 This config option specifies all OpenOCD commands needed to configure the program for your target processor.  At minimum, this should include loading an interface config file and a target config file.  Since these options may need to access scripts in the OpenOCD install dir, CMake provides the variable `OpenOCD_SCRIPT_DIR` which will resolve to the scripts directory of OpenOCD on the current machine.
 
+> OPENOCD_VERSION_RANGE
+
+**Type:** String (CMake version range)
+
+Acceptable version range of OpenOCD.  This may be a single version (e.g. "0.12"), in which case it is treated as a minimum, or a versionMin...<versionMax constraint, e.g. "0.12...<0.13", to accept any 0.12.x version but not 0.13 or higher.
+
 ### Options:
 
 > OPENOCD_ADAPTER_SERIAL

@@ -7,7 +7,7 @@ This page explains how to set up ARM GCC and other tools on your computer so tha
 
 ![ARM toolchain installer](https://user-images.githubusercontent.com/2099358/188507266-77fd7b82-3dc5-4949-a806-419211d91a13.png)
 
-4. If you don't already have it, install [Git](https://git-scm.com/).
+4. If you don't already have it, install [Git](https://git-scm.com/). It is important for work with Github repos - creating, importing or cloning of projects and libraries.
 
 5. If you don't already have it, install [Python 3](https://www.python.org/downloads/) so that you can run python from the command line.  Note: Windows Store version not recommended.  To make sure Python gets installed correctly, follow the install process below:
 

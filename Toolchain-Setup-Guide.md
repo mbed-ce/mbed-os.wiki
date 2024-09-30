@@ -7,7 +7,9 @@ This page explains how to set up ARM GCC and other tools on your computer so tha
 
 ![ARM toolchain installer](https://user-images.githubusercontent.com/2099358/188507266-77fd7b82-3dc5-4949-a806-419211d91a13.png)
 
-4. If you don't already have it, install [Python 3](https://www.python.org/downloads/) so that you can run python from the command line.  Note: Windows Store version not recommended.  To make sure Python gets installed correctly, follow the install process below:
+4. If you don't already have it, install [Git](https://git-scm.com/).
+
+5. If you don't already have it, install [Python 3](https://www.python.org/downloads/) so that you can run python from the command line.  Note: Windows Store version not recommended.  To make sure Python gets installed correctly, follow the install process below:
 
 On the first screen, select the "Add Python 3.x to PATH" checkbox, then click "Customize installation"
 ![Python installer screen 1](https://user-images.githubusercontent.com/2099358/188504261-450ebf3a-7cdf-46ae-a2f9-4e071e0b9b2f.png)
@@ -20,9 +22,8 @@ On the third screen, check "Install for all users".  Also, make sure "Add Python
   
 ![Python installer screen 3](https://user-images.githubusercontent.com/2099358/188504519-e1d2e035-7727-4a85-9f9b-91c01d119a77.png)
 
-The installer should now run and complete.
-    
-5. Reboot your machine so that the changes to your PATH are applied.
+The installer should now run and complete.  
+6. Reboot your machine so that the changes to your PATH are applied.
 
 The toolchain should now be set up!
 

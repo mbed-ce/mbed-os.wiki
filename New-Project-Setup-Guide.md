@@ -21,7 +21,7 @@ This page will walk you through the process of setting up a totally blank projec
        }
    ```
 
-6. Create an empty program, Create a file called `main.cpp`:
+6. Create a file called `main.cpp` as empty program:
    ```cpp
    #include "mbed.h"
 

@@ -60,7 +60,7 @@ This page will show you [how to setting up the VS Code](https://github.com/mbed-
     "cmake.buildDirectory": "${workspaceFolder}/build/${variant:board}-${variant:buildType}",
    ```
 
-2. Run VS code and go to File > Open Folder, and browse to the root directory of the Mbed project
+2. Run VS Code and go to File > Open Folder, and browse to the root directory of the Mbed project
 3. Click Yes to the trust dialog
 
    ![image](https://user-images.githubusercontent.com/2099358/187103861-db95c0e7-0ecc-487c-bd4b-e0eee3d584fe.png)

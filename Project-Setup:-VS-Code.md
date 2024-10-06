@@ -40,7 +40,8 @@ This page will show you [how to setting up the VS Code](https://github.com/mbed-
          long: Optimize generated code
          buildType: Release
    board:
-     # Fill your Mbed target name
+     # Fill name of your targer which has to corespond to
+     # target name in targets.json5 file or custom_targets.json5 in case of custom target.
      # For simplified just replace every occurrence of YOUR_MBED_TARGET with Mbed target name. 
      # For example LPC1768 or NUCLEO_L452RE
      default: YOUR_MBED_TARGET # default variant (choose) from bellow

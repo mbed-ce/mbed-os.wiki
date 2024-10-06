@@ -1,45 +1,27 @@
-This page will walk you through the process of setting up a totally blank project that uses Mbed CE.  Note that this already assumes you have the [development environment set up](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide).
+This page will walk you through the process of setting up a totally blank project that uses Mbed CE.
+> [!IMPORTANT]  
+> This already assumes you have the development environment set up - [Toolchain-Setup-Guide](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide).
 
-Note that as an alternative to this process, you may clone and modify the [hello world project](https://github.com/mbed-ce/mbed-ce-hello-world) as well!
+> [!NOTE]  
+> As an alternative to this process, you may clone and modify the [Hello world project](https://github.com/mbed-ce/mbed-ce-hello-world) as well!
 
 1. In your project folder, create an empty Git repo: `git init`
 2. Optional: Add in a [basic gitignore file](https://github.com/mbed-ce/mbed-ce-hello-world/blob/master/.gitignore)
 3. Add Mbed OS as a submodule: `git submodule add --depth 1 https://github.com/mbed-ce/mbed-os.git mbed-os`
 4. Make sure that only the most recent commit of Mbed OS is cloned: `git config -f .gitmodules submodule.mbed-os.shallow true`. This step is optional for contributors and can be reverted by [this ](https://github.com/mbed-ce/mbed-os/wiki/New-Project-Setup-Guide#note-converting-the-mbed-os-submodule).
-5. Create a file called `mbed_app.json5` in the project root directory with the following content:
+5. Create a file called `mbed_app.json5` (This file is used to configure various Mbed settings for your application.) in the project root directory with the following content:
 ```json
-{
-    "target_overrides": {
-        "*": {
-            "platform.stdio-baud-rate": 115200,
-            "platform.stdio-buffered-serial": 1
+    {
+        "target_overrides": {
+            "*": {
+                "platform.stdio-baud-rate": 115200,
+                "platform.stdio-buffered-serial": 1
+            }
         }
     }
-}
 ```
-This file is used to configure various Mbed settings for your application.
 
-6. Create a basic CMakeLists.txt:
-```cmake
-cmake_minimum_required(VERSION 3.19)
-cmake_policy(VERSION 3.19)
-
-# Initialize Mbed OS build system. 
-# Note: This block must be before the include of app.cmake
-set(MBED_APP_JSON_PATH mbed_app.json5)
-
-# If you have a custom target, add its subdirectories and upload method configs here.
-
-include(mbed-os/tools/cmake/app.cmake)
-add_subdirectory(mbed-os)
-
-project(MyMbedApp)
-
-# add subdirectories and build targets here
-
-mbed_finalize_build()
-```
-7. Create an empty program, MyProgram.cpp:
+ 6. Create an empty program, Create a file called `main.cpp`:
 ```cpp
 #include "mbed.h"
 
@@ -52,15 +34,31 @@ int main()
 	return 0;
 }
 ```
-8. Create build rules for your program by adding this to your CMakeLists just before the end:
-```cmake
-add_executable(MyProgram MyProgram.cpp)
-target_link_libraries(MyProgram mbed-os) # Can also link to mbed-baremetal here
-mbed_set_post_build(MyProgram)
-```
-Note: Unlike Mbed OS 6, Mbed CE lets you create multiple executables, as well as STATIC and OBJECT libraries, in one CMake project.
 
-However, if you create library targets, make sure to link them to `mbed-core-flags`, not `mbed-os`.
+7. Create a basic CMakeLists.txt with build rules for your program:
+```cmake
+cmake_minimum_required(VERSION 3.19)
+cmake_policy(VERSION 3.19)
+
+set(MBED_APP_JSON_PATH mbed_app.json5)
+
+include(mbed-os/tools/cmake/app.cmake)
+add_subdirectory(mbed-os)
+
+project(MyMbedApp)
+add_executable(${CMAKE_PROJECT_NAME} main.cpp)
+target_link_libraries(${CMAKE_PROJECT_NAME} mbed-os) # Can also link to mbed-baremetal here
+mbed_set_post_build(${CMAKE_PROJECT_NAME})
+
+mbed_finalize_build()
+```
+
+> [!NOTE]  
+> Unlike Mbed OS 6, Mbed CE lets you create multiple executables, as well as STATIC and OBJECT libraries, in one CMake project.
+
+> [!TIP]
+> However, if you create library targets, make sure to link them to `mbed-core-flags`, not `mbed-os`.
+
 
 9. Now, you are ready to set up the CMake project for editing.  We have three ways to do this:
     - On the [command line](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-Command-Line)

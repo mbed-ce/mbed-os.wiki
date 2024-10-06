@@ -10,50 +10,50 @@ This page will walk you through the process of setting up a totally blank projec
 3. Add Mbed OS as a submodule: `git submodule add --depth 1 https://github.com/mbed-ce/mbed-os.git mbed-os`
 4. Make sure that only the most recent commit of Mbed OS is cloned: `git config -f .gitmodules submodule.mbed-os.shallow true`. This step is optional for contributors and can be reverted by [this ](https://github.com/mbed-ce/mbed-os/wiki/New-Project-Setup-Guide#note-converting-the-mbed-os-submodule).
 5. Create a file called `mbed_app.json5` (This file is used to configure various Mbed settings for your application.) in the project root directory with the following content:
-```json
-    {
-        "target_overrides": {
-            "*": {
+   ```json
+      {
+          "target_overrides": {
+             "*": {
                 "platform.stdio-baud-rate": 115200,
                 "platform.stdio-buffered-serial": 1
-            }
-        }
-    }
-```
+             }
+          }
+       }
+   ```
 
- 6. Create an empty program, Create a file called `main.cpp`:
-```cpp
-#include "mbed.h"
+6. Create an empty program, Create a file called `main.cpp`:
+   ```cpp
+   #include "mbed.h"
 
-int main()
-{
-	while(true) {}
+   int main()
+   {
+      while(true) {}
 
-	// main() is expected to loop forever.
-	// If main() actually returns the processor will halt
-	return 0;
-}
-```
+      // main() is expected to loop forever.
+      // If main() actually returns the processor will halt
+      return 0;
+   }
+   ```
 
 7. Create a basic CMakeLists.txt with build rules for your program:
-```cmake
-cmake_minimum_required(VERSION 3.19)
-cmake_policy(VERSION 3.19)
+   ```cmake
+   cmake_minimum_required(VERSION 3.19)
+   cmake_policy(VERSION 3.19)
 
-set(MBED_APP_JSON_PATH mbed_app.json5)
+   set(MBED_APP_JSON_PATH mbed_app.json5)
 
-include(mbed-os/tools/cmake/app.cmake)
+   include(mbed-os/tools/cmake/app.cmake)
 
-add_subdirectory(mbed-os)
+   add_subdirectory(mbed-os)
 
-project(MyMbedApp)
+   project(MyMbedApp)
 
-add_executable(${CMAKE_PROJECT_NAME} main.cpp)
-target_link_libraries(${CMAKE_PROJECT_NAME} mbed-os) # Can also link to mbed-baremetal here
-mbed_set_post_build(${CMAKE_PROJECT_NAME})
+   add_executable(${CMAKE_PROJECT_NAME} main.cpp)
+   target_link_libraries(${CMAKE_PROJECT_NAME} mbed-os) # Can also link to mbed-baremetal here
+   mbed_set_post_build(${CMAKE_PROJECT_NAME})
 
-mbed_finalize_build()
-```
+   mbed_finalize_build()
+   ```
 
 > [!NOTE]  
 > Unlike Mbed OS 6, Mbed CE lets you create multiple executables, as well as STATIC and OBJECT libraries, in one CMake project.

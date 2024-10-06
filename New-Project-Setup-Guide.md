@@ -2,11 +2,11 @@ This page will walk you through the process of setting up a totally blank projec
 
 Note that as an alternative to this process, you may clone and modify the [hello world project](https://github.com/mbed-ce/mbed-ce-hello-world) as well!
 
-1. Create empty Git repo: `git init`
-1. Optional: Add in a [basic gitignore file](https://github.com/mbed-ce/mbed-ce-hello-world/blob/master/.gitignore)
-2. Add Mbed OS as a submodule: `git submodule add --depth 1 https://github.com/mbed-ce/mbed-os.git mbed-os`
-3. Make sure that only the most recent commit of Mbed OS is cloned: `git config -f .gitmodules submodule.mbed-os.shallow true`. This step is optional for contributors and can be reverted by [this ](https://github.com/mbed-ce/mbed-os/wiki/New-Project-Setup-Guide#note-converting-the-mbed-os-submodule).
-4. Create a file called `mbed_app.json5` in the project root directory with the following content:
+1. In your project folder, create an empty Git repo: `git init`
+2. Optional: Add in a [basic gitignore file](https://github.com/mbed-ce/mbed-ce-hello-world/blob/master/.gitignore)
+3. Add Mbed OS as a submodule: `git submodule add --depth 1 https://github.com/mbed-ce/mbed-os.git mbed-os`
+4. Make sure that only the most recent commit of Mbed OS is cloned: `git config -f .gitmodules submodule.mbed-os.shallow true`. This step is optional for contributors and can be reverted by [this ](https://github.com/mbed-ce/mbed-os/wiki/New-Project-Setup-Guide#note-converting-the-mbed-os-submodule).
+5. Create a file called `mbed_app.json5` in the project root directory with the following content:
 ```json
 {
     "target_overrides": {

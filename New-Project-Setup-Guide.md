@@ -36,7 +36,7 @@ This page will walk you through the process of setting up a totally blank projec
    ```
 
 
-7. Create a basic CMakeLists.txt with build rules for your program:
+7. Create a basic `CMakeLists.txt` with build rules for your program:
    ```cmake
    cmake_minimum_required(VERSION 3.19)
    cmake_policy(VERSION 3.19)

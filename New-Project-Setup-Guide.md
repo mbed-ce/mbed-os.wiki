@@ -55,7 +55,7 @@ This page will walk you through the process of setting up a totally blank projec
 
    mbed_finalize_build()
    ```
-   More advanced examples of top level CMakeLists.txt you can find in examplesCMakeLists.txt you can find in examples - [HellowWorld](https://github.com/mbed-ce/mbed-ce-hello-world/blob/master/CMakeLists.txt) or [CustomTargets](https://github.com/mbed-ce/mbed-ce-custom-targets/blob/master/CMakeLists.txt).
+   More advanced examples of top level `CMakeLists.txt` you can find in examples - [HellowWorld](https://github.com/mbed-ce/mbed-ce-hello-world/blob/master/CMakeLists.txt) or [CustomTargets](https://github.com/mbed-ce/mbed-ce-custom-targets/blob/master/CMakeLists.txt).
 
 > [!NOTE]  
 > Unlike Mbed OS 6, Mbed CE lets you create multiple executables, as well as STATIC and OBJECT libraries, in one CMake project.

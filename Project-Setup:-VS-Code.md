@@ -7,7 +7,7 @@ This page will show you [how to setting up the VS Code](https://github.com/mbed-
 
 1. If you don't have VS Code, you'll need to install it per the instructions [here](https://code.visualstudio.com/download).  Open it, and go through the getting started wizard according to your preferences.
 2. If connecting to a remote workspace, connect to it now and open the folder with your project.
-2. Go to the Extensions menu on the left, then search for and install the following extensions.  If connected to a remote workspace, make sure to install the extensions for the remote host as well.
+3. Go to the Extensions menu on the left, then search for and install the following extensions.  If connected to a remote workspace, make sure to install the extensions for the remote host as well.
     - C/C++
     - Better C++ Syntax (recommended addon for C/C++)
     - CMake Tools (allows building CMake projects)
@@ -19,8 +19,8 @@ This page will show you [how to setting up the VS Code](https://github.com/mbed-
 1. If the project is new one and does not already have a `cmake-variants.yaml` file, you will need to create one in your project's root directory with content bellow.
    
    This file does two things:
-   1.   It lists the build types (`develop`, `debug`, `release`) that the project can be built as
-   1.   It also supplies the CMake options for each Mbed target that you want to build for.  
+   1. It lists the build types (`develop`, `debug`, `release`) that the project can be built as
+   1. It also supplies the CMake options for each Mbed target that you want to build for.  
 
    Here's a template for you to use:
    ```yaml

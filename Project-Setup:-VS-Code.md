@@ -16,52 +16,56 @@ This page will show you [how to setting up the VS Code](https://github.com/mbed-
        - NOTE: If you have GDB 8 instead of a newer version (common in older GNU ARM toolchains) you will need to install version 1.4.4 of this extension, future versions dropped support for it.  
 
 ## Loading your Project
-1. If the project is new one and does not already have a `cmake-variants.yaml` file, you will need to create one in your project's root directory with content bellow.
-   
-   This file does two things:
-   1. It lists the build types (`develop`, `debug`, `release`) that the project can be built as
-   1. It also supplies the CMake options for each Mbed target that you want to build for.  
+1. Before you open your project in VS Code, create two more files in your project foler:
+   1. If the project is new one or does not already contain folder `.vscode` with file `settings.json` which lives inside (`.vscode/settings.json`),you will need to create them both and place the content bellow into `settings.json`. Later you can modify this file up to your requirements.
+      ```
+      {
+          "cmake.buildDirectory": "${workspaceFolder}/build/${variant:board}-${variant:buildType}",
+          "cmake.generator": "Ninja"
+      }
+      ```
+   2. If the project is new one or does not already contain a `cmake-variants.yaml` file, you will need to create one in your project's root directory with content bellow.
+      This file does two things:
+      1. It lists the build types (`develop`, `debug`, `release`) that the project can be built as
+      2. It also supplies the CMake options for each Mbed target that you want to build for.  
 
-   Here's a template for you to use:
-   ```yaml
-   buildType:
-     default: Develop
-     choices:
-       Develop:
-         short: Develop
-         long: Emit debug information but also optimize
-         buildType: Develop
-       Debug:
-         short: Debug
-         long: Emit debug information and don't optimize
-         buildType: Debug
-       Release:
-         short: Release
-         long: Optimize generated code
-         buildType: Release
-   board:
-     # Fill name of your targer which has to corespond to
-     # target name in targets.json5 file or custom_targets.json5 in case of custom target.
-     # For simplified just replace every occurrence of YOUR_MBED_TARGET with Mbed target name. 
-     # For example LPC1768 or NUCLEO_L452RE
-     default: YOUR_MBED_TARGET # default variant (choose) from bellow
-     choices:
-       YOUR_MBED_TARGET: # Name of one variant
-         short: YOUR_MBED_TARGET # Short name of the variant
-         settings:
-           MBED_TARGET: YOUR_MBED_TARGET # Your mbed target name from targets.json5 file
-           # Fill your upload method according to variants bellow
-           # - universal: NONE, MBED, JLINK, PYOCD, OPENOCD
-           # - target specific: STLINK, STM32CUBE, LINKSERVER, PICOTOOL, ARDUINO_BOSSAC
-           # For more visit - https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#upload-method-list
-           UPLOAD_METHOD: YOUR_UPLOAD_METHOD
-   ```
-   For more advanced example of `cmake-variants.yaml` look to [CustomTargets](https://github.com/mbed-ce/mbed-ce-custom-targets/blob/master/cmake-variants.yaml) example.
+      Here's a template for you to use:
+      ```yaml
+      buildType:
+        default: Develop
+        choices:
+          Develop:
+            short: Develop
+            long: Emit debug information but also optimize
+            buildType: Develop
+          Debug:
+            short: Debug
+            long: Emit debug information and don't optimize
+            buildType: Debug
+          Release:
+            short: Release
+            long: Optimize generated code
+            buildType: Release
+      board:
+        # Fill name of your targer which has to corespond to
+        # target name in targets.json5 file or custom_targets.json5 in case of custom target.
+        # For simplified just replace every occurrence of YOUR_MBED_TARGET with Mbed target name. 
+        # For example LPC1768 or NUCLEO_L452RE
+        default: YOUR_MBED_TARGET # default variant (choose) from bellow
+        choices:
+          YOUR_MBED_TARGET: # Name of one variant
+            short: YOUR_MBED_TARGET # Short name of the variant
+            settings:
+              MBED_TARGET: YOUR_MBED_TARGET # Your mbed target name from targets.json5 file
+              # Fill your upload method according to variants bellow
+              # - universal: NONE, MBED, JLINK, PYOCD, OPENOCD
+              # - target specific: STLINK, STM32CUBE, LINKSERVER, PICOTOOL, ARDUINO_BOSSAC
+              # For more visit - https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#upload-method-list
+              UPLOAD_METHOD: YOUR_UPLOAD_METHOD
+      ```
+      For more advanced example of `cmake-variants.yaml` look to [CustomTargets](https://github.com/mbed-ce/mbed-ce-custom-targets/blob/master/cmake-variants.yaml) example.
 
-   Later on, if you want your project to support multiple different Mbed targets, you can add them as entries in the `board:` section as next choice in this file. And also set the line bellow to .vscode/settings.json:
-   ```
-    "cmake.buildDirectory": "${workspaceFolder}/build/${variant:board}-${variant:buildType}",
-   ```
+      Later on, if you want your project to support multiple different Mbed targets, you can add them as entries in the `board:` section as next choice in this file.
 
 2. Run VS Code and go to File > Open Folder, and browse to the root directory of the Mbed project
 3. Click Yes to the trust dialog
@@ -80,7 +84,18 @@ This page will show you [how to setting up the VS Code](https://github.com/mbed-
    ![image](https://user-images.githubusercontent.com/2099358/187105071-fa37083f-8380-458c-94e3-1126491a2b18.png)
    ![image](https://user-images.githubusercontent.com/2099358/187105153-e4ac9be5-bdc5-42df-86dd-837224039bcd.png)
 
-8.  If all goes well, you should see the CMake project successfully configure and load.  If not, you may need to double-check the [toolchain setup guide](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide) to make sure everything is set up OK.
+8.  If all goes well, your project should look like bellow and you should see the CMake project successfully configure and load. If not, you may need to double-check the [toolchain setup guide](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide) to make sure everything is set up OK.
+    ```
+    - Your_Poject_Name
+    |
+    |- .vscode/settings.json
+    |- mbed-os/..
+    |- .gitignore
+    |- CMakeLists.txt
+    |- cmake-variants.yaml
+    |- main.cpp
+    |- mbed_app.json5 
+    ```
 
 > [!NOTE]  
 > When working with Mbed projects, "CMake: Delete Cache and Reconfigure" is your friend if things break.  If your project did not find the compilers successfully, or things moved on the disk, or you're getting other errors, make it your first recourse to try this option.

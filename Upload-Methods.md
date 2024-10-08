@@ -29,7 +29,7 @@ The below table lists each upload method, the device types it works on, its _par
 |[LinkServer](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#linkserver)|`-DUPLOAD_METHOD=LINKSERVER`|✔️|✔️|Fast|NXP and Freescale boards, custom boards with DAPLink probes
 |[Picotool](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#picotool)|`-DUPLOAD_METHOD=PICOTOOL`|✔️|❌|Fast|Raspberry Pi boards
 
-### Common Parameter (for all methods)
+### Common Parameters (for all methods)
 
 > UPLOAD_METHOD_DEFAULT
 
@@ -37,13 +37,33 @@ The below table lists each upload method, the device types it works on, its _par
 
 This sets the default upload method that CMake will use if one is not explicitly set.
 
+> MBED_UPLOAD_BASE_ADDR
+
+**Type:** Integer
+
+_added in [#369](https://github.com/mbed-ce/mbed-os/commit/11369b48be9c333fb2e4257b6f0cbef32f8f5e3f) on Oct 8 2024_
+
+Base address for uploading code, i.e. the memory address where the first byte of the bin/hex file will get loaded to (with 0x prefix). This generally should point to the start of the desired flash bank and defaults to the configured start of the primary ROM bank (MBED_CONFIGURED_ROM_START).
+
+*Note:* Unlike bin files, hex files contain a base address, which appears to be set based on the linker script.  If the `output_ext` property in JSON is set to hex, uploading will use hex files instead of bin files, so the value of this parameter may not be respected by certain upload methods (e.g. J-Link).  More investigation into this area may be needed.
+
 ### Common Options (for all methods)
 
-> GDB_PORT
+> MBED_GDB_PORT
 
 **Type:** Integer
 
 This controls the port that GDB servers will be run on when debugging.  A value higher than 1024 is recommended to allow debugging without root on Linux/Mac.
+
+> MBED_UPLOAD_SERIAL_NUMBER
+
+**Type:** String
+
+_added in [#369](https://github.com/mbed-ce/mbed-os/commit/11369b48be9c333fb2e4257b6f0cbef32f8f5e3f) on Oct 8 2024_
+
+This sets the serial number of the Mbed board or the debug probe (e.g. the ST-Link or the J-Link_ that will be used to upload.  Setting this option is mandatory if you have multiple of the same type of board/probe plugged into your machine so that Mbed knows which one to use.
+
+For J-Link probes, this option can be set to [the serial number of the probe or its nickname](https://wiki.segger.com/J-Link_GDB_Server#-select), both of which can be viewed using the J-Link Configuration tool.  For other upload methods, this should be set to the serial number of the debug probe for your board.  The easiest way to view these is by running `pyocd list` inside the Mbed virtual environment. On Linux, you can also find these by running `udevadm info` the same way as you do when setting up the TTY ports, see [here](https://github.com/mbed-ce/mbed-os/wiki/Configuring-an-Mbed-TTY-Device-on-Linux) for details.
 
 ## Mbed USB
 
@@ -72,6 +92,8 @@ On some boards, Mbed Tools has to connect to the board's serial port in order to
 > MBED_TARGET_UID
 
 **Type:** String
+
+_As of Oct 8, 2024 this is deprecated in favor of MBED_UPLOAD_SERIAL_NUMBER_
 
 UID of the Mbed board to be programmed.  This is only needed if multiple of the same target are connected to your machine -- if it is not set, any one target will be flashed.  You can get a the list of UIDs from `python -m pyocd list`.
 
@@ -139,6 +161,8 @@ Clock speed of the JTAG or SWD connection.  Default is in Hz, but can use k and 
 
 **Type:** String
 
+_As of Oct 8, 2024 this is deprecated in favor of MBED_UPLOAD_SERIAL_NUMBER_
+
 Probe UID to pass to pyOCD commands.  This selects which upload tool is used when multiple are connected to your computer.  You can get the UIDs from `python -m pyocd list`.
 
 ## OpenOCD
@@ -174,6 +198,8 @@ Acceptable version range of OpenOCD.  This may be a single version (e.g. "0.12")
 > OPENOCD_ADAPTER_SERIAL
 
 **Type:** String
+
+_As of Oct 8, 2024 this is deprecated in favor of MBED_UPLOAD_SERIAL_NUMBER_
 
 Debug adapter serial number to pass to OpenOCD commands (using the 'adapter serial' command or an equivalent).  This selects which adapter is used when multiple of the same type are connected to your computer.  You can get the serial number using pyocd, from `python -m pyocd list`.
 
@@ -215,6 +241,8 @@ Arguments to pass to the ST-Link gdbserver.  `--swd` should be all that's needed
 
 **Type:** String
 
+_As of Oct 8, 2024 this is deprecated in favor of MBED_UPLOAD_SERIAL_NUMBER_
+
 Serial number of the ST-Link probe to connect to.  If blank, will connect to any probe.  You can get the list of serial numbers plugged into your machine with `STM32_Programmer_CLI -l`.
 
 ## stlink
@@ -248,6 +276,8 @@ Arguments to pass to stlink programs.  The list of valid options is [here](https
 > STLINK_PROBE_SN
 
 **Type:** String
+
+_As of Oct 8, 2024 this is deprecated in favor of MBED_UPLOAD_SERIAL_NUMBER_
 
 Serial number of the ST-Link probe to connect to.  If blank, will connect to any probe.  You can get the list of serial numbers plugged into your machine with `st-info --serial`.
 
@@ -306,6 +336,8 @@ Chip name and board to connect to, separated by a colon.  Example: `MIMXRT1062xx
 > LINKSERVER_PROBE_SN
 
 **Type:** String
+
+_As of Oct 8, 2024 this is deprecated in favor of MBED_UPLOAD_SERIAL_NUMBER_
 
 Serial number, or substring of the serial number, of the probe to connect to.  You can get the list of probes and their serial numbers from `LinkServer probes`.
 

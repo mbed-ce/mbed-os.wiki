@@ -1,5 +1,7 @@
 This page documents a proposal to add a "memory bank information" feature to the build system of Mbed OS Community Edition.
 
+**Update Oct 2024: This proposal has been accepted and merged!**
+
 # 1. Goals
 
 The Memory Bank Information feature will provide information about the available flash and RAM banks on an MCU to the application and build system.  This will allow various pieces of the Mbed system to have a better picture of where & how much memory is available and do useful things with it.

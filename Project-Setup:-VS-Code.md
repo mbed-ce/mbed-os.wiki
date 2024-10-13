@@ -1,4 +1,4 @@
-This page will show you [how to setting up the VS Code](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-VS-Code#setting-up-vs-code), also [how to load an existing Mbed-CE project](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-VS-Code#setting-up-vs-code) and develop it using the VS Code IDE.
+This page will show you [how to setting up the VS Code](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-VS-Code#setting-up-vs-code), also [how to load an existing Mbed-CE project](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-VS-Code#loading-your-project) and develop it using the VS Code IDE.
 
 > [!TIP]
 > Note that VS Code can develop locally, or over an SSH connection to a remote host, or over a connection to Windows Subsystem for Linux if you use it.

@@ -48,7 +48,7 @@ This page will walk you through the process of setting up a totally blank projec
 
    add_subdirectory(mbed-os)
 
-   project(MyMbedApp)
+   project(MyMbedApp) # here you can change your project name
 
    add_executable(${CMAKE_PROJECT_NAME} main.cpp)
    target_link_libraries(${CMAKE_PROJECT_NAME} mbed-os) # Can also link to mbed-baremetal here

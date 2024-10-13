@@ -63,7 +63,6 @@ This page will show you [how to setting up the VS Code](https://github.com/mbed-
               # For more visit - https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#upload-method-list
               UPLOAD_METHOD: YOUR_UPLOAD_METHOD
       ```
-      For more advanced example of `cmake-variants.yaml` look to [CustomTargets](https://github.com/mbed-ce/mbed-ce-custom-targets/blob/master/cmake-variants.yaml) example.
 
       Later on, if you want your project to support multiple different Mbed targets, you can add them as entries in the `board:` section as next choice in this file.
 

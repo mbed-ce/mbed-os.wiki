@@ -18,8 +18,8 @@ This page will walk you through the process of setting up a totally blank projec
                 "platform.stdio-baud-rate": 115200,
                 "platform.stdio-buffered-serial": 1
              }
-          }
-       }
+         }
+      }
    ```
 
 6. Create a file called `main.cpp` as empty program:

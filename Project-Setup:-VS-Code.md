@@ -52,7 +52,7 @@ You can watch this part in video version - [Youtube guide](https://youtu.be/g2nU
         # Fill name of your targer which has to corespond to
         # target name in targets.json5 file or custom_targets.json5 in case of custom target.
         # For simplified just replace every occurrence of YOUR_MBED_TARGET with Mbed target name. 
-        # For example LPC1768 or NUCLEO_L452RE
+        # For example LPC1768 or NUCLEO_L452RE_P
         default: YOUR_MBED_TARGET # default variant (choose) from bellow
         choices:
           YOUR_MBED_TARGET: # Name of one variant

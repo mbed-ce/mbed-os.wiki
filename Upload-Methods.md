@@ -1,6 +1,8 @@
 ## What is an upload method?
 Upload methods are the different tools that Mbed CE's build system can use to get code onto your device.  Some methods also support debugging and stepping through code.
 
+You can watch one example (STM32CUBE) in video version - [Youtube guide](https://youtu.be/ETAq6Es4-xo)
+
 In order to enable uploading, your board will need to have one or more upload methods configured for it.  Some boards already have configuration provided by us (see [here](https://github.com/mbed-ce/mbed-os/tree/master/targets/upload_method_cfg) in the source).  For boards that don't, or custom boards, you will need to provide the configuration yourself, by defining certain parameters in your top-level buildscript (or an include file).  The different parameters and their values are explained in this document.
 
 **IMPORTANT:** These variables need to be set in your CMakeLists immediately after including app.cmake, before any add_subdirectory() calls.

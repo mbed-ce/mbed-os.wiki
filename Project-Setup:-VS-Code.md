@@ -19,14 +19,14 @@ You can watch this part in video version - [Youtube guide](https://youtu.be/g2nU
 
 ## Loading your Project
 1. Before you open your project in VS Code, create two more files in your project foler:
-   1. If the project is new one or does not already contain folder `.vscode` with file `settings.json` which lives inside (`.vscode/settings.json`),you will need to create them both and place the content bellow into `settings.json`. Later you can modify this file up to your requirements.
+   1. If the project is new one or does not already contain folder `.vscode` with file `settings.json` which lives inside (`.vscode/settings.json`),you will need to create them both and place the content below into `settings.json`. Later you can modify this file up to your requirements.
       ```
       {
           "cmake.buildDirectory": "${workspaceFolder}/build/${variant:board}-${variant:buildType}",
           "cmake.generator": "Ninja"
       }
       ```
-   2. If the project is new one or does not already contain a `cmake-variants.yaml` file, you will need to create one in your project's root directory with content bellow.
+   2. If the project is new one or does not already contain a `cmake-variants.yaml` file, you will need to create one in your project's root directory with content below.
       This file does two things:
       1. It lists the build types (`develop`, `debug`, `release`) that the project can be built as
       2. It also supplies the CMake options for each Mbed target that you want to build for.  
@@ -53,13 +53,13 @@ You can watch this part in video version - [Youtube guide](https://youtu.be/g2nU
         # target name in targets.json5 file or custom_targets.json5 in case of custom target.
         # For simplified just replace every occurrence of YOUR_MBED_TARGET with Mbed target name. 
         # For example LPC1768 or NUCLEO_L452RE_P
-        default: YOUR_MBED_TARGET # default variant (choose) from bellow
+        default: YOUR_MBED_TARGET # default variant (choose) from below
         choices:
           YOUR_MBED_TARGET: # Name of one variant
             short: YOUR_MBED_TARGET # Short name of the variant
             settings:
               MBED_TARGET: YOUR_MBED_TARGET # Your mbed target name from targets.json5 file
-              # Fill your upload method according to variants bellow
+              # Fill your upload method according to variants below
               # - universal: NONE, MBED, JLINK, PYOCD, OPENOCD
               # - target specific: STLINK, STM32CUBE, LINKSERVER, PICOTOOL, ARDUINO_BOSSAC
               # For more visit - https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#upload-method-list
@@ -67,6 +67,20 @@ You can watch this part in video version - [Youtube guide](https://youtu.be/g2nU
       ```
 
       Later on, if you want your project to support multiple different Mbed targets, you can add them as entries in the `board:` section as next choice in this file.
+
+      Your project folder should look like below now (.gitignore file is optional).
+       ```
+       - Your_Poject_Name
+       |
+       |- .vscode/settings.json
+       |- mbed-os/..
+       |- .gitignore
+       |- CMakeLists.txt
+       |- cmake-variants.yaml
+       |- main.cpp
+       |- mbed_app.json5 
+       ```
+       The `build` folder will appear after first build start.
 
 2. Run VS Code and go to File > Open Folder, and browse to the root directory of the Mbed project
 3. Click Yes to the trust dialog
@@ -85,18 +99,7 @@ You can watch this part in video version - [Youtube guide](https://youtu.be/g2nU
    ![image](https://user-images.githubusercontent.com/2099358/187105071-fa37083f-8380-458c-94e3-1126491a2b18.png)
    ![image](https://user-images.githubusercontent.com/2099358/187105153-e4ac9be5-bdc5-42df-86dd-837224039bcd.png)
 
-8.  If all goes well, your project should look like bellow and you should see the CMake project successfully configure and load. If not, you may need to double-check the [toolchain setup guide](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide) to make sure everything is set up OK.
-    ```
-    - Your_Poject_Name
-    |
-    |- .vscode/settings.json
-    |- mbed-os/..
-    |- .gitignore
-    |- CMakeLists.txt
-    |- cmake-variants.yaml
-    |- main.cpp
-    |- mbed_app.json5 
-    ```
+8.  If all goes well, you should see the CMake project successfully configure and load. If not, you may need to double-check the [toolchain setup guide](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide) to make sure everything is set up OK.
 
 > [!NOTE]  
 > When working with Mbed projects, "CMake: Delete Cache and Reconfigure" is your friend if things break.  If your project did not find the compilers successfully, or things moved on the disk, or you're getting other errors, make it your first recourse to try this option.

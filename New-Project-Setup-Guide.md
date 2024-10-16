@@ -1,4 +1,4 @@
-This page will walk you through the process of setting up a totally blank project that uses Mbed CE.
+This page will walk you through the process of setting up a totally blank project that uses Mbed CE. You can also watch these steps in video version - [Youtube guide](https://youtu.be/BhhRobE4SQk)
 
 > [!NOTE]  
 > As an alternative to this process, you may clone and modify the [Hello world project](https://github.com/mbed-ce/mbed-ce-hello-world) as well!

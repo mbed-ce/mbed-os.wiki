@@ -11,7 +11,11 @@ You can watch this in video version - [Youtube guide](https://youtu.be/8iKcnPTdQ
 
 4. If you don't already have it, install [Git](https://git-scm.com/). It is important for work with Github repos - creating, importing or cloning of projects and libraries.
 
-5. If you don't already have it, install [Python 3](https://www.python.org/downloads/) so that you can run python from the command line.  Note: Windows Store version not recommended.  To make sure Python gets installed correctly, follow the install process below:
+5. If you don't already have it, install [Python 3](https://www.python.org/downloads/) so that you can run python from the command line.  
+
+**As of Oct 2024, we recommend installing python 3.12, not python 3.13, because not all of our dependencies have been updated with prebuilt packages for python 3.13!**
+
+Note: Windows Store version of python is not recommended.  To make sure Python gets installed correctly, follow the install process below:
 
 On the first screen, select the "Add Python 3.x to PATH" checkbox, then click "Customize installation"
 ![Python installer screen 1](https://user-images.githubusercontent.com/2099358/188504261-450ebf3a-7cdf-46ae-a2f9-4e071e0b9b2f.png)

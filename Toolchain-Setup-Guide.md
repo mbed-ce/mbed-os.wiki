@@ -29,6 +29,7 @@ You can watch this in video version - [Youtube guide](https://youtu.be/8iKcnPTdQ
    On the third screen, check "Install for all users".  Also, make sure "Add Python to environment variables" is checked.
   
    ![Python installer screen 3](https://user-images.githubusercontent.com/2099358/188504519-e1d2e035-7727-4a85-9f9b-91c01d119a77.png)
+   
    The installer should now run and complete.  
 
 6. Reboot your machine so that the changes to your PATH are applied. Then the toolchain should be set up!

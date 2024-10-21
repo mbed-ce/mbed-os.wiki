@@ -1,7 +1,7 @@
 This page explains how to set up ARM GCC and other tools on your computer so that you can compile Mbed CE projects.  
 
 ## On Windows:
-You can watch this in video version - [Youtube guide](https://youtu.be/8iKcnPTdQa4)
+You can watch this in video version - [Youtube guide](https://youtu.be/ubf6ODHOHEs)
 
 1. Get CMake by downloading the installer from [here](https://cmake.org/download/). If you already have CMake installed, make sure it's at least version 3.16.  Make sure to select "Add CMake to the system PATH for all users" in the installer!
 2. Download the latest Ninja Build binary from [here](https://github.com/ninja-build/ninja/releases) (grab ninja-win.zip).  Then, you need to extract the exe file to somewhere on your PATH.  Note: It might be convenient to put it into the CMake bin folder (`C:\Program Files\CMake\bin`) since the CMake installer has already added that to your PATH.

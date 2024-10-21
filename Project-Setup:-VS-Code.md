@@ -26,6 +26,34 @@ You can watch this part in video version - [Youtube guide](https://youtu.be/g2nU
           "cmake.generator": "Ninja"
       }
       ```
+      Optional. You can add also this into the workspace or user `settings.json` file for more comfortable work. This will prevent CMake auto configuration directly after VS Code app starts and set CMake bar to more friendly look. 
+      ```
+      "cmake.configureOnOpen": false,
+      "cmake.options.statusBarVisibility": "compact",
+      "cmake.options.advanced": {
+         "build": {
+            "statusBarVisibility": "visible",
+            "inheritDefault": "hidden"
+         },
+         "launch": {
+            "statusBarVisibility": "visible",
+            "inheritDefault": "hidden"
+         },
+         "debug": {
+            "statusBarVisibility": "visible",
+            "inheritDefault": "hidden"
+         },
+         "cpack": {
+            "statusBarVisibility": "hidden",
+            "inheritDefault": "hidden"
+         },
+         "workflow": {
+            "statusBarVisibility": "hidden",
+            "inheritDefault": "hidden"
+         }
+      }
+      ```
+
    2. If the project is new one or does not already contain a `cmake-variants.yaml` file, you will need to create one in your project's root directory with content below.
       This file does two things:
       1. It lists the build types (`develop`, `debug`, `release`) that the project can be built as
@@ -87,14 +115,14 @@ You can watch this part in video version - [Youtube guide](https://youtu.be/g2nU
 
    ![image](https://user-images.githubusercontent.com/2099358/187103861-db95c0e7-0ecc-487c-bd4b-e0eee3d584fe.png)
 
-4. Close the "Would you like to configure CMake project" popup on the bottom right, we'll be doing this manually.
+4. When "Would you like to configure CMake project" will popup on the bottom right then close it, we'll be doing this manually.
 5. Click on the bottom bar where it says "No Kit Selected". Then, choose "[Unspecified]" from the menu (the Mbed build scripts will find the compilers).
 
    ![image](https://user-images.githubusercontent.com/2099358/187104010-6e70cbc4-de34-4a9a-a14c-194ceaf472aa.png)
 
    Without this setting, switching between targets requires to clean the build dir and starts always a build all. By using this setting, each variant has its own build dir.
 
-7. Now, select your variant. Use Ctrl-Shift-P and find CMake: Select Variant. Then choose the variant you want.  I'd recommend starting with the Develop one for general use.
+7. Now, select your variant. Use Ctrl-Shift-P and find CMake: Select Variant or use same on bottom bar. Then choose the variant you want.  I'd recommend starting with the Develop one for general use.
 
    ![image](https://user-images.githubusercontent.com/2099358/187105071-fa37083f-8380-458c-94e3-1126491a2b18.png)
    ![image](https://user-images.githubusercontent.com/2099358/187105153-e4ac9be5-bdc5-42df-86dd-837224039bcd.png)

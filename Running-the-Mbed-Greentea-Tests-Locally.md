@@ -39,3 +39,22 @@ ctest . --output-on-failure
 You should see a bunch of tests get executed on your hardware!  This process normally takes 15-30 min.
 Note: It's normal to see tests show as skipped, this is because the test is trying to test something that doesn't exist on your MCU.
 
+**Note: Running a Specific Test**
+
+If you want to run one specific test instead of the entire test suite, you can use:
+```
+ctest -V -R <substring of test name>
+```
+The -V option causes CTest to print the test output in real time, and the -R option makes it only run tests matching the given filter.
+
+## Running the tests as part of an existing project
+If you have an existing Mbed OS project and want to enable the Mbed Greentea tests in it without cloning Mbed again, this is possible as well.  Just add the following options to your existing CMake command line:
+```
+-DMBED_BUILD_GREENTEA_TESTS=ON
+-DMBED_GREENTEA_SERIAL_PORT=<your serial port>
+-DMBED_ENABLE_OS_INTERNAL_TESTS=TRUE
+-DMBED_ENABLE_TESTING=TRUE
+```
+
+As long as the project already has an upload method configured, you should be good to go!  You will then see all the Mbed tests compile, and they will be available to run through CTest.  See the previous section for more details on building and running the tests.
+

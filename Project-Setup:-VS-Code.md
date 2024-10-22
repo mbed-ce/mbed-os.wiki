@@ -22,36 +22,36 @@ You can watch this part in video version - [Youtube guide](https://youtu.be/g2nU
    1. If the project is new one or does not already contain folder `.vscode` with file `settings.json` which lives inside (`.vscode/settings.json`),you will need to create them both and place the content below into `settings.json`. Later you can modify this file up to your requirements.
       ```
       {
-          "cmake.buildDirectory": "${workspaceFolder}/build/${variant:board}-${variant:buildType}",
-          "cmake.generator": "Ninja"
+         "cmake.buildDirectory": "${workspaceFolder}/build/${variant:board}-${variant:buildType}",
+         "cmake.generator": "Ninja"
       }
       ```
       Optional. You can add also this into the workspace or user `settings.json` file for more comfortable work. This will prevent CMake auto configuration directly after VS Code app starts and set CMake bar to more friendly look. 
       ```
-      "cmake.configureOnOpen": false,
-      "cmake.options.statusBarVisibility": "compact",
-      "cmake.options.advanced": {
-         "build": {
-            "statusBarVisibility": "visible",
-            "inheritDefault": "hidden"
-         },
-         "launch": {
-            "statusBarVisibility": "visible",
-            "inheritDefault": "hidden"
-         },
-         "debug": {
-            "statusBarVisibility": "visible",
-            "inheritDefault": "hidden"
-         },
-         "cpack": {
-            "statusBarVisibility": "hidden",
-            "inheritDefault": "hidden"
-         },
-         "workflow": {
-            "statusBarVisibility": "hidden",
-            "inheritDefault": "hidden"
-         }
-      }
+         "cmake.configureOnOpen": false,
+         "cmake.options.statusBarVisibility": "compact",
+         "cmake.options.advanced": {
+            "build": {
+               "statusBarVisibility": "visible",
+               "inheritDefault": "hidden"
+            },
+            "launch": {
+               "statusBarVisibility": "visible",
+               "inheritDefault": "hidden"
+            },
+            "debug": {
+               "statusBarVisibility": "visible",
+               "inheritDefault": "hidden"
+            },
+            "cpack": {
+               "statusBarVisibility": "hidden",
+               "inheritDefault": "hidden"
+            },
+            "workflow": {
+               "statusBarVisibility": "hidden",
+               "inheritDefault": "hidden"
+            }
+         } 
       ```
 
    2. If the project is new one or does not already contain a `cmake-variants.yaml` file, you will need to create one in your project's root directory with content below.

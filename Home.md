@@ -3,7 +3,7 @@
 This wiki will provide information about setting up Mbed CE, contributing to it, and the targets that it supports. Let's look to short overview.
 
  - [New project setup guide](https://github.com/mbed-ce/mbed-os/wiki/New-Project-Setup-Guide)
- - [Libraries & Examples NEW!](https://github.com/mbed-ce-libraries-examples)
+ - [Libraries & Examples](https://github.com/mbed-ce-libraries-examples)
 
 ## Environment/toolchain setup:
  - [Toolchain](https://github.com/mbed-ce/mbed-os/wiki/Toolchain-Setup-Guide) and [Upload methods](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods) setup guides.

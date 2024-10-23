@@ -18,6 +18,8 @@ You can watch this part in video version - [Youtube guide](https://youtu.be/g2nU
        - NOTE: If you have GDB 8 instead of a newer version (common in older GNU ARM toolchains) you will need to install version 1.4.4 of this extension, future versions dropped support for it.  
 
 ## Loading your Project
+You can watch this part in video version - [Youtube guide](https://youtu.be/9ZDH5YIk_8g)
+
 1. Before you open your project in VS Code, create two more files in your project foler:
    1. If the project is new one or does not already contain folder `.vscode` with file `settings.json` which lives inside (`.vscode/settings.json`),you will need to create them both and place the content below into `settings.json`. Later you can modify this file up to your requirements.
       ```

@@ -121,12 +121,6 @@ This page will walk you through the process of setting up a totally blank projec
    ### add executable (necessary everytime)
    add_executable(${CMAKE_PROJECT_NAME} main.cpp)
 
-   ### Set post build (necessary everytime)
-   mbed_set_post_build(${CMAKE_PROJECT_NAME})
-   #[[Or in case of custom linker script which should be placed like this
-     directory PROJECT_NAME/custom_targets/MBED_TARGET/MBED_TARGET.ld]]
-   #mbed_set_post_build(${CMAKE_PROJECT_NAME}  ${CMAKE_SOURCE_DIR}/custom_targets/${MBED_TARGET}/${MBED_TARGET}.ld)
-
    ######################################################################################################
    ### Link libraries block
    #[[For more about this configuraion visit wiki page MbedOS-configuration
@@ -140,6 +134,12 @@ This page will walk you through the process of setting up a totally blank projec
 
    ### End of block
    ######################################################################################################
+
+   ### Set post build (necessary everytime)
+   mbed_set_post_build(${CMAKE_PROJECT_NAME})
+   #[[Or in case of custom linker script which should be placed like this
+     directory PROJECT_NAME/custom_targets/MBED_TARGET/MBED_TARGET.ld]]
+   #mbed_set_post_build(${CMAKE_PROJECT_NAME}  ${CMAKE_SOURCE_DIR}/custom_targets/${MBED_TARGET}/${MBED_TARGET}.ld)
 
    ### Build finalize does necessary configuration for debug in most cases (necessary everytime)
    mbed_finalize_build()

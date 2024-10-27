@@ -6,6 +6,7 @@ _Note: These instructions use the command line, but this can also be done using 
 1. Connect the Mbed device to your machine, and find what serial port it uses (e.g. COM3 or /dev/ttyACM0).  On Linux, [this page](https://github.com/mbed-ce/mbed-os/wiki/Configuring-an-Mbed-TTY-Device-on-Linux) can help you configure the tty device and permissions correctly.
     - If the Mbed board has Ethernet support, connect its Ethernet jack to a network that can communicate with the Internet and with your PC.  The network must have DHCP enabled.  If you do not make this connection, some networking tests may fail.
     - If the Mbed board has USB support, connect its USB port to a free USB port on your machine.  On Windows, you will need to use Zadig to install drivers, see [here](https://github.com/mbed-ce/mbed-os/tree/master/drivers/usb/tests/TESTS/usb_device).  On Linux, you will need to install additional udev rules, see "Set up the USB device" [here](https://github.com/mbed-ce/mbed-os/wiki/Setting-up-a-Raspberry-Pi-as-a-Jenkins-Agent).
+    - If you are testing a board with Wi-Fi or Ethernet support, you will need to load the [ctp server](https://github.com/mbed-ce/mbed-ethernet-ctp-server) application onto a second board and connect that board to your Ethernet network.  Otherwise, the mbed-connectivity-network-emac test will fail.
 2. Clone this repository and open a terminal there.
     - You can also use the mbed-os submodule of another project, if you have one handy
 3. Install the Python requirements (see [Project Setup Command Line page](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-Command-Line)).  Also install the Python requirements in mbed-os/tools/requirements-ci-build.txt.
@@ -24,8 +25,6 @@ Replace `<your serial port>` with the serial port you found in step 1.
 Replace `<your upload method>` with the upload method you wish to use.  The CI runner is integrated with the upload method system, so whatever you select here will get used during the test run.  Note: you can also pass other upload method related options in this command, such as setting the `STM32CUBE_PROBE_SN` to select a specific device.
 
 Note: If you are testing a board with Wi-Fi support, you may also need to set additional variables (`MBED_GREENTEA_WIFI_SECURE_SSID`, `MBED_GREENTEA_WIFI_SECURE_PASSWORD`, and `MBED_GREENTEA_WIFI_SECURE_PROTOCOL`) to pass in your wifi network info.  See [here](https://github.com/mbed-ce/mbed-os/tree/master/connectivity/netsocket/tests/TESTS/netsocket) for details.
-
-Note 2: If you are testing a board with Wi-Fi or Ethernet support, you will need to load the [ctp server](https://github.com/mbed-ce/mbed-ethernet-ctp-server) application onto a second board and connect that board to your Ethernet network.  Otherwise, the mbed-connectivity-network-emac test will fail.
 
 6. Run the build:
 ```

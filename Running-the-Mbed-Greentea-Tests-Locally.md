@@ -25,6 +25,8 @@ Replace `<your upload method>` with the upload method you wish to use.  The CI r
 
 Note: If you are testing a board with Wi-Fi support, you may also need to set additional variables (`MBED_GREENTEA_WIFI_SECURE_SSID`, `MBED_GREENTEA_WIFI_SECURE_PASSWORD`, and `MBED_GREENTEA_WIFI_SECURE_PROTOCOL`) to pass in your wifi network info.  See [here](https://github.com/mbed-ce/mbed-os/tree/master/connectivity/netsocket/tests/TESTS/netsocket) for details.
 
+Note 2: If you are testing a board with Wi-Fi or Ethernet support, you will need to load the [ctp server](https://github.com/mbed-ce/mbed-ethernet-ctp-server) application onto a second board and connect that board to your Ethernet network.  Otherwise, the mbed-connectivity-network-emac test will fail.
+
 6. Run the build:
 ```
 ninja
@@ -46,15 +48,4 @@ If you want to run one specific test instead of the entire test suite, you can u
 ctest -V -R <substring of test name>
 ```
 The -V option causes CTest to print the test output in real time, and the -R option makes it only run tests matching the given filter.
-
-## Running the tests as part of an existing project
-If you have an existing Mbed OS project and want to enable the Mbed Greentea tests in it without cloning Mbed again, this is possible as well.  Just add the following options to your existing CMake command line:
-```
--DMBED_BUILD_GREENTEA_TESTS=ON
--DMBED_GREENTEA_SERIAL_PORT=<your serial port>
--DMBED_ENABLE_OS_INTERNAL_TESTS=TRUE
--DMBED_ENABLE_TESTING=TRUE
-```
-
-As long as the project already has an upload method configured, you should be good to go!  You will then see all the Mbed tests compile, and they will be available to run through CTest.  See the previous section for more details on building and running the tests.
 

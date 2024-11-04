@@ -13,6 +13,7 @@ This wiki will provide information about setting up Mbed CE, contributing to it,
  - [Command-Line setup](https://github.com/mbed-ce/mbed-os/wiki/Project-Setup:-Command-Line) includes Build, Deploy and Debug
 
 ## Documentation and information:
+ - [How to start - video guide](https://youtube.com/playlist?list=PLN24_vvgqJJsdq1cWC0RAsTVptNfocF49&si=lKqCGPfgx2v2G31E)
  - [MbedOS documentation (MbedCE)](https://mbed-ce.github.io/mbed-os/index.html)
  - [About documentation](https://github.com/mbed-ce/mbed-os/wiki/Documentation-Tips)
  - [Mbed-CE build system options](https://github.com/mbed-ce/mbed-os/wiki/Mbed-CE-Build-System-Options)

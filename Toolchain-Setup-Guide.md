@@ -72,3 +72,9 @@ If you want to debug your code, you will also need to install one of the upload 
 # Optional: Install CCache
 CCache will speed up compilation a lot. The current download can be found here: https://ccache.dev/
 Windows: Unzip the downloaded files to a program directory. Add the path to the environment path variable (Win Key, type 'env' for quick access). Then CMake will find the CCache tool and add it to CMakeCache.txt.
+
+# python interpreter update
+After upgrading python to a newer version, cmake will report errors because python modules where not found.
+To fix it:
+- delete ./mbed-os/venv folder
+- run cmake again, it will use the new python version and reinstall the requirements

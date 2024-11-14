@@ -61,7 +61,7 @@ Lastly, I'd like to have the configuration script dump this information to a JSO
 
 ## 3.2 Specific Behavior
 1. The configuration script will read the memory bank info from the CMSIS MCU description for the target based on the `device_name` property in JSON.  A warning will be issued if the JSON is missing the device_name property.
-2. It will also read in additional banks from the `memory_banks` section in the target JSON.  The `memory_banks` section has the same format as the CMSIS memory descriptions (see below for details).  This is intended for declaring additional memory banks that are external to the MCU and therefore can't be specified as a property of the CMSIS MCU description.
+2. It will also read in additional banks from the `memory_banks` section in the target JSON.  The `memory_banks` section has the same format as the CMSIS memory descriptions (see below for details).  This is intended for declaring additional memory banks that are external to the MCU and therefore can't be specified as a property of the CMSIS MCU description.  Memory banks declared in this section override memory banks declared in the CMSIS description with the same names.
 3. For each bank, compile definitions will be added, in the form of `MBED_[ROM/RAM][[number]/_BANK_name]_[START/SIZE]`.
     1. For legacy compatibility, "number" in the above definition starts as empty string for the zeroth bank, then increments to 1, 2, etc.
     2. The first listed bank of each type in the MCU description will become bank 0.  Note that code *should* use the bank names rather than assigning any significance to bank 0, but a fair amount of legacy code assumes that bank 0 is the "main" bank and we want to keep compatibility where possible.

@@ -1,10 +1,8 @@
-This page documents a proposal to add a "memory bank information" feature to the build system of Mbed OS Community Edition.
-
-**Update Oct 2024: This proposal has been accepted and merged!**
+This page documents the "memory bank information" feature in the build system of Mbed OS Community Edition.  This feature started as a proposal and was merged in Oct 2024.
 
 # 1. Goals
 
-The Memory Bank Information feature will provide information about the available flash and RAM banks on an MCU to the application and build system.  This will allow various pieces of the Mbed system to have a better picture of where & how much memory is available and do useful things with it.
+The Memory Bank Information feature provides information about the available flash and RAM banks on an MCU to the application and build system.  This allows various pieces of Mbed to have a better picture of where & how much memory is available and to do useful things with it.
 
 ## 1.1 Intended Users
 - C/C++ source code: The Mbed library and application code may be interested in knowing how much memory is available and what addresses it is located at.  Current examples include:
@@ -13,19 +11,11 @@ The Memory Bank Information feature will provide information about the available
     - HAL layer code using DMA, such as the Ethernet MAC drivers, which needs to detect if buffers are inside a given RAM bank or not and use that to control cache handling or decide whether to copy them somewhere else
 - `memap`: This script currently just prints the total RAM and flash usage, but this does not include a percentage of how much of the RAM is actually used.  Additionally, it sums all the memory banks together, ignoring the fact that Mbed can only use one contiguous memory bank for static data (dang GNU LD limitations).  In both cases, this requires the user to remember annoying details about their specific MCU, like which memory bank Mbed primarily targets and how much space it has.
 - Linker scripts: Mbed OS is chock full of copy-pasted linker scripts.  In many cases, the only real differences between them are the sizes of memory banks (if even that -- some are identical!).  If the linker scripts had well-defined access to information about a target's memory banks, they could use this info to adjust themselves, to some extent, to the current target being compiled for.  This, in turn, would let us significantly cut down on the number of duplicate/near duplicate linker scripts in Mbed.
+- Upload Methods: Many upload methods need to know the correct flash address where code should be uploaded.  Instead of having to set this manually in the upload method configuration, the memory bank info can provide this address!
 - Custom target users: In many cases, Mbed officially supports one specific variant of an MCU with X amount of memory, but someone wants to develop for another variant with Y amount of memory.  Currently, this requires editing the linker script, which is a fairly high barrier to entry (I didn't really learn linker scripts until I'd been employed full time as an embedded SW engineer for over a year).  Or, you could *not* do that, and just hope that the memory layout of your new chip is similar enough to work.  With a smarter system to declare memory bank information, and a linker script that is set up to take in that information, making these kind of custom targets could be done without modifying any linker scripts!
 
-## 1.2 Goals of the proposal
-1. Provide memory bank information to Mbed and its tools that conveys:
-    1. Where each bank starts and ends
-    2. The type of each mem bank (flash vs RAM)
-    3. The user identifiable name of each bank (e.g. builtin flash, DTCM, ITCM, etc). 
-2. Be compatible, within reason, with C/C++ code and JSON files designed for the Mbed CLI 1 memory bank system.
-    1. Naming of #defines should not change, though new ones can be added
-    2. Where it makes sense, mbed_app.json properties should work in the same way as Mbed CLI 1.
-
 # 2. Prior Work
-As people with experience with Mbed CLI 1 may remember, Mbed OS actually used to have a feature somewhat similar to this.  Mbed CLI 1 had behavior where it would read the CMSIS MCU description file, list out the memory banks as #defines, and then add those to the build.  However, this feature was... flawed, for several reasons:
+As people with experience with Mbed OS 5 and 6 may remember, Mbed OS actually used to have a feature somewhat similar to this.  Mbed CLI 1 had behavior where it would read the CMSIS MCU description file, list out the memory banks as #defines, and then add those to the build.  However, this feature was... flawed, for several reasons:
 - It was not very well documented, making it a bit of a mystery where the memory bank defines came from.  Like, by default, they came out of the CMSIS MCU descriptions file, but they could also be overridden via undocumented mbed_app.json/targets.json options.
 - It didn't preserve the names of memory banks, losing out on potentially useful information (e.g. which of the memory banks is DTCM and which is general RAM)
 - It was unclear to users and developers if it was supposed to declare the memory *that exists* on a target, or the memory *that Mbed should be using*. (as in, for splitting up RAM and flash to share with a bootloader or another core). In practice, this led to different people and targets using it in different ways.
@@ -42,11 +32,11 @@ As best I understand it, this code would:
 - Also add `MBED_APP_[START/SIZE]` if `target.mbed_app_start` and `target.mbed_app_size` were declared in JSON.
 
 ## 2.2 Mbed CLI 2 Behavior
-Mbed CLI 2, which is the basis for Mbed CE's build system, unfortunately didn't seem to understand the nuances of this behavior.  They only set it up to handle the case where the attributes are defined directly in the target JSON, *not* the case where the memory bank info is loaded from the CMSIS MCU description file [1] [5].  They also didn't attempt to handle `mbed_app_start` and `mbed_app_size`, which causes issues with certain target definitions that use those attributes (e.g. Arduino boards with a bootloader).
+The developers of Mbed CLI 2, which is the basis for Mbed CE's build system, unfortunately didn't seem to understand the nuances of this behavior.  They only set it up to handle the case where the attributes are defined directly in the target JSON, *not* the case where the memory bank info is loaded from the CMSIS MCU description file [1] [5].  They also didn't attempt to handle `mbed_app_start` and `mbed_app_size`, which causes issues with certain target definitions that use those attributes (e.g. Arduino boards with a bootloader).
 
 We've only gotten away with this for so long because few places in the code actually make use of the memory defines, and nothing immediately explodes if they aren't defined (e.g. linker scripts will fall back to hardcoded values).  However, these defines should be restored in order to bring back functionality that's been lost with Mbed CLI 2!
 
-# 3. Proposed Mbed CE Behavior.
+# 3. Mbed CE Behavior.
 
 # 3.1 Rationale
 The Mbed CLI 1 behavior *mostly* made sense. However, I'd like to make three changes to it.  
@@ -59,19 +49,20 @@ The configured bank addresses and sizes shall be exposed to the application thro
 
 Lastly, I'd like to have the configuration script dump this information to a JSON file in the build dir.  This adds an easy place for other tooling, such as memap, to get information about memory banks.
 
+NOTE: Separate, but related, functionality is the ability to select *which* memory banks a target executes out of (e.g. specifying if data and/or stack is stored in external or internal RAM).  Currently, this API only allows restricting the size that the application uses in each memory bank.  Selection of which memory banks to use for what currently must be done with target-specific options that affect the linker script and/or startup code, and I don't have plans to change this at present.
+
 ## 3.2 Specific Behavior
-1. The configuration script will read the memory bank info from the CMSIS MCU description for the target based on the `device_name` property in JSON.  A warning will be issued if the JSON is missing the device_name property.
-2. It will also read in additional banks from the `memory_banks` section in the target JSON.  The `memory_banks` section has the same format as the CMSIS memory descriptions (see below for details).  This is intended for declaring additional memory banks that are external to the MCU and therefore can't be specified as a property of the CMSIS MCU description.  Memory banks declared in this section override memory banks declared in the CMSIS description with the same names.
-3. For each bank, compile definitions will be added, in the form of `MBED_[ROM/RAM][[number]/_BANK_name]_[START/SIZE]`.
+1. The configuration script will read the memory bank info from the CMSIS MCU description for the target based on the `device_name` property in JSON.
+2. It will also read in additional banks from the `memory_banks` section in the target JSON.  The `memory_banks` section has the same format as the CMSIS memory descriptions (see below for details).  Memory banks declared in this section override memory banks declared in the CMSIS description with the same names. A warning will be issued if no memory bank information is present in either location.
+3. For each bank, "legacy" compile definitions will be added, in the form of `MBED_[ROM/RAM][number]_[START/SIZE]`.
     1. For legacy compatibility, "number" in the above definition starts as empty string for the zeroth bank, then increments to 1, 2, etc.
     2. The first listed bank of each type in the MCU description will become bank 0.  Note that code *should* use the bank names rather than assigning any significance to bank 0, but a fair amount of legacy code assumes that bank 0 is the "main" bank and we want to keep compatibility where possible.
-4. Overrides, given through a `memory_bank_config` section in the targets JSON, are also processed.
-    1. Note that banks not defined in JSON are also allowed to be overridden.  This is a good way to implement configuration of external memories that are addressable, but are not built into the MCU (and therefore aren't described by the CMSIS mcu descriptions file)
-4. For each bank, a second set of compile definitions will be added including the override information, in the form of `MBED_CONFIGURED_[ROM/RAM][number/name]_[START/SIZE]`.
+4. For each bank, "by name" compile definitions will also be added, in the form of `MBED_[ROM/RAM]_BANK_[name]_[START/SIZE]`.  These definitions are better suited for use in linker scripts and other code that wishes to know about a specific named memory bank.
+5. Next, the configured sizes and start addresses of banks will be calculated.  These will be done by modifying memory bank addresses according to the memory_bank_config section, which can be placed in the target JSON (lower priority) or the the mbed_app.json "overrides"/"target_overrides" sections (higher priority).
+6. For each bank, a second set of "legacy" compile definitions will be added including the override information, in the form of `MBED_CONFIGURED_[ROM/RAM][number/name]_[START/SIZE]`.
     1. Note that numbering will be consistent for overridden banks, e.g. `MBED_CONFIGURED_RAM1_START` is guaranteed to refer to the same memory bank as `MBED_RAM1_START`.
-5. A `target_memory_banks.json` file will be written out in the build directory, containing information about each memory bank and any overrides.
-
-NOTE: Separate, but related, functionality is the ability to select *which* memory banks a target executes out of (e.g. specifying if data and/or stack is stored in external or internal RAM).  Currently, this API only allows restricting the size that the application uses in each memory bank.  Selection of which memory banks to use for what currently must be done with target-specific options that affect the linker script and/or startup code, and I don't have plans to change this at present.
+7. For each bank, "by name" compile definitions will also be added, in the form of `MBED_CONFIGURED_[ROM/RAM]_BANK_[name]_[START/SIZE]`.
+8. A `target_memory_banks.json` file will be written out in the build directory, containing information about each memory bank and any overrides.  Format of this file is similar to the memory banks JSON from cmsis_mcu_descriptions.json5 and targets.json5.
 
 ## 3.3 Interaction with Custom Targets
 Adding this feature will create breaking changes for some custom targets.  Since targets will now require memory bank information to build, custom targets will need to supply this memory bank information.  One way to do this is by setting the `device_name` property to reference the name of [one of the CMSIS MCU descriptions in mbed](https://github.com/mbed-ce/mbed-os/blob/master/targets/cmsis_mcu_descriptions.json5).  If your target extends a target that already has a `device_name` property, then this will be done for you automatically. The other way is to _omit_ device_name and instead include the memory bank information inline.  An example of how to do this has been added to the [custom targets example](https://github.com/mbed-ce/mbed-ce-custom-targets).

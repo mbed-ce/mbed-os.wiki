@@ -73,6 +73,9 @@ Lastly, I'd like to have the configuration script dump this information to a JSO
 
 NOTE: Separate, but related, functionality is the ability to select *which* memory banks a target executes out of (e.g. specifying if data and/or stack is stored in external or internal RAM).  Currently, this API only allows restricting the size that the application uses in each memory bank.  Selection of which memory banks to use for what currently must be done with target-specific options that affect the linker script and/or startup code, and I don't have plans to change this at present.
 
+## 3.3 Interaction with Custom Targets
+Adding this feature will create breaking changes for some custom targets.  Since targets will now require memory bank information to build, custom targets will need to supply this memory bank information.  One way to do this is by setting the `device_name` property to reference the name of [one of the CMSIS MCU descriptions in mbed](https://github.com/mbed-ce/mbed-os/blob/master/targets/cmsis_mcu_descriptions.json5).  If your target extends a target that already has a `device_name` property, then this will be done for you automatically. The other way is to _omit_ device_name and instead include the memory bank information inline.  An example of how to do this has been added to the [custom targets example](https://github.com/mbed-ce/mbed-ce-custom-targets).
+
 # 4. Worked Example
 Let's demonstrate how this system could be used to implement multi-core support on the RP2040 (this doesn't currently exist in Mbed, but having a working memory bank info system would make it a lot easier)!
 

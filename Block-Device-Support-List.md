@@ -26,3 +26,4 @@ To address this issue, this page will list which specific memory chips have been
 |-------------|------|---------|-------|
 |Microchip `24FC02-I/SN`|2kiB|Works, but large reads have a [problem](https://github.com/mbed-ce/mbed-os/issues/94). Fast Mode Plus not tested yet.|size=2048, address=0xA0, block=8, address_is_eight_bit=true|
 |Microchip `24FC64-I/SN`|64kiB|Works. Fast Mode Plus not tested yet.|size=65536, address=0xA0. block=32, address_is_eight_bit=false|
+|Hua Hong `K24Cxx`|256B-2kiB|Works according to [here](https://github.com/ARMmbed/mbed-os/pull/12446)|address=0xA0 (by default), block=8 or 16, address_is_eight_bit=true|

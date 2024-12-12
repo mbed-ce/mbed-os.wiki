@@ -6,13 +6,14 @@ To address this issue, this page will list which specific memory chips have been
 
 | Part Number | Size | Results | Notes |
 |-------------|------|---------|-------|
-
+|S25FL256L|32MiB|Works but with caveat, can init, erase, program, but eraze_size is different from default 4KB. Sectors on some S25FL256L are organized as hybrid combination of 4KB and 64KB sectors. TO be safe, please use 64KB or larger as erase size.|Newer generation such as S25FL256S doesn't work.|
 
 ## QSPIFBlockDevice (QSPI flashes)
 
 | Part Number | Size | Results | Notes |
 |-------------|------|---------|-------|
 |Renesas `AT25SF128A`|16MiB|Works.  Requires the following mbed_app.json settings in target_overrides: `"qspif.QSPI_POLARITY_MODE": "QSPIF_POLARITY_MODE_1"`, `"qspif.enable-and-reset": true`|This flash needs special settings since it has a VERY basic SFDP table.|
+|Micron MT25QL512|32MiB|Works.|Tested on DISCO_F746NG board|
 
 
 ## OSPIFBlockDevice (OSPI flashes)

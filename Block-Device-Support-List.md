@@ -12,7 +12,7 @@ To address this issue, this page will list which specific memory chips have been
 
 | Part Number | Size | Results | Notes |
 |-------------|------|---------|-------|
-|Renesas `AT25SF128A`|16MiB|Works.  Requires the following mbed_app.json settings: `"qspif.QSPI_POLARITY_MODE": "QSPIF_POLARITY_MODE_1"`, `"qspif.enable-and-reset": true`|This flash needs special settings since it has a VERY basic SFDP table.|
+|Renesas `AT25SF128A`|16MiB|Works.  Requires the following mbed_app.json settings in target_overrides: `"qspif.QSPI_POLARITY_MODE": "QSPIF_POLARITY_MODE_1"`, `"qspif.enable-and-reset": true`|This flash needs special settings since it has a VERY basic SFDP table.|
 
 
 ## OSPIFBlockDevice (OSPI flashes)

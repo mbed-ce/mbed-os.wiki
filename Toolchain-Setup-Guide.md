@@ -52,7 +52,6 @@ _note: We do not recommend using the official Debian/Ubuntu `gcc-arm-none-eabi` 
     - Many distros can also utilize the [CMake snap package](https://snapcraft.io/cmake). 
     - Otherwise, if your distro doesn't have a version recent enough, you may have to build it from source.
 2. Install [Ninja Build](https://ninja-build.org/).  On Ubuntu you can install it with `sudo apt-get install ninja-build`, though other distros may vary.
-2. Install some dependency packages for the arm toolchain: `sudo apt-get install libncurses5 libncursesw5`
 2. Go to ARM's [toolchain download page](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) and download the tar.xz toolchain under "x86_64 Linux hosted cross toolchains" &gt; "AArch32 bare-metal target (arm-none-eabi)".
     - Note: If using an ARM64 machine like a Raspberry Pi, get the "AArch64 Linux hosted" build instead.
 3. Open a terminal in the folder where you downloaded the tar.xz file, and extract it with `tar xf arm-gnuXXXX.tar.xz` (replace "arm-gnuXXXX" with the full name of the toolchain file)

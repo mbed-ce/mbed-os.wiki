@@ -317,11 +317,7 @@ As of 2023, NXP has [released](https://mcuoneclipse.com/2023/05/14/linkserver-fo
 
 To install LinkServer, download and run one of the installer packages from [here](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/linkserver-for-microcontrollers:LINKERSERVER).  The installers seem pretty straightforward for Windows, Mac, and Linux -- you just run the file after downloading it.  That said, they only seem to support a pretty limited set of Linux distros -- I was able to get the package to install on Ubuntu 20 x64 but you might have to get creative on other distros.
 
-Note: If you get an error on Ubuntu 22.04 like "libncurses5 must be installed in order to use the Arm GNU toolchain. The library is not available on your system", I was able to solve this via:
-```shell
-$ echo "deb http://security.ubuntu.com/ubuntu focal-security main universe" | sudo tee /etc/apt/sources.list.d/ubuntu-focal-sources.list
-$ sudo apt update
-```
+Note: If you get an error on Ubuntu 22.04 like "libncurses5 must be installed in order to use the Arm GNU toolchain. The library is not available on your system", I believe you can simply ignore this, as it already gets far enough through the installer to have installed the packages you need.
 
 Once you install LinkServer, CMake should find it automatically.  If not, pass `-DLinkServer_PATH=</path/to/LinkServer>` to CMake.
 

@@ -33,10 +33,5 @@ sudo udevadm trigger
 6. You should now see your mbed device at the path `/dev/tty<mbed target>`.
 7. To connect to it, install minicom, then run `minicom -D /dev/tty<mbed target> -b 115200` (or substitute a different baud rate if your code is not configured for 115200 baud)
 
-## Setting Up Udev Rules
-To enable non-root users to access the device for programming, you may also need to add udev rules that set the correct permissions.  Download this config file [here](https://github.com/arduino/OpenOCD/blob/master/contrib/60-openocd.rules) and copy it to /etc/udev/rules.d.  Then, reload udev as above.  You may also need to add your user account to the "plugdev" group if it's not already:
-
-```
-sudo usermod -a -G plugdev <your username>
-```
-Then, log out and log in to make the change effective.
+## Setting Up Udev Rules for Programming
+To enable non-root users to access the device for programming, you may also need to add udev rules that set the correct permissions.  Download this config file [here](https://github.com/arduino/OpenOCD/blob/master/contrib/60-openocd.rules) and copy it to /etc/udev/rules.d.  Then, reload udev as above.

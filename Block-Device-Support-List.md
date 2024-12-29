@@ -7,6 +7,7 @@ To address this issue, this page will list which specific memory chips have been
 | Part Number | Size | Results | Notes |
 |-------------|------|---------|-------|
 |S25FL256L|32MiB|Works but with caveat, can init, erase, program, but eraze_size is different from default 4KB. Sectors on some S25FL256L are organized as hybrid combination of 4KB and 64KB sectors. TO be safe, please use 64KB or larger as erase size.|Newer generation such as S25FL256S doesn't work.|
+|W25Q256JV|32MiB|Works, can init, erase, program.|Works better than S25FL256L because of uniform 4KB erasable sectors|
 
 ## QSPIFBlockDevice (QSPI flashes)
 

@@ -58,7 +58,10 @@ _note: We do not recommend using the official Debian/Ubuntu `gcc-arm-none-eabi` 
 3. Using the terminal, copy the entire folder to /usr/local on your machine by running: `sudo mv arm-gnuXXXX /usr/local/gcc-arm`.
 4. Navigate to your home directory by typing cd ~. Then, create a bash profile if you don't already have one by typing `nano .bash_profile`
     - If you use zsh, use .zshrc instead of .bash_profile in these steps
-5. Add the following line to the end of your .bash_profile file: `export PATH=/usr/local/gcc-arm/bin:$PATH`
+5. Add the toolchain to your PATH.  The recommended way to do this is by editing `/etc/environment`, e.g. `sudo nano /etc/environment`.  Add the path `/usr/local/gcc-arm/bin` at the end (adding a colon before to separate it from the other paths).  For example, on Ubuntu 22.04, my environment file looks like
+```shell
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin/:/usr/local/gcc-arm/bin"
+```
 6. Save the file and exit by hitting Ctrl-O, then Enter, then Ctrl-X
 7. Restart all terminal windows or run `source ~/.bash_profile` in all open terminal windows.
 

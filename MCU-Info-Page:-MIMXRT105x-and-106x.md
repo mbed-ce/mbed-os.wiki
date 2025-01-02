@@ -37,12 +37,12 @@ The MIMXRT uses a fairly complex memory layout, and the way that the dev kit is 
 ### Internal Memory
 Internally, the chip contains three RAM banks by default:
 - 128kiB Instruction Tightly Coupled Memory (ITCM).  This can be used to cache functions and execute them quicker than by running them out of flash. Functions can be placed here by preceding them with the `__attribute__((section("CodeQuickAccess")))` attribute.  This will cause the function to be loaded from flash into ITCM at boot, and then executed out of ITCM.
-- 128kiB Data Tightly Coupled Memory (DTCM).  This can be used to store global data for the fastest possible access by the MCU core.  Give declarations the `__attribute__((section("DataQuickAccess")))` to place them here.
-- 256kiB OCRAM.  This is a general-purpose memory bank that can be used to store anything.  Currently the Mbed linker script does not place anything here.
+- 256kiB Data Tightly Coupled Memory (DTCM).  This can be used to store global data for the fastest possible access by the MCU core.  This is currently used for all globals and for the first 
+- 128kiB OCRAM.  This is a general-purpose memory bank that can be used to store anything. This is used for additional heap and for storing crash data.
 
 Notice that I said "by default".  That's because this memory is actually [remappable](https://www.nxp.com/docs/en/application-note/AN12077.pdf)!  By changing fuses, you can adjust how the underlying storage is allocated between these three banks.  Just remember that if you change the fuses, you'll have to modify the [linker script](https://github.com/mbed-ce/mbed-os/blob/master/targets/TARGET_NXP/TARGET_MCUXpresso_MCUS/TARGET_MIMXRT1050/device/TOOLCHAIN_GCC_ARM/MIMXRT1052xxxxx.ld) to compensate...
 
-On top of these banks, the MIMXRT106x devices add an additional, fixed 512MiB OCRAM2 bank to give you even more working area.  
+On top of these banks, the MIMXRT106x devices add an additional, fixed 512MiB OCRAM2 bank to give you even more working area. Mbed uses this instead of OCRAM as the second heap bank when it's available.
 
 The MIMXRT1064, not content with that, includes a flash chip die within the processor package, giving you 4MiB of "internal" flash to work with.
 

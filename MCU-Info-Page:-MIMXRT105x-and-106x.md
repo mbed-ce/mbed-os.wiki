@@ -55,6 +55,11 @@ For flash, the MIMXRT broadly supports two options: standard QSPI NOR flashes, a
 
 *A note about names:* Don't get confused!  FlexSPI is the MIMXRT's interface for talking to SPI flashes.  LPSPI is the peripheral for talking to regular SPI devices.  And, last but not least, FlexIO is a configurable peripheral that can emulate, among other things, an SPI bus.
 
+### SDRAM Issues (as of Jan 2025)
+Due to #413, we are disabling the SDRAM on MIMXRT EVKs until we can debug memory corruption issues affecting it. It will still be mapped in memory starting at address 0x80000000, but the linker script will not store anything there.
+
+Even once this issue is fixed, there is another potential problem affecting the SDRAM: it seems like the debugger has difficulty accessing thread stacks that are stored in SDRAM.  This means that, at present, if you allocate a new thread whose stack ends up in SDRAM, you won't be able to view the stack trace or local variables.
+
 ### Memory Configuration
 But what is it that makes these memory peripherals "flexible" and "smart", you ask?  Why, that's because they can actually be reconfigured at runtime, before the code even boots!
 
@@ -63,8 +68,6 @@ The FlexSPI configuration data is stored in the first 512 bytes of the flash dev
 On RT105x, if you want to switch your MCU to use the QSPI flash, you'll need to remove the `HYPERFLASH_BOOT` define using a custom target, which will cause the QSPI version of the flash config data to be used instead.  On RT106x, the QSPI flash is used by default so you will need to define HYPERFLASH_BOOT in your project to use the HyperFlash.
 
 The SEMC configuration, meanwhile, is stored in a different section of the program: the DCD, or Device Configuration Data.  This structure basically specifies an arbitrary series of memory writes that the MCU will execute before starting the program, and is usually used to configure the RAM and/or do other low-level setup.  The DCD is stored as C code [here](https://github.com/mbed-ce/mbed-os/blob/master/targets/TARGET_NXP/TARGET_MCUXpresso_MCUS/TARGET_MIMXRT1050/TARGET_EVK/xip/evkbimxrt1050_sdram_ini_dcd.c), and can be generated/modified using NXP's MCUXpresso Config Tools application.  As before, the linker script is configured to place this data into the first part of flash so that the MCU can find and execute it.
-
-Note: It seems like it'd be worthwhile to create an Mbed target that allows one to disable the external SEMC memory and just use the MCU's internal memory, for ease of creating custom boards without a RAM chip.  Currently this does not exist but a PR for it would be welcome!
 
 ## Other Notes
 ### Timer Usage

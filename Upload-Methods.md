@@ -157,6 +157,12 @@ Name of your processor as passed to the `-t` option of pyOCD.  This is usually t
 
 Clock speed of the JTAG or SWD connection.  Default is in Hz, but can use k and M suffixes for kHz and MHz
 
+> PYOCD_EXTRA_OPTIONS
+
+**Type:** List of strings
+
+Additional command-line options which will be passed to `pyocd flash` and `pyocd gdbserver`. This is the way to set [session options](https://pyocd.io/docs/options.html), e.g. to reset before trying to connect you would set this variable to `-Oconnect_mode=pre-reset`.
+
 ### Options:
 
 > PYOCD_PROBE_UID

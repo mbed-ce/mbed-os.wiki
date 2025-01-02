@@ -49,7 +49,7 @@ The MIMXRT1064, not content with that, includes a flash chip die within the proc
 ### External Memory
 The MIMXRT features lots of connectivity to external memories, and the dev kit does not disappoint in this respect.
 
-As for RAM, the dev kit provides a 32MiB [IS42S16160J-6BLI](https://www.digikey.com/en/products/detail/issi-integrated-silicon-solution-inc/IS42S16160J-6BLI/5319786) RAM chip connected to the SEMC (Smart External Memory Controller) peripheral.  Mbed maps this as the main RAM for storing data, providing you a massive amount of space to work with in code.
+As for RAM, the dev kit provides a 32MiB [IS42S16160J-6BLI](https://www.digikey.com/en/products/detail/issi-integrated-silicon-solution-inc/IS42S16160J-6BLI/5319786) RAM chip connected to the SEMC (Smart External Memory Controller) peripheral.  Mbed maps this as RAM, providing you a massive amount of space to work with in code.
 
 For flash, the MIMXRT broadly supports two options: standard QSPI NOR flashes, and less standardized OSPI flashes (also referred to as HyperFlashes).  The dev kit provides both: a 64MiB OSPI flash, the [S26KS512SDPBHI02](https://www.digikey.com/en/products/detail/cypress-semiconductor-corp/S26KS512SDPBHI020/6057101), and an [IS25WP064AJBLE](https://www.digikey.com/en/products/detail/issi-integrated-silicon-solution-inc/IS25WP064A-JBLE/7221227) 8MiB QSPI flash.  On the 1052 dev kit, the OSPI flash is connected by default to the MCU's FlexSPI peripheral, and if you want to switch you'll have to move some resistors around on the PCB.  See the MIMXRT1050-EVKB User Guide for details.  On the 1062 dev kit, the parts are the same but the QSPI flash is used by default instead.
 

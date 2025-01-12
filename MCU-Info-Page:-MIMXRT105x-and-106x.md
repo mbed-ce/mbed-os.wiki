@@ -70,7 +70,7 @@ On RT105x, if you want to switch your MCU to use the QSPI flash, you'll need to 
 The SEMC configuration, meanwhile, is stored in a different section of the program: the DCD, or Device Configuration Data.  This structure basically specifies an arbitrary series of memory writes that the MCU will execute before starting the program, and is usually used to configure the RAM and/or do other low-level setup.  The DCD is stored as C code [here](https://github.com/mbed-ce/mbed-os/blob/master/targets/TARGET_NXP/TARGET_MCUXpresso_MCUS/TARGET_MIMXRT1050/TARGET_EVK/xip/evkbimxrt1050_sdram_ini_dcd.c), and can be generated/modified using NXP's MCUXpresso Config Tools application.  As before, the linker script is configured to place this data into the first part of flash so that the MCU can find and execute it.
 
 ## Deep Sleep Issues
-On the MIMXRT, deep sleep prevents the CPU core from being accessed over the SWD/JTAG interface. This means that while the core is in deep sleep, the MCU cannot be flashed or debugged. It's possible to soft brick your board with code that deep sleeps for a while right after boot, like:
+On the MIMXRT, deep sleep prevents the CPU core from being accessed over the SWD/JTAG interface. This means that while the core is in deep sleep, the MCU cannot be flashed or debugged. If deep sleep were enabled, it would be possible to soft brick your board with code that deep sleeps for a while right after boot, like:
 ```
 #include <mbed.h>
 
@@ -83,7 +83,12 @@ void main()
 
 Since PyOCD is configured to always reset the chip before trying to connect (to work around a _different_ issue), it will always be in deep sleep when the debugger tries to connect to it, leading to failure to connect.
 
-If you get in this situation, see the next section for how to get out of it.
+Due to this issue providing an absolutely awful user experience, and the fact that the MIMXRT is not commonly used in low power applications anyway, deep sleep has been disabled by default on MIMXRT105x as of Jan 2025. If you wish to reenable deep sleep, and you understand that you will need to carefully control when deep sleep is enabled, you may do so by creating a custom target with the following in its JSON definition:
+```js
+        "device_has_add": [
+            "LPTICKER"
+        ],
+```
 
 ## Soft Bricks and Recovery
 It's very possible to get the MIMXRT into a state where code is doing something (e.g. trying to access an unpowered peripheral) that locks up the chip early in the boot process. This will prevent you from programming, debugging, or erasing the target board normally.

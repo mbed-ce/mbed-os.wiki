@@ -13,9 +13,10 @@ _Note: These instructions use the command line, but this can also be done using 
 
 4. Create a build dir and enter it:
 ```
-mkdir build_<your target> && cd build_<your target>
+mkdir build/<your target> && cd build/<your target>
 ```
 (where `<your target>` is replaced by your Mbed target name, e.g. NUCLEO_F429ZI)
+It is recommended to use the directory build/, as it is in .gitignore and build files will not modify the mbed-os repository.
 
 5. Run CMake:
 ```

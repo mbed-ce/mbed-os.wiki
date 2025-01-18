@@ -16,7 +16,10 @@ This page will walk you through the process of setting up a totally blank projec
       "target_overrides": {
          "*": {
             "platform.stdio-baud-rate": 115200,
-            "platform.stdio-buffered-serial": 1
+            "platform.stdio-buffered-serial": 1,
+
+            // Uncomment to use mbed-baremetal instead of mbed-os
+            // "target.application-profile": "bare-metal"
          }
       }
    }

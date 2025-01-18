@@ -42,6 +42,14 @@ To add entities (defines, functions, classes) in code to an existing group, they
  * @{
  */
 
+/**
+ * \brief Description of SomeFunction
+ */
+void SomeFunction();
+
+/**
+ * \brief Description of MyNewDriver
+ */
 class MyNewDriver
 {
 ...
@@ -148,6 +156,18 @@ void baz();
 /// @}
 
 }
+```
+
+Thankfully, if your file contains only a single class, you can completely skip the @{ and @} and just add the class to the group directly:
+```cpp
+/**
+ * \brief Description of MyNewDriver
+ * \ingroup drivers-public-api
+ */
+class MyNewDriver
+{
+...
+};
 ```
 
 ### Adding Code to a New Group

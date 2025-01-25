@@ -9,22 +9,22 @@ _Note: Confusingly, the LPC1768 MCU's dev board is also called the LPC1768.  Thi
 ## Feature Overview
 | CPU | Flash/Code Memory | RAM | Communication Peripherals | Other Features |
 |---|---|---|---|---|
-| Cortex-M3, up to 100MHz<br>(clocked at 96MHz on the dev board) | **Total:** 512 kiB<br>**Available to user:*** 481.5 kiB | **Total:** 32 kiB (SRAM) + 16 kiB (AHBSRAM0) + 16 kiB (AHBSRAM1)<br>**Available to user:*** 19.1kiB<br>_See note about memory banks below_ | <ul><li>3x I2C (2 pinned out on dev board)</li><li>4x UART (3 pinned out on dev board), one has hardware flow control</li><li>2x SPI</li><li>1x CAN</li><li>1x USB</li><li>1x Ethernet</li></ol> | <ul><li>1x DAC (AnalogOut)</li><li>1x ADC (AnalogIn), 200kHz, 8 multiplexed inputs</li><li>6x PWM outputs (all must share a common pulse period)</li><li>RTC</li><li>4x 32-bit hardware timers (one used by Mbed)</li><li>DMA (not supported by Mbed, but can be used through the [MODDMA](https://os.mbed.com/users/AjK/code/MODDMA/) library)</li></ol>|
-
-*"Available to user" subtracts both regions of memory unusable by default Mbed OS projects and the baseline memory used by a minimal build of Mbed OS.
+| Cortex-M3, up to 100MHz<br>(clocked at 96MHz on the dev board) | **Total:** 512 kiB<br>**Available to user:*** 481.5 kiB | **Total:** 32 kiB (SRAM) + 32 kiB (AHBSRAM)<br>_See note about memory banks below_ | <ul><li>3x I2C (2 pinned out on dev board)</li><li>4x UART (3 pinned out on dev board), one has hardware flow control</li><li>2x SPI</li><li>1x CAN</li><li>1x USB</li><li>1x Ethernet</li></ol> | <ul><li>1x DAC (AnalogOut)</li><li>1x ADC (AnalogIn), 200kHz, 8 multiplexed inputs</li><li>6x PWM outputs (all must share a common pulse period)</li><li>RTC</li><li>4x 32-bit hardware timers (one used by Mbed)</li><li>DMA (not supported by Mbed, but can be used through the [MODDMA](https://os.mbed.com/users/AjK/code/MODDMA/) library)</li></ol>|
 
 #### A note about LPC1768 memory banks
-The LPC1768 divides its RAM into three banks: main SRAM, AHBSRAM0, and AHBSRAM1.  The AHBSRAM banks are optimized for use with DMA, but are also usable as standard RAM.  However, they are not contiguous with the first one, so the GNU linker is not able to automatically place items in these memory banks.  Thus, only the first 32k bank is available to naive code.
+The LPC1768 divides its RAM into two banks: main SRAM and AHBSRAM.  The AHBSRAM bank is optimized for use with DMA, but is also usable as standard RAM.  However, it is not contiguous with the first one, so the GNU linker is not able to automatically place global variables in it.  Thus, only the first 32k bank is available to naive code.
 
-To make use of these memory banks, you need to manually place items in them using an attribute declaration.  If you have code like this:
+To make use of AHBSRAM, you need to manually place items in it using an attribute declaration.  If you have code like this:
 ```cpp
 SomeLargeObject obj;
 ```
 change it to:
 ```cpp
-SomeLargeObject obj __attribute__((section("AHBSRAM0")));
+SomeLargeObject obj __attribute__((section("AHBSRAM")));
 ```
-This will move the object into the ABHSRAM0 bank.  This can be used on both global variables and static variables inside functions.
+This will move the object into the ABHSRAM0 bank.  This can be used on both global variables and static variables inside functions. However, be aware that AHBSRAM is currently not zero initialized during init, so you might need to do some of your own memsetting of such objects.
+
+In Mbed CE, heap allocations (unlike globals) will automatically pull space from AHBSRAM.
 
 Additionally, when Ethernet connectivity is used, Mbed automatically places the networking buffers into AHBSRAM1.
 

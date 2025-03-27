@@ -30,6 +30,7 @@ The below table lists each upload method, the device types it works on, its _par
 |[ArduinoBossac](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#arduinobossac)|`-DUPLOAD_METHOD=ARDUINO_BOSSAC`|✔️|❌|Fast|Arduino Boards (w/ Arduino bootloader)
 |[LinkServer](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#linkserver)|`-DUPLOAD_METHOD=LINKSERVER`|✔️|✔️|Fast|NXP and Freescale boards, custom boards with DAPLink probes
 |[Picotool](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#picotool)|`-DUPLOAD_METHOD=PICOTOOL`|✔️|❌|Fast|Raspberry Pi boards
+|[dfu-util](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#dfu-util)|`-DUPLOAD_METHOD=DFU_UTIL`|✔️|❌|Fast|Boards with DFU bootloader
 
 ### Common Parameters (for all methods)
 

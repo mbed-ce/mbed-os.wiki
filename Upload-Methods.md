@@ -384,13 +384,34 @@ Whether the Picotool upload method can be activated.
 
 If you have multiple RPi Pico devices plugged in, these options may be set in order to select which one you want to program.  The bus number and address can be found by running `picotool list` when multiple RPi Picos in bootloader mode are plugged in.
 
-# Creating your Own Upload Method
 
-These configurable options don't cover every single option that each upload method provides.  To customize the commands used further, you can create your own upload method CMake module for your needs.  First, copy one of the cmake scripts under `mbed-os/tools/cmake/upload_methods` to your own project (make sure that the location you add it to is on `CMAKE_MODULE_PATH`).  Then, give it a new name, and change all variables using the old name to use the new name (e.g. `UPLOAD_JLINK_FOUND` -> `UPLOAD_MYMETHOD_FOUND`).  Next, make the changes you need to the options and commands used, and add any needed configuration settings to your buildscript (including `UPLOAD_MYMETHOD_ENABLED`).  Finally, you can activate the new upload method by passing the name to CMake via `-DUPLOAD_METHOD=MYMETHOD`.
-
-## DFU_UTIL
+## dfu-util
 
 [dfu-util](https://dfu-util.sourceforge.net/) is a program for flashing devices with a USB DFU firmware upgrade interface. This is used for certain Mbed-compatible boards, such as the Arduino Giga and Portenta. dfu-util only provides flashing, not debug support.
 
 To install dfu-util, you may install it through a package manager, for example `apt-get install dfu-util` on Ubuntu, `brew install dfu-util` on Mac, and `pacman -S mingw-w64-ucrt-x86_64-dfu-util` with MSYS2 on Windows. The Arduino IDE also provides this package, so if you have the IDE and have installed an Arduino core that uses dfu-util, Mbed should be able to find it. Last but not least, you could download the [binaries](https://dfu-util.sourceforge.net/releases/) somewhere and set the `-Ddfu_util_PATH=/path/to/dfu-util` CMake option to point to it.
 
+
+### Parameters: 
+
+> DFU_UTIL_UPLOAD_ENABLED
+
+**Type:** Bool
+
+Whether the dfu-util upload method can be activated.
+
+> DFU_UTIL_TARGET_VID_PID
+
+**Type:** String
+
+VID:PID pair of the target device being programmed. Example: `2341:0366`.
+
+> DFU_UTIL_TARGET_INTERFACE
+
+**Type:** Integer
+
+Interface number of the interface on the target that should be programmed. You can use `dfu-util -l` to list the available interfaces for each target.
+
+# Creating your Own Upload Method
+
+These configurable options don't cover every single option that each upload method provides.  To customize the commands used further, you can create your own upload method CMake module for your needs.  First, copy one of the cmake scripts under `mbed-os/tools/cmake/upload_methods` to your own project (make sure that the location you add it to is on `CMAKE_MODULE_PATH`).  Then, give it a new name, and change all variables using the old name to use the new name (e.g. `UPLOAD_JLINK_FOUND` -> `UPLOAD_MYMETHOD_FOUND`).  Next, make the changes you need to the options and commands used, and add any needed configuration settings to your buildscript (including `UPLOAD_MYMETHOD_ENABLED`).  Finally, you can activate the new upload method by passing the name to CMake via `-DUPLOAD_METHOD=MYMETHOD`.

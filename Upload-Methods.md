@@ -26,12 +26,12 @@ The below table lists each upload method, the device types it works on, its _par
 |[pyOCD](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#pyocd)|`-DUPLOAD_METHOD=PYOCD`|✔️|✔️|Medium|Almost all Mbed boards.  Custom boards with an ST-Link or DAPLink probe.
 |[OpenOCD](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#openocd)|`-DUPLOAD_METHOD=OPENOCD`|✔️|✔️|Fast, if configured properly|Many different debug probes, including DAPLink and ST-Link.  However, requires configuration.
 |[STM32Cube](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#stm32cube)|`-DUPLOAD_METHOD=STM32CUBE`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
+|[STM32Cube DFU](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#stm32cube-dfu)|`-DUPLOAD_METHOD=STM32CUBE_DFU`|✔️|❌|Fast|Boards with DFU bootloader
 |[stlink](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#stlink)|`-DUPLOAD_METHOD=STLINK`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
 |[ArduinoBossac](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#arduinobossac)|`-DUPLOAD_METHOD=ARDUINO_BOSSAC`|✔️|❌|Fast|Arduino Boards (w/ Arduino bootloader)
 |[LinkServer](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#linkserver)|`-DUPLOAD_METHOD=LINKSERVER`|✔️|✔️|Fast|NXP and Freescale boards, custom boards with DAPLink probes
 |[Picotool](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#picotool)|`-DUPLOAD_METHOD=PICOTOOL`|✔️|❌|Fast|Raspberry Pi boards
 |[dfu-util](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#dfu-util)|`-DUPLOAD_METHOD=DFU_UTIL`|✔️|❌|Medium|Boards with DFU bootloader
-|[STM32Cube DFU](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#stm32cube-dfu)|`-DUPLOAD_METHOD=STM32CUBE_DFU`|✔️|❌|Fast|Boards with DFU bootloader
 
 ### Common Parameters (for all methods)
 

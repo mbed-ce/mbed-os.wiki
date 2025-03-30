@@ -30,7 +30,8 @@ The below table lists each upload method, the device types it works on, its _par
 |[ArduinoBossac](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#arduinobossac)|`-DUPLOAD_METHOD=ARDUINO_BOSSAC`|✔️|❌|Fast|Arduino Boards (w/ Arduino bootloader)
 |[LinkServer](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#linkserver)|`-DUPLOAD_METHOD=LINKSERVER`|✔️|✔️|Fast|NXP and Freescale boards, custom boards with DAPLink probes
 |[Picotool](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#picotool)|`-DUPLOAD_METHOD=PICOTOOL`|✔️|❌|Fast|Raspberry Pi boards
-|[dfu-util](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#dfu-util)|`-DUPLOAD_METHOD=DFU_UTIL`|✔️|❌|Fast|Boards with DFU bootloader
+|[dfu-util](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#dfu-util)|`-DUPLOAD_METHOD=DFU_UTIL`|✔️|❌|Medium|Boards with DFU bootloader
+|[STM32Cube DFU](https://github.com/mbed-ce/mbed-os/wiki/Upload-Methods#stm32cube-dfu)|`-DUPLOAD_METHOD=STM32CUBE_DFU`|✔️|❌|Fast|Boards with DFU bootloader
 
 ### Common Parameters (for all methods)
 
@@ -253,6 +254,30 @@ Arguments to pass to the ST-Link gdbserver.  `--swd` should be all that's needed
 _As of Oct 8, 2024 this is deprecated in favor of MBED_UPLOAD_SERIAL_NUMBER_
 
 Serial number of the ST-Link probe to connect to.  If blank, will connect to any probe.  You can get the list of serial numbers plugged into your machine with `STM32_Programmer_CLI -l`.
+
+## STM32Cube DFU
+
+This is an alternate version of the STM32Cube upload method that uses STM32CubeProgrammer in Device Firmware Upgrade (DFU) mode. This lets you flash code to STM32 MCUs connected over USB and booted into their bootloader ROM. This is one of the simplest ways to flash code as it requires no external debug probe. However, it cannot debug, and it generally requires a manual reset of the target to get in and out of DFU mode.
+
+For information on how to set up this upload method, see the STM32Cube section above.
+
+Note that Mbed CE also supports uploading to DFU devices via dfu-utils (see below for details). Compared to dfu-utils, STM32Cube is faster, but lacks the ability to reset the device and exit out of DFU mode after programming. (no idea why this is, but even official STMicro posts say to use dfu-utils if you need to reset the device).
+
+### Parameters: 
+
+> STM32CUBE_DFU_UPLOAD_ENABLED
+
+**Type:** Bool
+
+Whether the STM32Cube DFU upload method can be activated.
+
+> STM32CUBE_DFU_CONNECT_COMMAND
+
+**Type:** List
+
+"Connect" (-c) command to pass to the programmer to connect to your target device. You'll need to supply the VID and PID of the DFU device. Example: `port=USB vid=0x0483 pid=0xdf11`. 
+
+Note that if the user sets `-DMBED_UPLOAD_SERIAL_NUMBER=x`, a string like `sn=x` will get added to the end of these options to specify the serial number.
 
 ## stlink
 

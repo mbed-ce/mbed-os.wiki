@@ -1,10 +1,3 @@
-# Configuration via .json and .json5 files
-Is good for...
-
-//TODO
-
-(Note: Legacy Mbed configs have a .json extension.  Mbed CE moved to .json5 mainly for comment support)
-
 # Configuration via .cmake files
 
 In top level CMakeLists.txt there has to be the line 

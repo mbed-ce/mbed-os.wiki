@@ -56,14 +56,12 @@ _note: We do not recommend using the official Debian/Ubuntu `gcc-arm-none-eabi` 
     - Note: If using an ARM64 machine like a Raspberry Pi, get the "AArch64 Linux hosted" build instead.
 3. Open a terminal in the folder where you downloaded the tar.xz file, and extract it with `tar xf arm-gnuXXXX.tar.xz` (replace "arm-gnuXXXX" with the full name of the toolchain file)
 3. Using the terminal, copy the entire folder to /usr/local on your machine by running: `sudo mv arm-gnuXXXX /usr/local/gcc-arm`.
-4. Navigate to your home directory by typing cd ~. Then, create a bash profile if you don't already have one by typing `nano .bash_profile`
-    - If you use zsh, use .zshrc instead of .bash_profile in these steps
-5. Add the toolchain to your PATH.  The recommended way to do this is by editing `/etc/environment`, e.g. `sudo nano /etc/environment`.  Add the path `/usr/local/gcc-arm/bin` at the end (adding a colon before to separate it from the other paths).  For example, on Ubuntu 22.04, my environment file looks like
+4. Add the toolchain to your PATH.  The recommended way to do this is by editing `/etc/environment`, e.g. `sudo nano /etc/environment`.  Add the path `/usr/local/gcc-arm/bin` at the end (adding a colon before to separate it from the other paths).  For example, on Ubuntu 22.04, my environment file looks like
 ```shell
 PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin/:/usr/local/gcc-arm/bin"
 ```
 6. Save the file and exit by hitting Ctrl-O, then Enter, then Ctrl-X
-7. Restart all terminal windows or run `source ~/.bash_profile` in all open terminal windows.
+7. Restart all terminal windows to pick up the new path.
 
 
 The toolchain should now be set up!
@@ -75,8 +73,8 @@ If you want to debug your code, you will also need to install one of the upload 
 CCache will speed up compilation a lot. The current download can be found here: https://ccache.dev/
 Windows: Unzip the downloaded files to a program directory. Add the path to the environment path variable (Win Key, type 'env' for quick access). Then CMake will find the CCache tool and add it to CMakeCache.txt.
 
-# python interpreter update
+# Python Interpreter Update
 After upgrading python to a newer version, cmake will report errors because python modules where not found.
 To fix it:
-- delete ./mbed-os/venv folder
+- delete mbed-os/venv folder
 - run cmake again, it will use the new python version and reinstall the requirements

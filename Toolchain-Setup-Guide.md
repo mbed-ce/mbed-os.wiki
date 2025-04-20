@@ -52,16 +52,16 @@ _note: We do not recommend using the official Debian/Ubuntu `gcc-arm-none-eabi` 
     - Many distros can also utilize the [CMake snap package](https://snapcraft.io/cmake). 
     - Otherwise, if your distro doesn't have a version recent enough, you may have to build it from source.
 2. Install [Ninja Build](https://ninja-build.org/).  On Ubuntu you can install it with `sudo apt-get install ninja-build`, though other distros may vary.
-2. Go to ARM's [toolchain download page](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) and download the tar.xz toolchain under "x86_64 Linux hosted cross toolchains" &gt; "AArch32 bare-metal target (arm-none-eabi)".
+3. Go to ARM's [toolchain download page](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) and download the tar.xz toolchain under "x86_64 Linux hosted cross toolchains" &gt; "AArch32 bare-metal target (arm-none-eabi)".
     - Note: If using an ARM64 machine like a Raspberry Pi, get the "AArch64 Linux hosted" build instead.
-3. Open a terminal in the folder where you downloaded the tar.xz file, and extract it with `tar xf arm-gnuXXXX.tar.xz` (replace "arm-gnuXXXX" with the full name of the toolchain file)
-3. Using the terminal, copy the entire folder to /usr/local on your machine by running: `sudo mv arm-gnuXXXX /usr/local/gcc-arm`.
-4. Add the toolchain to your PATH.  The recommended way to do this is by editing `/etc/environment`, e.g. `sudo nano /etc/environment`.  Add the path `/usr/local/gcc-arm/bin` at the end (adding a colon before to separate it from the other paths).  For example, on Ubuntu 22.04, my environment file looks like
+4. Open a terminal in the folder where you downloaded the tar.xz file, and extract it with `tar xf arm-gnuXXXX.tar.xz` (replace "arm-gnuXXXX" with the full name of the toolchain file)
+5. Using the terminal, copy the entire folder to /usr/local on your machine by running: `sudo mv arm-gnuXXXX /usr/local/gcc-arm`.
+6. Add the toolchain to your PATH.  The recommended way to do this is by editing `/etc/environment`, e.g. `sudo nano /etc/environment`.  Add the path `/usr/local/gcc-arm/bin` at the end (adding a colon before to separate it from the other paths).  For example, on Ubuntu 22.04, my environment file looks like
 ```shell
 PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin/:/usr/local/gcc-arm/bin"
 ```
-6. Save the file and exit by hitting Ctrl-O, then Enter, then Ctrl-X
-7. Restart all terminal windows to pick up the new path.
+7. Save the file and exit by hitting Ctrl-O, then Enter, then Ctrl-X
+8. Restart all terminal windows to pick up the new path.
 
 
 The toolchain should now be set up!

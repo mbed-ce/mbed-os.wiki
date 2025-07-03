@@ -1,1 +1,1 @@
-This page has moved here: https://mbed-ce.dev/toolchain-install/
+This page has moved here: https://mbed-ce.dev/getting-started/toolchain-install/

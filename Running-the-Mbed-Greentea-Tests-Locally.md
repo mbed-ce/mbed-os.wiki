@@ -16,9 +16,7 @@ mkdir build/<your target> && cd build/<your target>
 (where `<your target>` is replaced by your Mbed target name, e.g. NUCLEO_F429ZI)
 It is recommended to use the directory build/, as it is in .gitignore and build files will not modify the mbed-os repository.
 
-4. The Python requirements are installed with every first build and we need the Greentea will create its own version of the **venv** which include more dependencies than regular project build. So before first run of Greentea test over CMake be sure the **venv** folder, which is located at ._.mbed-os/venv_, does not exist (delete it if so). 
-
-5. Run CMake:
+4. Run CMake:
 ```
 cmake .. -GNinja -DMBED_TARGET=<your target> -DCMAKE_BUILD_TYPE=Develop -DMBED_BUILD_GREENTEA_TESTS=ON -DMBED_GREENTEA_SERIAL_PORT=<your serial port> -DUPLOAD_METHOD=<your upload method> -DMBED_APP_JSON_PATH=TESTS/configs/greentea_full.json5
 ```
@@ -27,13 +25,13 @@ Replace `<your upload method>` with the upload method you wish to use.  The CI r
 
 Note: If you are testing a board with Wi-Fi support, you may also need to set additional variables (`MBED_GREENTEA_WIFI_SECURE_SSID`, `MBED_GREENTEA_WIFI_SECURE_PASSWORD`, and `MBED_GREENTEA_WIFI_SECURE_PROTOCOL`) to pass in your wifi network info.  See [here](https://github.com/mbed-ce/mbed-os/tree/master/connectivity/netsocket/tests/TESTS/netsocket) for details.
 
-6. Run the build:
+5. Run the build:
 ```
 ninja
 ```
 If everything is set up correctly, you should see a bunch of Mbed OS tests get linked.
 
-7. Run the tests:
+6. Run the tests:
 ```
 ctest . --output-on-failure
 ```

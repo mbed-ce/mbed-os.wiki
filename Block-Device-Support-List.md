@@ -21,6 +21,7 @@ To address this issue, this page will list which specific memory chips have been
 
 | Part Number | Size | Results | Notes |
 |-------------|------|---------|-------|
+|Macronix `MX25LM51245G`| 64MiB | Tested working. | This flash is present on a number of STM32 discovery boards. On STM32 MCUs, this requires that your target have `"extra_labels_add": ["MX25LM51245G"]` in your target JSON to enable a specific workaround. |
 
 ## I2CEEBlockDevice (I2C EEPROMs)
 

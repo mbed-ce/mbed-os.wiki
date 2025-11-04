@@ -142,7 +142,7 @@ We would first have to add information about the board flash to the RP2040 targe
         "QSPI_FLASH": {
                 // Mark this memory as flash.
                 // Note: Meaning of these values (albeit in XML rather than JSON) is documented here:
-                // https://www.keil.com/pack/doc/CMSIS_Dev/Pack/html/pdsc_family_pg.html#element_memory
+                // https://open-cmsis-pack.github.io/Open-CMSIS-Pack-Spec/main/html/pdsc_family_pg.html#element_memory
                 // See also here for how they get converted from XML to JSON:
                 // https://github.com/pyocd/cmsis-pack-manager/blob/032a73a93e108e1b0e268ea47d92dbe573002846/rust/cmsis-pack/src/pdsc/device.rs#L466
                 "access": {

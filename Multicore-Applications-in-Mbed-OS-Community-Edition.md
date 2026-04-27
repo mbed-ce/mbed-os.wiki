@@ -1,0 +1,81 @@
+This document lays out a plan for how Mbed CE will be extended to have (much better) support for multicore microcontrollers.
+
+## Background and Current Status
+### Multicore MCUs
+Over the last decade, several microcontroller manufacturers have released multicore ARM MCUs. These MCUs integrate two or more CPU cores within a single physical microcontroller die. Generally, the cores share the same address space (though there may be some functionality only accessible to one core or the other). On these MCUs, there is generally one "primary" core which starts executing code immediately when the chip comes out of reset. Other cores are "secondary" cores that need to be started by the primary core (by passing them a code address to begin executing). 
+
+Multicore MCUs generally come in two different flavors: Symmetric MultiProcessing (SMP), and Asymmetric MultiProcessing (AMP). In SMP microcontrollers, you have multiple cores which are (near) identical and can execute the same machine instructions. An example would be the RP2040, with its two identical Cortex-M0+ cores. AMP microcontrollers, on the other hand, have multiple cores of different types whose images need to be compiled with different compiler settings. This is common when microcontroller designers add additional smaller cores intended for the main core to delegate smaller tasks to.
+
+### Current Mbed Support
+
+Currently Mbed supports the following multicore MCUs:
+
+- Raspberry Pi RP2040: SMP, 2x Cortex-M0+
+- Raspberry Pi RP235X: SMP, 2x Cortex-M33
+- NXP MIMXRT1176: AMP, 1x Cortex-M7 + 1x Cortex-M4
+- STM32 STM32H745 and H747: AMP, 1x Cortex-M7 + 1x Cortex-M4
+
+On three out of these four, Mbed has no facilities for developing for the secondary CPU at all and exclusively builds code for the primary CPU. On the STM32H745/747, some infrastructure (linker script, build system targets, etc) does exist for developing for the secondary CPU, but it is not hooked in properly with the build system (appears to have been created for Arduino IDE support). This infrastructure does not work together with Mbed CE's build system features at all and would likely require flashing code to each core separately.
+
+## Multithreading or Multiprocessing?
+
+Generally, there are two different software approaches one can take to multicore support: either having multiple threads running within one application (like a desktop OS), or having multiple, mostly-independent applications running on each core (each with their own code binary and memory space). This is similar to "multiprocessing" on a desktop OS, where you have multiple processes which may communicate but can't directly access each other's memory.
+
+A multithreading-based approach is much more efficient of flash and RAM space, but comes at the cost of more complexity in the OS and in the user application. On the OS side, your Real-Time OS (RTOS) library needs to know how to activate the secondary cores and have them correctly share state with the primary core. And in both the OS and the application, code now needs to account for the fact that multiple cores will be executing multiple functions at the same exact time -- things like cache coherency and reentrancy enter the chat in a way that they don't really otherwise. And of course, multithreading only works with symmetric multiprocessing, where each CPU can execute the same exact code.
+
+Unfortunately, the RTOS used by Mbed, Keil RTX, does not support multithreading, and Mbed OS isn't really set up for it in other ways either. When you add in the fact that the significant majority of multicore MCUs supported by Mbed (in fact, all of them not made by Raspberry Pi) are asymmetric multiprocessors, it doesn't really seem promising for a multithreading-based approach with Mbed. It would be a great deal of work, and only a few targets would benefit from it.
+
+Based on this, I am deciding that, at least for the foreseeable future, Mbed will operate in an asymmetric multiprocessing mode only. This means that you will always have _n_ different application images in flash and RAM for _n_ CPU cores, and these applications will largely operate independently of each other except for specific multiprocessing functionality. This comes at a cost of memory efficiency (you'll pay around 20-50k code size and 10ish k of RAM to hold Mbed and the C library for each core you use), but it is the much more feasible alternative for the Mbed CE project at this time.
+
+## Literature Review: How do other projects solve these problems?
+### RPi Pico SDK
+### Arduino
+### OpenAMP
+## Build System Design
+### Requirements
+- Ability to define cores via target JSON
+- Ability to configure allocations to each core for each RAM and flash bank
+- Ability to build and flash the application (for both cores!) with one click
+- Ability to attach a debugger to either core (TODO is it possible to debug both at the same time?)
+
+### Compile Definitions
+- `DEVICE_MULTICORE` - Defined if this CPU has multiple cores
+- `MBED_THIS_CORE` - Gives the current CPU core that is being compiled for. 
+- `MBED_CORE_xxx` - Gives the core index of the core with the given name. 
+  - On RP2040, we would have `MBED_CORE_0=0` and `MBED_CORE_1=1`
+  - On STM32H745, we would have `MBED_CORE_CM7=0` and `MBED_CORE_CM4=1`
+
+## Basic Multicore API
+### HAL API
+- `int secondary_core_start(uint8_t coreIdx, uint32_t vectorTableAddr)`
+  - Starts a secondary core (given by `coreIdx`) executing at the given vector table address (usually the beginning of the flash image).
+  - Upper layer code ensure that this can only be called if the given core is ready to be started and that this is only called on the primary core
+  - Returns error code or 0 on success
+- `void secondary_core_kill(uint8_t coreIdx)`
+  - Stops the given secondary core, keeping it held in reset until it is started again.
+  - Upper layer code ensure that this is only called on the primary core
+### Upper Level API
+- C++ class called `Multicore`
+  - `Multicore::start_secondary(uint8_t coreIdx)` - See secondary_core_start(). Ifdef'd out when not on core 0. If the secondary core is not currently in NOT_STARTED state, this calls kill_secondary() first.
+  - `Multicore::kill_secondary(uint8_t coreIdx)` - See secondary_core_kill(). Ifdef'd out when not on core 0.
+  - `Multicore::state(uint8_t coreIdx)` - Returns most recent known state of the given core. This is tracked at the software level via shared memory.
+    - Possible states:
+       - `NOT_STARTED`: Not doing anything, waiting to be started
+       - `STARTING`: Enabled via `start_secondary()`. Application has not finished booting yet though.
+       - `RUNNING`: Actively executing code.
+       - `DONE`: Completed its program and has returned from main().
+
+
+## Shared Memory and Cache Coherency API
+
+How to do this?
+- Have a specific linker script section for things shared between all the cores
+    - Would need to have all applications include the exact same set of shared variables to make this work.
+    - Depends on the linker deterministically laying out variables in the same order and spacing within this section for each core. Is this guaranteed in any way? Would it work with both LLD and GNU LD? 
+- Only actually declare things on the primary core, then do some post-processing of the elf file to generate a symbol name -> address mapping for shared memory data items that tells the primary core what address they are at.
+    - I am more sure that this would work but it's more complicated
+
+## Synchronization API
+## Queuing API
+## Standard Output
+## Procedure Calls

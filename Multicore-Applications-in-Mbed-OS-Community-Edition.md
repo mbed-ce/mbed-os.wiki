@@ -30,6 +30,8 @@ Based on this, I am deciding that, at least for the foreseeable future, Mbed wil
 ## Literature Review: How do other projects solve these problems?
 ### RPi Pico SDK
 ### Arduino
+- Appears to use a high-level wrapper that integrates [rpclib](http://rpclib.net/) (for serializing C++ method calls into binary with msgpack) and [OpenAMP](https://github.com/OpenAMP/open-amp/tree/main) (for implementing a queue between the two cores using shared memory).
+- Seems fairly heavy, especially the need to integrate msgpack
 ### OpenAMP
 ## Build System Design
 ### Requirements

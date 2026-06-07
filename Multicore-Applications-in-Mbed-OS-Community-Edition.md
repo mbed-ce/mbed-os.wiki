@@ -85,10 +85,29 @@ How to do this?
 ## Multicore Spinlock API
 Our first multicore primitive is a very basic one: a spinlock. This is similar to a mutex in that it can be unlocked or locked, and only one core may hold it at one time. However, spinlocks are basic in that if a core does not hold a spinlock but wants to, it cannot do a blocking wait: it has to keep "spinning" and checking it over and over. This means that spinlocks are often used as simple building blocks for more complex threading primitives that allow such waits.
 
-### HAL API
-Note that some MCUs we want to support only have a small number of hardware spinlocks. It's desirable for the application to be able to use more than the number supported by HW. So, we implement an indirection mechanism.
+### Spinlock Peripherals
+First, let's examine the spinlock peripherals available on each MCU.
 
 Also note that many MCUs can support a software implementation of spinlocks via LDREX/STREX instructions, but not all cores (e.g. Cortex-M0) support this.
+
+|Target Family|Peripheral used for spinlocks|Number of HW spinlocks|CPU core supports SW spinlocks?|
+|---|---|---|---|
+|RP2040|SIO|32, but 13 reserved by SDK (might be possible to reduce)|No|
+|RP234x|SIO|19 due to errata, 13 reserved by SDK|Yes|
+|MIMXRT117x|SEMA4|16|Yes|
+|MCX N54|SEMA42|16|Yes|
+|STM32H745x/7x|HSEM|32, 6 reserved by SDK|Yes|
+
+Looking at the options on each MCU, it appears that the RP2040 is the biggest limiting factor, as its core does not support SW spinlocks. Meanwhile, the RP2350 has a very small number of available spinlocks, but supports SW spinlocks.
+
+This leads us to the following requirements for the spinlock API:
+- Must support HW spinlocks for the case where there are no SW spinlocks
+- Should support SW spinlocks if the HW spinlocks are exhausted, giving us the ability to support MCUs like the RP2350 more cleanly
+
+With this strategy, we are guaranteed at least 19 spinlocks for Mbed + the application to use on all supported MCUs.
+
+### HAL API
+Note that some MCUs we want to support only have a small number of hardware spinlocks. It's desirable for the application to be able to use more than the number supported by HW. So, we implement an indirection mechanism.
 
 - `MBED_NUM_HW_SPINLOCKS`: Defined to the number of available hardware spinlocks on this platform. This includes the number available both to Mbed OS and to user code. It does not include any spinlocks reserved by the processor SDK, if any. May be set to -1 if an infinite number of spinlocks can be used (pure SW implementation).
 - `bool hal_multicore_spinlock_try_lock(struct hal_multicore_spinlock_t * spinlock, uint32_t lock_number)`
@@ -100,17 +119,6 @@ Also note that many MCUs can support a software implementation of spinlocks via 
   - Unlocks a spinlock.
 - `void hal_multicore_spinlock_check(struct hal_multicore_spinlock_t * spinlock, uint32_t lock_number)`
   - Check whether the spinlock is locked without trying to lock it.
-
-Note: if only one hardware spinlock is available, then all internal Mbed operations will share this spinlock (worse performance). Otherwise, Mbed will use multiple spinlocks 
-
-### MCU Support
-|Target Family|Peripheral used for spinlocks|Number of HW spinlocks|Supports SW spinlocks?|
-|---|---|---|---|
-|RP2040|SIO|32, but 24 reserved by SDK (might be possible to reduce)|No|
-|RP234x|SIO|19 due to errata, but 11 reserved by SDK|Yes|
-|MIMXRT117x|SEMA4|16|Yes|
-|MCX N54|SEMA42|16|Yes|
-|STM32H745x/7x|HSEM|32, 6 reserved by SDK|Yes|
 
 ## Queuing API
 ## Standard Output

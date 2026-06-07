@@ -83,6 +83,8 @@ How to do this?
     - I am more sure that this would work but it's more complicated
 
 ## Multicore Spinlock API
+Our first multicore primitive is a very basic one: a spinlock. This is similar to a mutex in that it can be unlocked or locked, and only one core may hold it at one time. However, spinlocks are basic in that if a core does not hold a spinlock but wants to, it cannot do a blocking wait: it has to keep "spinning" and checking it over and over. This means that spinlocks are often used as simple building blocks for more complex threading primitives that allow such waits.
+
 ### HAL API
 Note that some MCUs we want to support only have a small number of hardware spinlocks. It's desirable for the application to be able to use more than the number supported by HW. So, we implement an indirection mechanism.
 
@@ -98,6 +100,17 @@ Also note that many MCUs can support a software implementation of spinlocks via 
   - Unlocks a spinlock.
 - `void hal_multicore_spinlock_check(struct hal_multicore_spinlock_t * spinlock, uint32_t lock_number)`
   - Check whether the spinlock is locked without trying to lock it.
+
+Note: if only one hardware spinlock is available, then all internal Mbed operations will share this spinlock (worse performance). Otherwise, Mbed will use multiple spinlocks 
+
+### MCU Support
+|Target Family|Peripheral used for spinlocks|Number of HW spinlocks|Supports SW spinlocks?|
+|---|---|---|---|
+|RP2040|SIO|32, but 24 reserved by SDK (might be possible to reduce)|No|
+|RP234x|SIO|19 due to errata, but 11 reserved by SDK|Yes|
+|MIMXRT117x|SEMA4|16|Yes|
+|MCX N54|SEMA42|16|Yes|
+|STM32H745x/7x|HSEM|32, 6 reserved by SDK|Yes|
 
 ## Queuing API
 ## Standard Output

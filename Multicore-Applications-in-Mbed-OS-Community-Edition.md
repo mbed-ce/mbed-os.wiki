@@ -30,8 +30,9 @@ Based on this, I believe it is worth deciding that, at least for the foreseeable
 ## Literature Review: How do other projects solve these problems?
 ### RPi Pico SDK
 
-*Shared Memory:* Raspberry Pi Pico uses a SMP design, where both CPU cores execute out of the same image. This means memory is shared by default. If you want your memory to _not_ be shared, you generally have to declare it on the stack, or just declare different variables for different cores to use.
+**Shared Memory:** Raspberry Pi Pico uses a SMP design, where both CPU cores execute out of the same image. This means memory is shared by default. If you want your memory to _not_ be shared, you generally have to declare it on the stack, or just declare different variables for different cores to use.
 
+**Synchronization:** RP2xx MCUs have hardware spinlocks that provide mutex-type functionality.
 
 ### Arduino
 - Appears to use a high-level wrapper that integrates [rpclib](http://rpclib.net/) (for serializing C++ method calls into binary with msgpack) and [OpenAMP](https://github.com/OpenAMP/open-amp/tree/main) (for implementing a queue between the two cores using shared memory).
@@ -53,11 +54,11 @@ Based on this, I believe it is worth deciding that, at least for the foreseeable
 
 ## Basic Multicore API
 ### HAL API
-- `int secondary_core_start(uint8_t coreIdx, uint32_t vectorTableAddr)`
+- `int hal_secondary_core_start(uint8_t coreIdx, uint32_t vectorTableAddr)`
   - Starts a secondary core (given by `coreIdx`) executing at the given vector table address (usually the beginning of the flash image).
   - Upper layer code ensure that this can only be called if the given core is ready to be started and that this is only called on the primary core
   - Returns error code or 0 on success
-- `void secondary_core_kill(uint8_t coreIdx)`
+- `void hal_secondary_core_kill(uint8_t coreIdx)`
   - Stops the given secondary core, keeping it held in reset until it is started again.
   - Upper layer code ensure that this is only called on the primary core
 ### Upper Level API
@@ -81,7 +82,23 @@ How to do this?
 - Only actually declare things on the primary core, then do some post-processing of the elf file to generate a symbol name -> address mapping for shared memory data items that tells the primary core what address they are at.
     - I am more sure that this would work but it's more complicated
 
-## Synchronization API
+## Multicore Spinlock API
+### HAL API
+Note that some MCUs we want to support only have a small number of hardware spinlocks. It's desirable for the application to be able to use more than the number supported by HW. So, we implement an indirection mechanism.
+
+Also note that many MCUs can support a software implementation of spinlocks via LDREX/STREX instructions, but not all cores (e.g. Cortex-M0) support this.
+
+- `MBED_NUM_HW_SPINLOCKS`: Defined to the number of available hardware spinlocks on this platform. This includes the number available both to Mbed OS and to user code. It does not include any spinlocks reserved by the processor SDK, if any. May be set to -1 if an infinite number of spinlocks can be used (pure SW implementation).
+- `bool hal_multicore_spinlock_try_lock(struct hal_multicore_spinlock_t * spinlock, uint32_t lock_number)`
+  - Tries to lock the given spinlock. Returns true if locked, false otherwise.
+  - `lock_number` may be any integer between 0 and `MBED_NUM_HW_SPINLOCKS - 1`
+- `void hal_multicore_spinlock_lock(struct hal_multicore_spinlock_t * spinlock, uint32_t lock_number)`
+  - Same as above but blocks until the spinlock can be locked.
+- `void hal_multicore_spinlock_unlock(struct hal_multicore_spinlock_t * spinlock, uint32_t lock_number)`
+  - Unlocks a spinlock.
+- `void hal_multicore_spinlock_check(struct hal_multicore_spinlock_t * spinlock, uint32_t lock_number)`
+  - Check whether the spinlock is locked without trying to lock it.
+
 ## Queuing API
 ## Standard Output
 ## Procedure Calls

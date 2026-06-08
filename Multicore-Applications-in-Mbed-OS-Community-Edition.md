@@ -38,8 +38,30 @@ Based on this, I believe it is worth deciding that, at least for the foreseeable
 
 ### Arduino
 - Appears to use a high-level wrapper that integrates [rpclib](http://rpclib.net/) (for serializing C++ method calls into binary with msgpack) and [OpenAMP](https://github.com/OpenAMP/open-amp/tree/main) (for implementing a queue between the two cores using shared memory).
-- Seems fairly heavy, especially the need to integrate msgpack
+- Seems like a fairly heavy approach for us to use, especially the need to integrate msgpack
+
 ### OpenAMP
+
+OpenAMP seems to be the biggest (and only) standard in town for communications among multi-core processors. [This white-paper](https://www.openampproject.org/docs/whitepapers/Introduction_to_OpenAMPlib_v1.1a.pdf) provides an overview, but here's my rough summary (plus other stuff I've learned):
+
+- OpenAMP provides a standardized interface for starting and communicating with baremetal coprocessor CPUs from a "master" CPU (which can be either Linux or bare-metal)
+- It's based on work that TI contributed to the Linux kernel (presumably for using the coprocessors on chips like the AM335x in the BeagleBone) but has been spun off into its own project
+- It is split into two layers: a low level "libmetal" that provides abstraction for stuff like the RTOS and atomics, and a high level open-amp library
+- The high level library has two major APIs: the `remoteproc_xxx` family of functions, which deals with loading code into coprocessors, and the `rpmsg_xxx` family of functions, which provide communication queues between processors.
+   - For Mbed purposes we don't really care about remoteproc because all the code is executed out of flash, there is no runtime loading
+- For cores to exchange messages, you must create a channel between two cores, then each core can declare one or more "endpoints" (which are identified by unique string names).
+- Each message consists of simply a data buffer and a length field. OpenAMP makes no attempt to structure your messages aside from routing them to the correct endpoint.
+- OpenAMP does maintain a queue of messages going to each core. In our case, this would be a vring, which is a sort of descriptor queue living in shared memory.
+- When messages arrive at a core, they trigger the callback you set up for your endpoint. You must create a thread that polls OpenAMP to dispatch these callbacks.
+
+OpenAMP appears to rely on two low-level abstractions: notifications and shared memory. For example, here's a [notification implementation](https://github.com/arduino/ArduinoCore-mbed/blob/main/libraries/openamp_arduino/src/mailbox_hsem_if.c) for STM32H745/747 using HSEM (the MAILBOX_Poll() function is called whenever a thread flag is set on the event handler thread). Shared memory generally takes the form of a preallocated region with an agreed-upon size ([example](https://github.com/arduino/ArduinoCore-mbed/blob/b4ad4e7218a691989acf6c4479112eae183a5a50/libraries/openamp_arduino/src/openamp_conf.h#L135)).
+
+From my perspective, OpenAMP brings a fair amount of complexity without a lot of advantages. It's a big codebase, with lots of settings to configure, many layers of function pointer callbacks to get lost in, and multiple libraries that would need to each be integrated. However, the functionality it brings to the table is pretty limited: it's just a system for inter-processor queues, with little other functionality. In particular, it does not provide synchronization primitives like multicore mutexes (at least, not ones that work on Cortex-M0) and it does not provide "bulk" shared memory that would be optimized for shoveling lots of data from core to core (each message copies the entire payload when sent). Ultimately, I think this library's Linux roots work against it, in that they make it unimaginative: It feels like it is focused on providing the bare minimum multicore functionality without considering how ergonomic it is to use or what functionality other than queues would be commmonly needed.
+
+In my opinion, rolling our own multicore framework would provide not only more features, but a better user experience as well. As you will see from reading the proposal below, we can leverage features of the linker and of the C++ language to ease some of the common pain points of multicore programming and accomplish much of what OpenAMP does in a simple and efficient way.
+
+By not using OpenAMP, the biggest thing we lose out on is the ability for Mbed to interoperate with other CPUs in the same chip that are running another OS, such as Zephyr or Linux. This is a legitimate downside, however running in such applications (e.g. on smaller Cortex-M cores inside a Linux SoC) is not currently a supported use case of Mbed OS. If and when it is added, we could consider creating a library to allow an Mbed OS core to operate as an OpenAMP slave device.
+
 ## Build System Design
 ### Requirements
 - Ability to define cores via target JSON

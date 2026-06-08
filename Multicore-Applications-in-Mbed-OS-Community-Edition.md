@@ -100,12 +100,36 @@ By not using OpenAMP, the biggest thing we lose out on is the ability for Mbed t
 
 ## Shared Memory and Cache Coherency API
 
-How to do this?
-- Have a specific linker script section for things shared between all the cores
-    - Would need to have all applications include the exact same set of shared variables to make this work.
-    - Depends on the linker deterministically laying out variables in the same order and spacing within this section for each core. Is this guaranteed in any way? Would it work with both LLD and GNU LD? 
-- Only actually declare things on the primary core, then do some post-processing of the elf file to generate a symbol name -> address mapping for shared memory data items that tells the primary core what address they are at.
-    - I am more sure that this would work but it's more complicated
+On multicore MCUs, it's important to have a way to create shared memory which is accessible to all the CPU cores. This allows sharing data and, to some extent, synchronization via atomic variables. However, most approaches for sharing memory between cores rely on defining specific regions with fixed size (that has to be managed and resized over time), or on defining data structures at absolute addresses (that, again, have to be managed in the linker script). Here at Mbed, I think we can do better. I'd like to propose a somewhat different architecture for shared memory that allows the OS to manage populating and sizing the shared memory region automatically. This can be implemented *almost* entirely using standard C++ features, but a small amount of additional scripting is required.
+
+To let users create shared memory data, we first need to set up a system where the shared memory data items are declared in specific sections, and on only one core. We can achieve this by defining the following macros in a header:
+
+```cpp
+#if MBED_THIS_CORE == MBED_CORE_COUNT - 1
+#define MBED_SHARED_MEM(type, name) __attribute__((section(".mbed-shared-mem.bss"))) type name
+#define MBED_SHARED_MEM_INIT(type, name, value) __attribute__((section(".mbed-shared-mem.data"))) type name{value}
+#else
+#define MBED_SHARED_MEM(type, name) // empty
+#define MBED_SHARED_MEM(type, name, value) // empty
+```
+
+This can be used like:
+
+foo.h:
+```cpp
+// Shared memory variables
+extern bool my_shared_flag;
+extern uint8_t my_shared_mem_buffer[256];
+```
+
+foo.cpp:
+```cpp
+MBED_SHARED_MEM_INIT(bool, my_shared_flag, true);
+MBED_SHARED_MEM(uint8_t my_shared_mem_buffer[256]); // will be zero initialized
+```
+
+This way, we will end up with `my_shared_flag` and `my_shared_mem_buffer` as symbols in the `.mbed-shared-mem` section when compiling code for the highest-numbered core, and not defined at all (just externed) on all other cores.
+
 
 ## Multicore Spinlock API
 Our first multicore primitive is a very basic one: a spinlock. This is similar to a mutex in that it can be unlocked or locked, and only one core may hold it at one time. However, spinlocks are basic in that if a core does not hold a spinlock but wants to, it cannot do a blocking wait: it has to keep "spinning" and checking it over and over. This means that spinlocks are often used as simple building blocks for more complex threading primitives that allow such waits.

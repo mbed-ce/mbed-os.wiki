@@ -110,7 +110,7 @@ With this strategy, we are guaranteed at least 19 spinlocks for Mbed + the appli
 Note that some MCUs we want to support only have a small number of hardware spinlocks. It's desirable for the application to be able to use more than the number supported by HW. So, we implement an indirection mechanism.
 
 - `MBED_NUM_HW_SPINLOCKS`: Defined to the number of available hardware spinlocks on this platform. This includes the number available both to Mbed OS and to user code. It does not include any spinlocks reserved by the processor SDK, if any. May be set to -1 if an infinite number of spinlocks can be used (pure SW implementation).
-- `multicore.num-sw-spinlocks`: Defined to the number of software spinlocks which will be made available to each core. Only used on CPU cores with software spinlock support, otherwise is 0.
+- JSON setting `multicore.num-sw-spinlocks`: Defined to the number of software spinlocks which will be made available to each core. Only used on CPU cores with software spinlock support, otherwise is 0.
 - `bool hal_multicore_spinlock_try_lock(uint32_t lock_number)`
   - Tries to lock the given spinlock. Returns true if locked, false otherwise.
   - `lock_number` may be any integer between 0 and `MBED_NUM_HW_SPINLOCKS - 1`
@@ -137,7 +137,7 @@ public:
     Spinlock(uint32_t lock_number);
 
     /// Check whether the spinlock is locked without trying to lock it.
-    bool is_locked();
+    bool is_locked() const;
 
     /// Locks the spinlock, holding the CPU in a busy loop until it can be locked.
     /// Also enters a critical section to remove that chance that an ISR will execute while holding the spinlock.
@@ -153,6 +153,13 @@ public:
 ```
 
 To implement software spinlocks, an array of boolean flags will be declared in shared memory (with its size based on `multicore.num-sw-spinlocks`).
+
+## Multicore Event API
+### Notification Peripherals
+|Target Family|Peripheral|Description|Direction|Notes|
+|RP2xxx|SIO FIFO|8-entry (RP2040) / 4-entry (RP235x) FIFO, each entry is a uint32.|From each core to the other core|Used by SDK to implement starting core 1 from core 0|
+|MCX N54|MAILBOX|32-bit register, where any bit being set generates an interrupt in the other core||
+
 
 ## Queuing API
 ## Standard Output

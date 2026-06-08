@@ -103,6 +103,7 @@ Looking at the options on each MCU, it appears that the RP2040 is the biggest li
 This leads us to the following requirements for the spinlock API:
 - Must support HW spinlocks for the case where there are no SW spinlocks
 - Should support SW spinlocks if the HW spinlocks are exhausted, giving us the ability to support MCUs like the RP2350 more cleanly
+- Every MCU has the ability to check if a spinlock is locked, but not all (RP2xxx) have the ability to see what core is holding the spinlock.
 
 With this strategy, we are guaranteed at least 19 spinlocks for Mbed + the application to use on all supported MCUs.
 
@@ -111,11 +112,10 @@ Note that some MCUs we want to support only have a small number of hardware spin
 
 - `MBED_NUM_HW_SPINLOCKS`: Defined to the number of available hardware spinlocks on this platform. This includes the number available both to Mbed OS and to user code. It does not include any spinlocks reserved by the processor SDK, if any. May be set to -1 if an infinite number of spinlocks can be used (pure SW implementation).
 - JSON setting `multicore.num-sw-spinlocks`: Defined to the number of software spinlocks which will be made available to each core. Only used on CPU cores with software spinlock support, otherwise is 0.
-- `bool hal_multicore_spinlock_try_lock(uint32_t lock_number)`
-  - Tries to lock the given spinlock. Returns true if locked, false otherwise.
+- `int hal_multicore_spinlock_try_lock(uint32_t lock_number)`
+  - Tries to lock the given spinlock. Returns 1 if locked, 0 otherwise.
   - `lock_number` may be any integer between 0 and `MBED_NUM_HW_SPINLOCKS - 1`
-- `void hal_multicore_spinlock_lock(uint32_t lock_number)`
-  - Same as above but blocks until the spinlock can be locked.
+  - Locking is not recursive: If the spinlock is already held by the current core, a best-effort attempt will be made to return an indicative return code (2), but a 0 return with no other indication is also possible.
 - `void hal_multicore_spinlock_unlock(uint32_t lock_number)`
   - Unlocks a spinlock.
 - `void hal_multicore_spinlock_check(uint32_t lock_number)`
@@ -141,6 +141,8 @@ public:
 
     /// Locks the spinlock, holding the CPU in a busy loop until it can be locked.
     /// Also enters a critical section to remove that chance that an ISR will execute while holding the spinlock.
+    /// Locking is not recursive: If the spinlock is already held by the current core, a best-effort attempt will be made to assert fail,
+    /// but a deadlock is also possible.
     void lock();
 
     // Remainder of API same as rtos::Mutex
@@ -156,9 +158,12 @@ To implement software spinlocks, an array of boolean flags will be declared in s
 
 ## Multicore Event API
 ### Notification Peripherals
-|Target Family|Peripheral|Description|Direction|Notes|
-|RP2xxx|SIO FIFO|8-entry (RP2040) / 4-entry (RP235x) FIFO, each entry is a uint32.|From each core to the other core|Used by SDK to implement starting core 1 from core 0|
-|MCX N54|MAILBOX|32-bit register, where any bit being set generates an interrupt in the other core||
+|Target Family|Peripheral|Description|Notes|
+|---|---|---|---|
+|RP2xxx|SIO FIFO|8-entry (RP2040) / 4-entry (RP235x) FIFO for each core, each entry is a uint32.|Used by SDK to implement starting core 1 from core 0|
+|MCX N54|MAILBOX|32-bit register, where any bit being set generates an interrupt in the selected core|The datasheet implies that this is only usable by cortex M33 0, but looking at NXP example code it seems that "CPU 1" in the docs also applies to the second M33|
+|MIMXRT117x|MU|4x 32-bit registers in each direction, where a write to any of the registers (with any value) sets a flag on the other core that can trigger an interrupt. When the corresponding register is read, an "empty" bit is cleared for the transmitter (which can also trigger an interrupt)|
+|STM32H745x/7x|HSEM|32x semaphores (same peripheral as above) with support for getting an interrupt when one or more chosen semaphores become free.|
 
 
 ## Queuing API

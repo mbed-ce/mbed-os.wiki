@@ -17,6 +17,8 @@ Currently Mbed supports the following multicore MCUs:
 
 On three out of these four, Mbed has no facilities for developing for the secondary CPU at all and exclusively builds code for the primary CPU. On the STM32H745/747, some infrastructure (linker script, build system targets, etc) does exist for developing for the secondary CPU, but it is not hooked in properly with the build system (appears to have been created only for Arduino IDE support). This infrastructure does not work together with Mbed CE's build system features at all and would likely require flashing code to each core separately.
 
+Note: I will also be looking at the MCX N54 in this document, as it's another example of a multicore MCU and it is one I'm interested in supporting in Mbed in the future.
+
 ## Multithreading or Multiprocessing?
 
 Generally, there are two different software approaches one can take to multicore support: either having multiple threads running within one application (like a desktop OS), or having multiple, mostly-independent applications running on each core (each with their own code binary and memory space). This is similar to "multiprocessing" on a desktop OS, where you have multiple processes which may communicate but can't directly access each other's memory.
@@ -48,7 +50,8 @@ Based on this, I believe it is worth deciding that, at least for the foreseeable
 ### Compile Definitions
 - `DEVICE_MULTICORE` - Defined if this CPU has multiple cores
 - `MBED_THIS_CORE` - Gives the current CPU core that is being compiled for. 
-- `MBED_CORE_xxx` - Gives the core index of the core with the given name. 
+- `MBED_CORE_COUNT` - Gives the number of cores on the device.
+- `MBED_CORE_xxx` - Gives the core index of the core with the given name. Note that core indexes have to be sequential and start from 0.
   - On RP2040, we would have `MBED_CORE_0=0` and `MBED_CORE_1=1`
   - On STM32H745, we would have `MBED_CORE_CM7=0` and `MBED_CORE_CM4=1`
 
@@ -96,7 +99,7 @@ Also note that many MCUs can support a software implementation of spinlocks via 
 |RP234x|SIO|19 due to errata, 13 reserved by SDK|Yes|
 |MIMXRT117x|SEMA4|16|Yes|
 |MCX N54|SEMA42|16|Yes|
-|STM32H745x/7x|HSEM|32, 6 reserved by SDK|Yes|
+|STM32H745/747|HSEM|32, 6 reserved by SDK|Yes|
 
 Looking at the options on each MCU, it appears that the RP2040 is the biggest limiting factor, as its core does not support SW spinlocks. Meanwhile, the RP2350 has a very small number of available spinlocks, but supports SW spinlocks.
 
@@ -157,15 +160,37 @@ public:
 To implement software spinlocks, an array of boolean flags will be declared in shared memory (with its size based on `multicore.num-sw-spinlocks`).
 
 ## Multicore Event API
+
+The second basic feature we need is the ability to send events from one core to the other in a way that will generate an interrupt. Ideally, we want to be able to send both the interrupt, and some kind of basic "event code" that tells the other core what sort of event has happened.
+
 ### Notification Peripherals
 |Target Family|Peripheral|Description|Notes|
 |---|---|---|---|
-|RP2xxx|SIO FIFO|8-entry (RP2040) / 4-entry (RP235x) FIFO for each core, each entry is a uint32.|Used by SDK to implement starting core 1 from core 0|
-|MCX N54|MAILBOX|32-bit register, where any bit being set generates an interrupt in the selected core|The datasheet implies that this is only usable by cortex M33 0, but looking at NXP example code it seems that "CPU 1" in the docs also applies to the second M33|
-|MIMXRT117x|MU|4x 32-bit registers in each direction, where a write to any of the registers (with any value) sets a flag on the other core that can trigger an interrupt. When the corresponding register is read, an "empty" bit is cleared for the transmitter (which can also trigger an interrupt)|
-|STM32H745x/7x|HSEM|32x semaphores (same peripheral as above) with support for getting an interrupt when one or more chosen semaphores become free.|
+|RP2xxx|SIO FIFO|8-entry (RP2040) / 4-entry (RP235x) FIFO for each core, each entry is a uint32.|Used by the SDK to implement starting core 1 from core 0. Also note that the datasheet seems to imply that the interrupt for this is constantly active if the fifo is not full, but looking at the SDK code this appears to not be the case. Seems like a doc error.|
+|MCX N54|MAILBOX|32-bit register, where any bit being set generates an interrupt in the selected core|The datasheet implies that this is only usable by cortex M33 0 and the CoolFlux DSP, but looking at NXP example code it seems that "CPU 1" in the docs also applies to the second M33 core|
+|MIMXRT117x|MU|4x 32-bit registers in each direction, where a write to any of the registers (with any value) sets a flag on the other core that can trigger an interrupt. When the corresponding register is read, an "empty" bit is cleared for the transmitter (which can also trigger an interrupt)||
+|STM32H745/747|HSEM|32x semaphores (same peripheral as above) with support for getting an interrupt when one or more chosen semaphores become free.||
 
+Looking at these peripherals, we can make a few conclusions:
+- All the MCU families have a way to deliver an interrupt to the other core
+- Three out of the four have a way to attach a 32-bit integer to that interrupt, while the fourth (STM32H745/747) does not but does support atomic variables shared by both cores.
+- All MCUs have some method of flow control, i.e. a method to prevent enqueuing another event before the receiver core has processed outstanding event(s)
+   - On RP2xxx, there is a multi-entry FIFO containing a `RDY` flag indicating there is at least one free entry for writing (which can deliver an interrupt)
+   - On MCX N54, the sender core can check that the receiver core cleared the IRQ register back to 0 before writing another event
+   - MIMXRT117x is similar to RP2xxx: there is a "transmitter empty" bit which sets for the sender when the receiver core reads a value (and can deliver an interrupt)
+   - On STM32H745/747, we can do this by just atomically reading the event code word to see if it has been cleared by the other core.
+- Note that _some_ MCUs have a built-in way to get an interrupt when it becomes possible to send an event, but not all. Also, this becomes much more complex if you consider MCUs with more than 2 cores. So, I don't think it makes sense to support this for now.
+
+### HAL API
+
+- `void hal_multicore_event_attach_handler(void (*handler)(uint32_t event_code))` - Attach a global function as the handler for incoming events on the current core. It will be called in an ISR whenever another core delivers an event to this core.
+- `bool hal_multicore_event_send(uint8_t core_idx, uint32_t event_code)` - Sends an event with the given event code to the specified core. If the specified core's mailbox is currently full, this does not deliver the event and returns false. Otherwise it returns true.
 
 ## Queuing API
 ## Standard Output
+## Flash Lockout
+Generally, if other core(s) are executing from flash, it is not safe to use the flash API as the other cores might end up trying to read the flash while it's inaccessible for writing.
+
+Pico SDK takes the approach of [forcing the other core into an interrupt handler](https://github.com/raspberrypi/pico-sdk/blob/b5ac27727a6406acce29191504dd68f145a10fa2/src/rp2_common/pico_multicore/multicore.c#L217) when using the flash API. I think this might be a good longer term project, but for the initial implementation it's likely sufficient to simply only allow using the flash API from core 0, and assert fail if the API is used while any other cores are in the active state.
+
 ## Procedure Calls

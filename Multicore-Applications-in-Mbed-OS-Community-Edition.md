@@ -106,11 +106,14 @@ To let users create shared memory data, we first need to set up a system where t
 
 ```cpp
 #if MBED_THIS_CORE == MBED_CORE_COUNT - 1
+// Define variable in shared memory, will be zero initialized
 #define MBED_SHARED_MEM(type, name) __attribute__((section(".mbed-shared-mem.bss"))) type name
+
+// Define variable in shared memory, will be initialized to the provided value at startup
 #define MBED_SHARED_MEM_INIT(type, name, value) __attribute__((section(".mbed-shared-mem.data"))) type name{value}
 #else
 #define MBED_SHARED_MEM(type, name) // empty
-#define MBED_SHARED_MEM(type, name, value) // empty
+#define MBED_SHARED_MEM_INIT(type, name, value) // empty
 ```
 
 This can be used like:

@@ -183,8 +183,40 @@ Looking at these peripherals, we can make a few conclusions:
 
 ### HAL API
 
+- Config setting `multicore.max-event-domains`: Maximum number of supported event domains that the user application may register (NOT including Mbed internal ones). A sparse array is used, so no need to have the domains be numbered sequentially.
 - `void hal_multicore_event_attach_handler(void (*handler)(uint32_t event_code))` - Attach a global function as the handler for incoming events on the current core. It will be called in an ISR whenever another core delivers an event to this core.
 - `bool hal_multicore_event_send(uint8_t core_idx, uint32_t event_code)` - Sends an event with the given event code to the specified core. If the specified core's mailbox is currently full, this does not deliver the event and returns false. Otherwise it returns true.
+
+### C++ API
+
+The C++ API will provide a fairly thin wrapper around the above code, with the primary difference being splitting the 32-bit event code into a 16-bit domain and a 16-bit code.
+
+```cpp
+namespace multicore {
+
+enum EventDomain : uint16_t {
+    // Users may use the domain values 0 through 0xEFFF freely as long as
+    // the number of domains in use does not exceed `multicore.max-event-domains`
+
+    MBED_OS = 0xF000,
+    MBED_MUTEX = 0xF001,
+    MBED_QUEUE = 0xF002,
+    _MBED_LAST_EVENT_DOMAIN
+};
+
+/// Try to send an event to another core. This will call the handler registered for the given domain.
+bool try_send_event(uint8_t core_idx, EventDomain domain, uint16_t code);
+
+/// Same as above but blocks until the event can be sent.
+void send_event(uint8_t core_idx, EventDomain domain, uint16_t code);
+
+/// Attach a callback that will be called (from within an ISR) when an event is delivered to this core on the given domain.
+bool attach_event_handler(EventDomain domain, mbed::Callback<void(uint16_t)> callback);
+
+}
+```
+
+Mbed would attach a callback handler at boot via `hal_multicore_event_attach_handler()` which would dispatch events based on the event domain.
 
 ## Queuing API
 ## Standard Output

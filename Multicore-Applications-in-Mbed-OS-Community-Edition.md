@@ -184,6 +184,7 @@ Looking at these peripherals, we can make a few conclusions:
 ### HAL API
 
 - Config setting `multicore.max-event-domains`: Maximum number of supported event domains that the user application may register (NOT including Mbed internal ones). A sparse array is used, so no need to have the domains be numbered sequentially.
+- `MBED_MULTICORE_EVENT_QUEUE_LEN` define - Indicates the number of events that a core can queue at one time. For example, this would be set to 8 on RP2040, 4 on MIMXRT117x, and 1 on MCX N54.
 - `void hal_multicore_event_attach_handler(void (*handler)(uint32_t event_code))` - Attach a global function as the handler for incoming events on the current core. It will be called in an ISR whenever another core delivers an event to this core.
 - `bool hal_multicore_event_send(uint8_t core_idx, uint32_t event_code)` - Sends an event with the given event code to the specified core. If the specified core's mailbox is currently full, this does not deliver the event and returns false. Otherwise it returns true.
 
@@ -205,6 +206,9 @@ enum EventDomain : uint16_t {
 };
 
 /// Try to send an event to another core. This will call the handler registered for the given domain.
+/// If the other core cannot accept the event (e.g. due to not having dequeued the previous sent event(s) yet),
+/// this will return false, otherwise it will return true.
+/// The number of events that can be buffered by a core is given by MBED_MULTICORE_EVENT_QUEUE_LEN.
 bool try_send_event(uint8_t core_idx, EventDomain domain, uint16_t code);
 
 /// Same as above but blocks until the event can be sent.

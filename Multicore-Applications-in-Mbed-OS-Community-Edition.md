@@ -62,10 +62,10 @@ Based on this, I believe it is worth deciding that, at least for the foreseeable
   - Stops the given secondary core, keeping it held in reset until it is started again.
   - Upper layer code ensure that this is only called on the primary core
 ### Upper Level API
-- C++ class called `Multicore`
-  - `Multicore::start_secondary(uint8_t coreIdx)` - See secondary_core_start(). Ifdef'd out when not on core 0. If the secondary core is not currently in NOT_STARTED state, this calls kill_secondary() first.
-  - `Multicore::kill_secondary(uint8_t coreIdx)` - See secondary_core_kill(). Ifdef'd out when not on core 0.
-  - `Multicore::state(uint8_t coreIdx)` - Returns most recent known state of the given core. This is tracked at the software level via shared memory.
+- C++ namespace called `multicore`
+  - `multicore::start_secondary(uint8_t coreIdx)` - See secondary_core_start(). Ifdef'd out when not on core 0. If the secondary core is not currently in NOT_STARTED state, this calls kill_secondary() first.
+  - `multicore::kill_secondary(uint8_t coreIdx)` - See secondary_core_kill(). Ifdef'd out when not on core 0.
+  - `multicore::get_state(uint8_t coreIdx)` - Returns most recent known state of the given core. This is tracked at the software level via shared memory.
     - Possible states:
        - `NOT_STARTED`: Not doing anything, waiting to be started
        - `STARTING`: Enabled via `start_secondary()`. Application has not finished booting yet though.
@@ -110,15 +110,49 @@ With this strategy, we are guaranteed at least 19 spinlocks for Mbed + the appli
 Note that some MCUs we want to support only have a small number of hardware spinlocks. It's desirable for the application to be able to use more than the number supported by HW. So, we implement an indirection mechanism.
 
 - `MBED_NUM_HW_SPINLOCKS`: Defined to the number of available hardware spinlocks on this platform. This includes the number available both to Mbed OS and to user code. It does not include any spinlocks reserved by the processor SDK, if any. May be set to -1 if an infinite number of spinlocks can be used (pure SW implementation).
-- `bool hal_multicore_spinlock_try_lock(struct hal_multicore_spinlock_t * spinlock, uint32_t lock_number)`
+- `multicore.num-sw-spinlocks`: Defined to the number of software spinlocks which will be made available to each core. Only used on CPU cores with software spinlock support, otherwise is 0.
+- `bool hal_multicore_spinlock_try_lock(uint32_t lock_number)`
   - Tries to lock the given spinlock. Returns true if locked, false otherwise.
   - `lock_number` may be any integer between 0 and `MBED_NUM_HW_SPINLOCKS - 1`
-- `void hal_multicore_spinlock_lock(struct hal_multicore_spinlock_t * spinlock, uint32_t lock_number)`
+- `void hal_multicore_spinlock_lock(uint32_t lock_number)`
   - Same as above but blocks until the spinlock can be locked.
-- `void hal_multicore_spinlock_unlock(struct hal_multicore_spinlock_t * spinlock, uint32_t lock_number)`
+- `void hal_multicore_spinlock_unlock(uint32_t lock_number)`
   - Unlocks a spinlock.
-- `void hal_multicore_spinlock_check(struct hal_multicore_spinlock_t * spinlock, uint32_t lock_number)`
+- `void hal_multicore_spinlock_check(uint32_t lock_number)`
   - Check whether the spinlock is locked without trying to lock it.
+
+### C++ API
+
+This API provides access to spinlock functionality. It has a lot of common functionality with `rtos::Mutex` intentionally, so that a `ScopedLock` can be used to lock and release the spinlock.
+
+```cpp
+namespace multicore
+{
+class Spinlock : mbed::NonCopyable {
+public:
+    /// Construct a Spinlock instance.
+    /// Must pass the lock number. A software lock will be used if this is greater than or equal to MBED_NUM_HW_SPINLOCKS.
+    /// If the lock number is greater than the number of available HW and SW spinlocks, this will assert fail.
+    /// Multiple Spinlock class instances may be constructed for the same lock number (on any core); they will all refer to the same underlying lock.
+    Spinlock(uint32_t lock_number);
+
+    /// Check whether the spinlock is locked without trying to lock it.
+    bool is_locked();
+
+    /// Locks the spinlock, holding the CPU in a busy loop until it can be locked.
+    /// Also enters a critical section to remove that chance that an ISR will execute while holding the spinlock.
+    void lock();
+
+    // Remainder of API same as rtos::Mutex
+    bool trylock();
+    bool trylock_for(Kernel::Clock::duration_u32 rel_time);
+    bool trylock_until(Kernel::Clock::time_point abs_time);
+    void unlock();
+};
+}
+```
+
+To implement software spinlocks, an array of boolean flags will be declared in shared memory (with its size based on `multicore.num-sw-spinlocks`).
 
 ## Queuing API
 ## Standard Output

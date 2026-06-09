@@ -66,7 +66,8 @@ By not using OpenAMP, the biggest thing we lose out on is the ability for Mbed t
 ### Requirements
 - Ability to define cores via target JSON
 - Ability to configure allocations to each core for each RAM and flash bank
-- Ability to build and flash the application (for both cores!) with one click
+- Ability to build and flash the application (for both cores!) with one click.
+    - This will work by building first for the highest-numbered core, then the next lowest core, then the next until we build core 0 which builds the complete image
 - Ability to attach a debugger to either core (TODO is it possible to debug both at the same time?)
 
 ### Compile Definitions
@@ -107,10 +108,10 @@ To let users create shared memory data, we first need to set up a system where t
 ```cpp
 #if MBED_THIS_CORE == MBED_CORE_COUNT - 1
 // Define variable in shared memory, will be zero initialized
-#define MBED_MULTICORE_SHARED(type, name) __attribute__((section(".mbed-shared-mem.bss"))) type name{}
+#define MBED_MULTICORE_SHARED(type, name) __attribute__((section(".mbed_shared_mem.bss"))) type name{}
 
 // Define variable in shared memory, will be initialized to the provided value at startup
-#define MBED_MULTICORE_SHARED_INIT(type, name, value) __attribute__((section(".mbed-shared-mem.data"))) type name{value}
+#define MBED_MULTICORE_SHARED_INIT(type, name, value) __attribute__((section(".mbed_shared_mem.data"))) type name{value}
 #else
 #define MBED_MULTICORE_SHARED(type, name) // empty
 #define MBED_MULTICORE_SHARED_INIT(type, name, value) // empty
@@ -120,19 +121,98 @@ This can be used like:
 
 foo.h:
 ```cpp
+namespace myapp {
+
 // Shared memory variables
 extern bool my_shared_flag;
 extern uint8_t my_shared_mem_buffer[256];
+
+}
 ```
 
 foo.cpp:
 ```cpp
+namespace myapp {
+
 MBED_MULTICORE_SHARED_INIT(bool, my_shared_flag, true);
 MBED_MULTICORE_SHARED(uint8_t, my_shared_mem_buffer[256]); // will be zero initialized
+
+}
 ```
 
 This way, we will end up with `my_shared_flag` and `my_shared_mem_buffer` as symbols in the `.mbed-shared-mem` section when compiling code for the highest-numbered core, and not defined at all (just externed) on all other cores.
 
+With just this setup, we would end up with the shared symbols defined on the highest-numbered core only, and would get undefined references when trying to use them on any other core. How do we fix that? This is where we need a bit of custom scripting. We would write a script that processes the highest-numbered core's linker map file and finds all symbols inside the `.mbed-shared-mem` section. (we could do this largely using the existing infrastructure developed for memap.py). Once we find these symbols, we would write out a file that associates their (mangled) names with their addresses:
+
+```
+_ZN5myapp14my_shared_flagE = 0x20001234
+_ZN5myapp20my_shared_mem_bufferE = 0x20005678
+```
+
+We'd also add some definitions that provide info about the .mbed-shared-mem section:
+
+```cpp
+/* Where the .mbed_shared_mem.bss section lives in RAM */
+__MBED_SHARED_MEM_BSS_VMA = 0x20005678;
+__MBED_SHARED_MEM_BSS_SIZE = 256;
+
+/* Where the .mbed_shared_mem.data section lives in RAM */
+__MBED_SHARED_MEM_DATA_VMA = 0x20001234;
+__MBED_SHARED_MEM_DATA_SIZE = 1;
+
+/* Initialization data for .mbed_shared_mem.data is loaded from this location in flash */
+__MBED_SHARED_MEM_DATA_LMA = 0x08001234;
+```
+
+This file would be saved as something like `mbed-multicore-shared-mem.ld.h` and included from the target's linker script, via something like
+
+```
+#if TARGET_MULTICORE
+
+#if MBED_THIS_CORE < MBED_CORE_COUNT - 1
+/* Include shared memory size info and symbol list */
+#include "mbed-multicore-shared-mem.ld.h"
+#endif
+
+.mbed_shared_mem.data : ALIGN(8)
+{
+#if MBED_THIS_CORE == MBED_CORE_COUNT - 1
+  /* Include everything in shared memory section */
+  *(.mbed_shared_mem.data)
+#else
+  /* Reserve space for shared memory */
+  . += MBED_SHARED_MEM_DATA_SIZE;
+#endif
+} > ram AT > flash
+
+.mbed_shared_mem.bss (NOLOAD): ALIGN(8)
+{
+#if MBED_THIS_CORE == MBED_CORE_COUNT - 1
+  /* Include everything in shared memory section */
+  *(.mbed_shared_mem.bss)
+#else
+  /* Reserve space for shared memory */
+  . += MBED_SHARED_MEM_BSS_SIZE;
+#endif
+} > ram AT > flash
+#endif
+```
+
+With this linker script, on lower-numbered cores, we include the linker script fragment we generated, giving us the information about how big the shared memory sections are and where they live in memory. Also, each of the variable names we wrote out earlier is processed as a linker script symbol, essentially telling the linker "when you see this name, it lives at this address". This SHOULD (if I am understanding linker scripts correctly) make it so we can refer to the variables in shared memory on other cores without any issues.
+
+### Initialization
+
+For variables in the shared memory bss, initialization is easy: we just zero the entire section when core 0 boots. Similarly, for the shared memory data section, we do a copy from the `__MBED_SHARED_MEM_DATA_LMA` address into the .data section to pick up all the initialization values. Note that `__MBED_SHARED_MEM_DATA_LMA` will actually be in the highest-numbered core's flash image, but that's OK as it's all the same flash bank.
+
+Where this gets a little annoying is objects in shared memory with C++ constructors. Since the objects are declared on the highest-numbered core as far as the compiler is concerned, they will not be constructed until the code boots up on that core. So, if you try to use such an object from core 0 before starting the other cores' applications, you will access the object before its constructor has executed, yielding undefined behavior.
+
+This is weird, but I don't think it's a dealbreaker, especially because you already have to be quite careful about which objects you put into shared memory: things could get very weird if the object holds any pointers to things outside the shared memory section. So, I think we can solve this at the documentation level by telling people to be very careful with this and to use `std::optional` if they need the constructor called at a deterministic time.
+
+### Caching
+
+The shared memory section should be cache-coherent, that is, if I do a write into shared memory on one core, that write should be seen by the other core in real time without needing to do any cache maintenance. On some multicore MCUs (RP2xxx) this is the default behavior, but on others (STM32H7, MIMXRT117x), this will require additional MPU configuration. We might have to get a little creative with this: since MPU blocks have to be power-of-two sized, I think we will need to add something in the linker script that dynamically expands the `.mbed_shared_mem.bss` section so that the total size of the shared memory region is a power of two.
+
+With cache-coherent memory, ARM atomic operations (on MCUs where they exist, i.e. not cortex-M0) will "automatically" work across cores as well. This gives us a cheap and easy way to implement multicore flags and counters using this shared memory functionality.
 
 ## Multicore Spinlock API
 Our first multicore primitive is a very basic one: a spinlock. This is similar to a mutex in that it can be unlocked or locked, and only one core may hold it at one time. However, spinlocks are basic in that if a core does not hold a spinlock but wants to, it cannot do a blocking wait: it has to keep "spinning" and checking it over and over. This means that spinlocks are often used as simple building blocks for more complex threading primitives that allow such waits.

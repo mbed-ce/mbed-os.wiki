@@ -107,13 +107,13 @@ To let users create shared memory data, we first need to set up a system where t
 ```cpp
 #if MBED_THIS_CORE == MBED_CORE_COUNT - 1
 // Define variable in shared memory, will be zero initialized
-#define MBED_SHARED_MEM(type, name) __attribute__((section(".mbed-shared-mem.bss"))) type name
+#define MBED_MULTICORE_SHARED(type, name) __attribute__((section(".mbed-shared-mem.bss"))) type name{}
 
 // Define variable in shared memory, will be initialized to the provided value at startup
-#define MBED_SHARED_MEM_INIT(type, name, value) __attribute__((section(".mbed-shared-mem.data"))) type name{value}
+#define MBED_MULTICORE_SHARED_INIT(type, name, value) __attribute__((section(".mbed-shared-mem.data"))) type name{value}
 #else
-#define MBED_SHARED_MEM(type, name) // empty
-#define MBED_SHARED_MEM_INIT(type, name, value) // empty
+#define MBED_MULTICORE_SHARED(type, name) // empty
+#define MBED_MULTICORE_SHARED_INIT(type, name, value) // empty
 ```
 
 This can be used like:
@@ -127,8 +127,8 @@ extern uint8_t my_shared_mem_buffer[256];
 
 foo.cpp:
 ```cpp
-MBED_SHARED_MEM_INIT(bool, my_shared_flag, true);
-MBED_SHARED_MEM(uint8_t my_shared_mem_buffer[256]); // will be zero initialized
+MBED_MULTICORE_SHARED_INIT(bool, my_shared_flag, true);
+MBED_MULTICORE_SHARED(uint8_t, my_shared_mem_buffer[256]); // will be zero initialized
 ```
 
 This way, we will end up with `my_shared_flag` and `my_shared_mem_buffer` as symbols in the `.mbed-shared-mem` section when compiling code for the highest-numbered core, and not defined at all (just externed) on all other cores.

@@ -142,14 +142,14 @@ MBED_MULTICORE_SHARED(uint8_t, my_shared_mem_buffer[256]); // will be zero initi
 
 This way, we will end up with `my_shared_flag` and `my_shared_mem_buffer` as symbols in the `.mbed-shared-mem` section when compiling code for the highest-numbered core, and not defined at all (just externed) on all other cores.
 
-With just this setup, we would end up with the shared symbols defined on the highest-numbered core only, and would get undefined references when trying to use them on any other core. How do we fix that? This is where we need a bit of custom scripting. We would write a script that processes the highest-numbered core's linker map file and finds all symbols inside the `.mbed-shared-mem` section. (we could do this largely using the existing infrastructure developed for memap.py). Once we find these symbols, we would write out a file that associates their (mangled) names with their addresses:
+With just this setup, we would end up with the shared symbols defined on the highest-numbered core only, and would get undefined references when trying to use them on any other core. How do we fix that? This is where we need a bit of custom scripting. We would write a script that processes the highest-numbered core's linker map file and finds all symbols inside the `.mbed_shared_mem` section. (we could do this largely using the existing infrastructure developed for memap.py). Once we find these symbols, we would write out a file that associates their (mangled) names with their addresses:
 
 ```
-_ZN5myapp14my_shared_flagE = 0x20001234
-_ZN5myapp20my_shared_mem_bufferE = 0x20005678
+_ZN5myapp14my_shared_flagE = 0x20001234;
+_ZN5myapp20my_shared_mem_bufferE = 0x20005678;
 ```
 
-We'd also add some definitions that provide info about the .mbed-shared-mem section:
+We'd also add some definitions that provide info about the .mbed_shared_mem section:
 
 ```cpp
 /* Where the .mbed_shared_mem.bss section lives in RAM */
@@ -166,7 +166,7 @@ __MBED_SHARED_MEM_DATA_LMA = 0x08001234;
 
 This file would be saved as something like `mbed-multicore-shared-mem.ld.h` and included from the target's linker script, via something like
 
-```
+```cpp
 #if TARGET_MULTICORE
 
 #if MBED_THIS_CORE < MBED_CORE_COUNT - 1

@@ -8,7 +8,7 @@ This page will walk you through the process of setting up a totally blank projec
 
 1. Create a project folder, navigate the system console to this directory and generate an empty Git repo: `git init`. 
 2. Optional: Add in a [basic gitignore file](https://github.com/mbed-ce/mbed-ce-hello-world/blob/master/.gitignore)
-3. Add Mbed OS as a submodule: `git submodule add --depth 1 https://github.com/mbed-ce/mbed-os.git mbed-os` (for developing also the `​--recursive` is recommended)
+3. Add Mbed OS as a submodule: `git submodule add --depth 1 https://github.com/mbed-ce/mbed-os.git mbed-os` (For Mbed OS development, cloning with `--recursive` is recommended, although it downloads all Mbed OS submodules.)
 4. Make sure that only the most recent commit of Mbed OS is cloned: `git config -f .gitmodules submodule.mbed-os.shallow true`. This step is optional for contributors and can be reverted by [this ](https://github.com/mbed-ce/mbed-os/wiki/New-Project-Setup-Guide#note-converting-the-mbed-os-submodule).
 5. Create a file called `mbed_app.json5` (This file is used to configure various Mbed settings for your application.) in the project root directory with the following content:
    ```js

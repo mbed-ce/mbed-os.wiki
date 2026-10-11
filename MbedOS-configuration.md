@@ -16,6 +16,7 @@ target_link_libraries(YourApplication mbed-os mbed-storage-flashiap)
 ```
 
 ## Mbed Libraries
+
 ### USB capability:
 - `mbed-usb` contains majority of USB functionality (can be also manually enabled in baremetal profile)
 - `mbed-usb-msd` provides USBMSD.h (USB Mass Storage Device support)
@@ -43,6 +44,20 @@ To change this, you will need to add a line like the following to your target_ov
 "target.components_add" : ["DATAFLASH", "FLASHIAP", "SD"],
 ```
 This will enable the component and activate the matching library.
+
+However do not mix difference between `device_has_add` and `components_add` is:
+
+- `device_has_add` declares that the target provides a hardware capability through its HAL or target port, for example `USBDEVICE`.
+- `components_add` enables an optional component or component-specific driver, for example `SD`.
+
+Therefore, USB device support is enabled with:
+
+    "target.device_has_add": ["USBDEVICE"]
+
+Note that `device_has_add` does not provide a missing hardware driver. The target must already contain a compatible USB HAL/PHY implementation
+
+
+
 
 TODO: file system block devices, KVStore  
 

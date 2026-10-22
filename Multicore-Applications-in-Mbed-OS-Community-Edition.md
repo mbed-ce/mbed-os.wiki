@@ -70,7 +70,7 @@ By not using OpenAMP, the biggest thing we lose out on is the ability for Mbed t
 - Ability to define cores via target JSON
 - Ability to configure allocations to each core for each RAM and flash bank
 - Ability to build and flash the application (for both cores!) with one click.
-    - This will work by building first for the highest-numbered core, then the next lowest core, then the next until we build core 0 which builds the complete image
+    - This will work by building first for the primary core, then the next highest numbered core, then the next until we build the highest numbered core which builds the complete image
 - Ability to attach a debugger to either core (TODO is it possible to debug both at the same time?)
 
 ### Compile Definitions

@@ -14,10 +14,13 @@ Currently Mbed supports the following multicore MCUs:
 - Raspberry Pi RP235X: SMP, 2x Cortex-M33
 - NXP MIMXRT1176: AMP, 1x Cortex-M7 + 1x Cortex-M4
 - STM32 STM32H745 and H747: AMP, 1x Cortex-M7 + 1x Cortex-M4
+- Infineon PSoC 62: AMP, 1x Cortex-M4, 1x Cortex-M0+
 
-On three out of these four, Mbed has no facilities for developing for the secondary CPU at all and exclusively builds code for the primary CPU. On the STM32H745/747, some infrastructure (linker script, build system targets, etc) does exist for developing for the secondary CPU, but it is not hooked in properly with the build system (appears to have been created only for Arduino IDE support). This infrastructure does not work together with Mbed CE's build system features at all and would likely require flashing code to each core separately.
+On three out of these five, Mbed has no facilities for developing for the secondary CPU at all and exclusively builds code for the primary CPU. On the STM32H745/747, some infrastructure (linker script, build system targets, etc) does exist for developing for the secondary CPU, but it is not hooked in properly with the build system (appears to have been created only for Arduino IDE support). This infrastructure does not work together with Mbed CE's build system features at all and would likely require flashing code to each core separately. And on PSoC 62, it seems like Mbed is reliant on loading prebuilt images into the second core that cause it to function as a radio coprocessor or a secure enclave.
 
-Note: I will also be looking at the MCX N54 in this document, as it's another example of a multicore MCU and it is one I'm interested in supporting in Mbed in the future.
+I will also be looking at two other MCUs I'm interested in supporting in Mbed in the future:
+- NXP MCX N54: AMP, 1x Cortex-M33 with FPU, 1x Cortex-M33 w/out FPU
+- NXP MIMXRT118x: AMP, 1x Cortex-M33, 1x Cortex-M7
 
 ## Multithreading or Multiprocessing?
 
@@ -106,7 +109,7 @@ On multicore MCUs, it's important to have a way to create shared memory which is
 To let users create shared memory data, we first need to set up a system where the shared memory data items are declared in specific sections, and on only one core. We can achieve this by defining the following macros in a header:
 
 ```cpp
-#if MBED_THIS_CORE == MBED_CORE_COUNT - 1
+#if MBED_THIS_CORE == 0
 // Define variable in shared memory, will be zero initialized
 #define MBED_MULTICORE_SHARED(type, name) __attribute__((section(".mbed_shared_mem.bss"))) type name{}
 
@@ -142,7 +145,7 @@ MBED_MULTICORE_SHARED(uint8_t, my_shared_mem_buffer[256]); // will be zero initi
 
 This way, we will end up with `my_shared_flag` and `my_shared_mem_buffer` as symbols in the `.mbed-shared-mem` section when compiling code for the highest-numbered core, and not defined at all (just externed) on all other cores.
 
-With just this setup, we would end up with the shared symbols defined on the highest-numbered core only, and would get undefined references when trying to use them on any other core. How do we fix that? This is where we need a bit of custom scripting. We would write a script that processes the highest-numbered core's linker map file and finds all symbols inside the `.mbed_shared_mem` section. (we could do this largely using the existing infrastructure developed for memap.py). Once we find these symbols, we would write out a file that associates their (mangled) names with their addresses:
+With just this setup, we would end up with the shared symbols defined on the primary core only, and would get undefined references when trying to use them on any other core. How do we fix that? This is where we need a bit of custom scripting. We would write a script that processes the primary core's linker map file and finds all symbols inside the `.mbed_shared_mem` section. (we could do this largely using the existing infrastructure developed for memap.py). Once we find these symbols, we would write out a file that associates their (mangled) names with their addresses:
 
 ```
 _ZN5myapp14my_shared_flagE = 0x20001234;
@@ -169,14 +172,14 @@ This file would be saved as something like `mbed-multicore-shared-mem.ld.h` and 
 ```cpp
 #if TARGET_MULTICORE
 
-#if MBED_THIS_CORE < MBED_CORE_COUNT - 1
+#if MBED_THIS_CORE > 0
 /* Include shared memory size info and symbol list */
 #include "mbed-multicore-shared-mem.ld.h"
 #endif
 
 .mbed_shared_mem.data : ALIGN(8)
 {
-#if MBED_THIS_CORE == MBED_CORE_COUNT - 1
+#if MBED_THIS_CORE == 0
   /* Include everything in shared memory section */
   *(.mbed_shared_mem.data)
 #else
@@ -187,7 +190,7 @@ This file would be saved as something like `mbed-multicore-shared-mem.ld.h` and 
 
 .mbed_shared_mem.bss (NOLOAD): ALIGN(8)
 {
-#if MBED_THIS_CORE == MBED_CORE_COUNT - 1
+#if MBED_THIS_CORE == 0
   /* Include everything in shared memory section */
   *(.mbed_shared_mem.bss)
 #else
@@ -202,11 +205,9 @@ With this linker script, on lower-numbered cores, we include the linker script f
 
 ### Initialization
 
-For variables in the shared memory bss, initialization is easy: we just zero the entire section when core 0 boots. Similarly, for the shared memory data section, we do a copy from the `__MBED_SHARED_MEM_DATA_LMA` address into the .data section to pick up all the initialization values. Note that `__MBED_SHARED_MEM_DATA_LMA` will actually be in the highest-numbered core's flash image, but that's OK as it's all the same flash bank.
+For variables in the shared memory bss, initialization is easy: we just zero the entire `.mbed_shared_mem.bss` section when core 0 boots. Similarly, for the shared memory data section, we do a copy from the `__MBED_SHARED_MEM_DATA_LMA` address into the .data section to pick up all the initialization values. If objects in shared memory have C++ constructors, this should work as expected because these constructors will be called by the compiler when core 0 starts.
 
-Where this gets a little annoying is objects in shared memory with C++ constructors. Since the objects are declared on the highest-numbered core as far as the compiler is concerned, they will not be constructed until the code boots up on that core. So, if you try to use such an object from core 0 before starting the other cores' applications, you will access the object before its constructor has executed, yielding undefined behavior.
-
-This is weird, but I don't think it's a dealbreaker, especially because you already have to be quite careful about which objects you put into shared memory: things could get very weird if the object holds any pointers to things outside the shared memory section. So, I think we can solve this at the documentation level by telling people to be very careful with this and to use `std::optional` if they need the constructor called at a deterministic time.
+While this does theoretically allow C++ classes to be placed in shared memory, you will have to be quite careful about which objects you put there: things could get very weird if the object holds any pointers to things outside the shared memory section or things declared on one core's stack or heap.
 
 ### Caching
 
@@ -227,17 +228,19 @@ Also note that many MCUs can support a software implementation of spinlocks via 
 |RP2040|SIO|32, but 13 reserved by SDK (might be possible to reduce)|No|
 |RP234x|SIO|19 due to errata, 13 reserved by SDK|Yes|
 |MIMXRT117x|SEMA4|16|Yes|
+|MIMXRT118x|SEMA42|64|Yes|
 |MCX N54|SEMA42|16|Yes|
 |STM32H745/747|HSEM|32, 6 reserved by SDK|Yes|
+|PSoC 62|IPC_STRUCTx|16, 8 reserved by SDK. SDK provides SW spinlock system (Cy_IPC_Sema) using single HW semaphore. |No|
 
-Looking at the options on each MCU, it appears that the RP2040 is the biggest limiting factor, as its core does not support SW spinlocks. Meanwhile, the RP2350 has a very small number of available spinlocks, but supports SW spinlocks.
+Looking at the options on each MCU, it appears that the RP2040 is the biggest limiting factor, as its core does not support SW spinlocks. Meanwhile, the RP2350 has a very small number of available spinlocks, but supports SW spinlocks. While PSoC 62 only has a few HW spinlocks available, it can provide more spinlocks by using a single HW spinlock guard access to an array of flags. This strategy should work on other MCUs as long as _none_ of the cores uses an out-of-order pipeline (e.g. Cortex-M4/M0 OK, M7 not OK).
 
 This leads us to the following requirements for the spinlock API:
 - Must support HW spinlocks for the case where there are no SW spinlocks
 - Should support SW spinlocks if the HW spinlocks are exhausted, giving us the ability to support MCUs like the RP2350 more cleanly
 - Every MCU has the ability to check if a spinlock is locked, but not all (RP2xxx) have the ability to see what core is holding the spinlock.
 
-With this strategy, we are guaranteed at least 19 spinlocks for Mbed + the application to use on all supported MCUs.
+With this strategy, we are guaranteed at least 8 HW spinlocks and a configurable number of SW spinlocks for Mbed + the application to use on all supported MCUs.
 
 ### HAL API
 Note that some MCUs we want to support only have a small number of hardware spinlocks. It's desirable for the application to be able to use more than the number supported by HW. So, we implement an indirection mechanism.
@@ -286,7 +289,7 @@ public:
 }
 ```
 
-To implement software spinlocks, an array of boolean flags will be declared in shared memory (with its size based on `multicore.num-sw-spinlocks`).
+To implement software spinlocks, an array of boolean flags will be declared in shared memory (with its size based on `multicore.num-sw-spinlocks`). The spinlocks will work either by using LDREX/STREX instructions (if supported by all cores in the system), or by using a single HW spinlock to protect access to the array of booleans.
 
 ## Multicore Event API
 
